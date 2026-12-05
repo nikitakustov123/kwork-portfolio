@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Помощник Нетика — Telegram-бот · Никита Кустов</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Onest',sans-serif;background:#0B1018;color:#EEF3F8;min-height:100vh;overflow-x:hidden}
+.bgd{position:fixed;inset:0;background:radial-gradient(circle at 50% 40%,#5AD1FF33,transparent 45%),radial-gradient(circle at 90% 90%,#8B7CFF22,transparent 40%),#0B1018}
+.wrap{position:relative;display:grid;grid-template-columns:minmax(360px,500px) 430px minmax(320px,420px);gap:60px;align-items:center;justify-content:center;min-height:100vh;padding:40px}
+.kind{display:inline-flex;gap:10px;align-items:center;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#5AD1FF}
+.kind:before{content:"";width:36px;height:2px;background:#5AD1FF}
+.ico{width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,#5AD1FF,#8B7CFF);display:grid;place-items:center;font-size:44px;margin:26px 0 20px;box-shadow:0 20px 50px -16px #5AD1FF}
+h1{font-family:'Unbounded';font-size:48px;overflow-wrap:break-word;font-weight:800;line-height:1;letter-spacing:-.03em}
+.handle{font-family:'JetBrains Mono';color:#5AD1FF;font-size:17px;margin-top:10px}
+.tag{font-size:18px;line-height:1.6;color:#B5C2D1;margin:18px 0 26px}
+ul{list-style:none;display:grid;gap:12px;margin-bottom:26px}
+li{display:flex;gap:12px;align-items:center;font-weight:500;font-size:15px}
+li i{width:30px;height:30px;border-radius:10px;background:#5AD1FF22;color:#5AD1FF;display:grid;place-items:center;font-style:normal;font-weight:900;flex-shrink:0}
+.stack{display:flex;gap:8px;flex-wrap:wrap}
+.stack span{border:1px solid #24324A;border-radius:30px;padding:7px 13px;font-size:13px;font-weight:600;font-family:'JetBrains Mono'}
+.by{margin-top:26px;font-size:12px;color:#6B7A8F;line-height:1.6}
+/* phone */
+#phone{position:relative;width:430px;height:900px;border-radius:64px;background:#000;padding:14px;box-shadow:0 0 0 2px #253142,0 60px 120px -40px rgba(0,0,0,.8)}
+.scrn{position:relative;width:100%;height:100%;border-radius:50px;overflow:hidden;background:#0E1621;display:flex;flex-direction:column}
+.notch{position:absolute;top:12px;left:50%;width:120px;height:34px;margin-left:-60px;background:#000;border-radius:20px;z-index:5}
+.stb{height:54px;display:flex;justify-content:space-between;align-items:end;padding:0 30px 6px;font-size:14px;font-weight:600;background:#17212B}
+.hdr{display:flex;align-items:center;gap:12px;padding:8px 14px 12px;background:#17212B;border-bottom:1px solid #0B1018}
+.hdr .bk{color:#5AAFEF;font-size:24px}
+.hdr .av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#5AD1FF,#8B7CFF);display:grid;place-items:center;font-size:22px}
+.hdr b{font-size:16px}.hdr small{display:block;color:#7D8B99;font-size:13px}
+#feed{flex:1;overflow-y:auto;padding:10px 10px 14px;background:#0E1621 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.035' stroke-width='1.5'%3E%3Ccircle cx='20' cy='20' r='8'/%3E%3Cpath d='M50 55l10-10 10 10M10 60h14'/%3E%3C/g%3E%3C/svg%3E");scrollbar-width:none;display:flex;flex-direction:column;gap:6px}
+#feed::-webkit-scrollbar{display:none}
+.date{align-self:center;background:rgba(0,0,0,.3);color:#C9D3DD;font-size:12px;padding:4px 10px;border-radius:12px;margin:4px 0 6px}
+.msg{display:flex;flex-direction:column;max-width:86%;animation:pop .35s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.msg.me{align-self:flex-end}.msg.bot{align-self:flex-start}.msg.center{align-self:center;max-width:90%}
+.bub{background:#182533;border-radius:16px 16px 16px 6px;padding:8px 12px 6px;font-size:15px;line-height:1.42;position:relative}
+.me .bub{background:#2B5278;border-radius:16px 16px 6px 16px}
+.bub .tm{float:right;font-size:11px;color:#7D8B99;margin:6px 0 0 10px}.me .bub .tm{color:#8FB8DD}.bub .tm i{font-style:normal;color:#5AD1FF}
+.txt b{color:#fff}
+.card{height:170px;border-radius:12px;margin:-2px -6px 8px;display:grid;place-items:center;overflow:hidden}
+.card .ce{font-size:84px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+.inv{background:rgba(255,255,255,.04);border-radius:12px;padding:12px;margin:-2px -4px 8px;display:grid;gap:3px}
+.inv .it{font-size:46px;text-align:center;background:linear-gradient(135deg,#5AD1FF55,#8B7CFF44);border-radius:10px;padding:14px 0;margin-bottom:6px}
+.inv small{color:#9FB0C2;font-size:13px}.inv .ip{font-weight:800;font-size:18px;color:#5AD1FF}
+.kb{display:grid;gap:4px;margin-top:4px}
+.kr{display:flex;gap:4px}
+.kb button,#replykb button{flex:1;background:rgba(36,52,72,.85);color:#fff;border:0;border-radius:10px;padding:10px 6px;font:inherit;font-size:13.5px;font-weight:600;transition:.2s}
+.kb button.pressed,#replykb button.pressed{background:#5AD1FF;color:#0B1018}
+.typing .bub,.typing{flex-direction:row;gap:4px;background:#182533;border-radius:16px;padding:12px 14px;width:max-content}
+.typing span{width:7px;height:7px;border-radius:50%;background:#7D8B99;animation:ty 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes ty{30%{transform:translateY(-4px);background:#C9D3DD}}
+.sys{background:rgba(0,0,0,.35);color:#C9D3DD;font-size:12.5px;padding:6px 12px;border-radius:14px;text-align:center}
+#replykb{display:none;padding:6px 8px;background:#17212B;gap:4px;flex-direction:column}
+#replykb.on{display:flex}
+.inbar{display:flex;align-items:center;gap:10px;padding:10px 14px 26px;background:#17212B;color:#7D8B99}
+#inp{flex:1;color:#EEF3F8;font-size:15px;min-height:20px}
+.inbar .ic{font-size:20px}
+#tapc{position:absolute;width:46px;height:46px;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.25);transform:translate(-50%,-50%) scale(0);pointer-events:none;z-index:9}
+#tapc.go{animation:tp .45s}
+@keyframes tp{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(-50%,-50%) scale(1.2);opacity:0}}
+#again{white-space:nowrap;position:absolute;left:50%;bottom:110px;transform:translateX(-50%) scale(0);background:#5AD1FF;color:#0B1018;border:0;border-radius:30px;padding:12px 20px;font:inherit;font-weight:800;cursor:pointer;transition:.3s;z-index:6}
+#again.on{transform:translateX(-50%) scale(1)}
+/* side */
+.sidet{font-family:'Unbounded';font-size:18px;margin-bottom:6px}
+.sides{color:#7D8B99;font-size:13px;margin-bottom:18px}
+#side{display:grid;gap:12px}
+.sidecard{background:rgba(23,33,43,.9);border:1px solid #24324A;border-radius:20px;padding:16px 18px;opacity:0;transform:translateX(30px);transition:.5s cubic-bezier(.2,.8,.2,1);font-size:14px;line-height:1.5}
+.sidecard.on{opacity:1;transform:none}
+.sidecard h4{font-size:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sidecard h4 span{font-size:11px;background:#5AD1FF22;color:#5AD1FF;border-radius:20px;padding:3px 8px;font-family:'JetBrains Mono'}
+.sidecard .k{color:#7D8B99}
+.sidecard code{font-family:'JetBrains Mono';font-size:12px;color:#5AD1FF}
+.sidecard .big{font-family:'Unbounded';font-size:26px;margin:4px 0}
+@media(max-width:1300px){.wrap{grid-template-columns:1fr;justify-items:center}#phone{transform:scale(.9)}}
+</style></head><body><div class="bgd"></div>
+<div class="wrap">
+<div><span class="kind">Telegram-бот · ИИ-поддержка</span><div class="ico">🤖</div><h1>Помощник Нетика</h1><div class="handle">@netika_help_bot</div><p class="tag">ИИ-бот поддержки интернет-провайдера: отвечает на вопросы по базе знаний (RAG на GPT), проверяет статус услуг через API биллинга, создаёт тикеты и передаёт сложные случаи живому оператору.</p><ul><li><i>✓</i>Ответы по базе знаний компании (RAG + LLM)</li><li><i>✓</i>Проверка баланса и аварий через API биллинга</li><li><i>✓</i>Голосовые сообщения → текст (Whisper)</li><li><i>✓</i>Тикеты в Helpdesk и передача оператору</li></ul><div class="stack"><span>Python</span><span>aiogram 3</span><span>OpenAI API</span><span>pgvector</span><span>FastAPI</span><span>Whisper</span></div><div class="by">Концепт-проект · разработка — Никита Кустов<br>Исходный код бота: bot.py в этой папке · диалог в телефоне проигрывается автоматически</div></div>
+<div id="phone"><div class="scrn"><div class="notch"></div><div class="stb"><span>19:40</span><span>●●● ▮</span></div><div class="hdr"><span class="bk">‹</span><div class="av">🤖</div><div><b>Помощник Нетика</b><small id="status">бот</small></div></div><div id="feed"></div><div id="replykb"></div><div class="inbar"><span class="ic">📎</span><div id="inp">Сообщение</div><span class="ic">🎤</span></div></div><div id="tapc"></div><button id="again">↻ Повторить сценарий</button></div>
+<div><div class="sidet">Центр поддержки</div><div class="sides">Что происходит «под капотом» и у операторов</div><div id="side"></div></div>
+</div>
+<script src="../../assets/chat.js"></script>
+<script>ChatDemo.start([{"wait": 500}, {"u": "Привет, интернет второй час не работает 😩"}, {"side": "<h4>🧠 Классификация <span>LLM</span></h4><div>Интент: <b>нет связи</b> · срочность: высокая</div><div class='k'>Тональность: раздражение → вежливый режим</div>", "after": 600}, {"b": "Сочувствую, сейчас разберёмся! 🔧\nЧтобы проверить линию, пришлите номер договора или телефон, на который он оформлен.", "think": 1100}, {"u": "Договор 4471-0923"}, {"side": "<h4>🔌 API биллинга <span>GET /contract</span></h4><code>status: active · balance: 340 ₽</code><br><code>node: KR-17 · incident: #A-2291</code>", "after": 700}, {"b": "Нашёл ваш договор, Сергей ✅\nБаланс в порядке: **340 ₽**.\n\nНа вашем узле сейчас идут **плановые работы** (авария #A-2291). Связь восстановят до **15:30**. Приносим извинения 🙏", "kb": [["🔔 Сообщить, когда починят"], ["💸 Компенсация за простой"], ["👨‍💻 Позвать оператора"]], "think": 1600, "tap": "Компенсация"}, {"b": "По правилам за простой больше 2 часов начисляем перерасчёт. Я уже оформил заявку 👇\n\n📝 Тикет **#88412**\nКомпенсация: **1 день абонентской платы (25 ₽)**\nЗачислим после восстановления связи.", "kb": [["👍 Спасибо", "🙄 Мало"]], "think": 1400}, {"side": "<h4>🎫 Helpdesk <span>#88412</span></h4><div>Компенсация за простой · авто</div><div class='k'>Создан ботом · SLA: 24 ч · категория «Аварии»</div>", "after": 800}, {"u": "А можно как-то ускорить? Я работаю из дома"}, {"b": "Понимаю, это очень неудобно. Могу:\n1️⃣ подключить **бесплатный мобильный интернет-пакет 10 ГБ** до конца аварии\n2️⃣ передать вас дежурному инженеру", "kb": [["📶 Подключить 10 ГБ"], ["👨‍💻 Связаться с инженером"]], "think": 1500, "tap": "10 ГБ"}, {"b": "Готово! Пакет **10 ГБ** активирован на номере +7 9•• •••-12-08 до 23:59 ✅\nКак только узел заработает — напишу сам.", "think": 1200}, {"side": "<h4>📈 Сегодня <span>analytics</span></h4><div class='big'>83%</div><div class='k'>обращений решено без оператора · среднее время ответа 4 сек</div>", "after": 1300}, {"wait": 500}, {"sys": "— 15:12 —"}, {"b": "🎉 Сергей, связь на вашем узле восстановлена! Если интернет не появился — перезагрузите роутер. Как оцените помощь?", "kb": [["⭐️ 1", "⭐️ 2", "⭐️ 3", "⭐️ 4", "⭐️ 5"]], "tap": "⭐️ 5"}, {"b": "Спасибо за оценку! Хорошего дня 💙"}]);</script>
+</body></html>

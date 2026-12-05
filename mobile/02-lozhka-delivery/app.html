@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ложка — доставка еды</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<style>
+:root{--bg:#FFF8F1;--wh:#fff;--red:#FF4B2B;--red2:#FFE3DC;--ink:#231815;--mut:#9A8A84;--line:#F1E6DE;--gr:#20B26B;--y:#FFC530}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--ink);overflow:hidden;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.app{position:relative;height:100%;max-width:480px;margin:0 auto;overflow:hidden}
+.sb{height:48px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-weight:800;font-size:15px}
+.scr{position:absolute;top:48px;left:0;right:0;bottom:0;overflow-y:auto;padding:4px 20px 120px;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .35s;scrollbar-width:none;background:var(--bg)}
+.scr::-webkit-scrollbar{display:none}
+.scr.off{opacity:0;transform:translateX(60px);pointer-events:none}
+.addr{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.addr .pin{width:44px;height:44px;border-radius:14px;background:var(--red2);display:grid;place-items:center;font-size:20px}
+.addr small{color:var(--mut);font-weight:700;font-size:12px}
+.addr b{display:block;font-size:16px;font-weight:800}
+.addr .bell{margin-left:auto;width:44px;height:44px;border-radius:14px;background:var(--wh);display:grid;place-items:center;position:relative;box-shadow:0 4px 14px rgba(35,24,21,.06)}
+.addr .bell:after{content:"";position:absolute;top:10px;right:11px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+h1{font-family:'Unbounded';font-size:27px;line-height:1.15;letter-spacing:-.02em;margin-bottom:16px}
+h1 span{color:var(--red)}
+.search{display:flex;gap:10px;margin-bottom:18px}
+.search div{flex:1;background:var(--wh);border-radius:18px;padding:15px 16px;color:var(--mut);font-weight:600;font-size:15px;box-shadow:0 6px 18px rgba(35,24,21,.05)}
+.search button{width:52px;border-radius:18px;background:var(--ink);color:#fff;font-size:18px}
+.cats{display:flex;gap:10px;overflow-x:auto;margin:0 -20px 18px;padding:0 20px;scrollbar-width:none}
+.cats button{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:70px;padding:12px 6px;border-radius:22px;background:var(--wh);font-weight:800;font-size:12px;transition:.2s}
+.cats button em{font-style:normal;font-size:28px}
+.cats button.on{background:var(--red);color:#fff;transform:translateY(-3px);box-shadow:0 10px 20px -8px var(--red)}
+.promo{border-radius:26px;background:linear-gradient(120deg,var(--red),#FF7A3D);color:#fff;padding:22px;position:relative;overflow:hidden;margin-bottom:22px}
+.promo h3{font-family:'Unbounded';font-size:20px;line-height:1.2;max-width:200px}
+.promo p{font-size:13px;opacity:.9;margin:6px 0 14px;font-weight:700}
+.promo span.code{background:#fff;color:var(--red);border-radius:12px;padding:8px 12px;font-weight:900;font-size:13px}
+.promo em{position:absolute;right:-6px;bottom:-14px;font-style:normal;font-size:110px;transform:rotate(-12deg);animation:wob 3s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(-4deg) scale(1.05)}}
+.sec{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sec h3{font-family:'Unbounded';font-size:18px}
+.sec a{color:var(--red);font-weight:800;font-size:13px}
+.rest{background:var(--wh);border-radius:24px;overflow:hidden;margin-bottom:14px;box-shadow:0 8px 24px rgba(35,24,21,.06);transition:.2s}
+.rest:active{transform:scale(.98)}
+.rest .pic{height:130px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:58px;position:relative}
+.rest .pic .tm{position:absolute;left:12px;bottom:12px;background:var(--wh);border-radius:12px;padding:6px 10px;font-size:12px;font-weight:900}
+.rest .pic .lk{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;background:var(--wh);display:grid;place-items:center;font-size:16px}
+.rest .bd{padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.rest h4{font-size:17px;font-weight:900}
+.rest p{font-size:13px;color:var(--mut);font-weight:700;margin-top:2px}
+.rest .rt{background:#FFF4D6;border-radius:10px;padding:6px 10px;font-weight:900;font-size:13px}
+/* menu */
+.mh{height:210px;margin:-4px -20px 0;display:grid;place-items:center;font-size:110px;position:relative;background:linear-gradient(160deg,#FFE0C2,#FFC9A8)}
+.mh button{position:absolute;top:10px;width:44px;height:44px;border-radius:14px;background:var(--wh);font-size:18px}
+.mh .bk{left:20px}.mh .lk2{right:20px}
+.mi{background:var(--wh);border-radius:28px 28px 0 0;margin:-28px -20px 0;padding:22px 20px 0;position:relative}
+.mi h2{font-family:'Unbounded';font-size:24px}
+.mi .meta{display:flex;gap:14px;margin:8px 0 16px;font-size:13px;font-weight:800;color:var(--mut)}
+.mi .meta b{color:var(--ink)}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:0 -20px 14px;padding:0 20px;scrollbar-width:none}
+.tabs button{padding:10px 16px;border-radius:14px;background:var(--bg);font-weight:800;font-size:13px;white-space:nowrap}
+.tabs button.on{background:var(--ink);color:#fff}
+.dish{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.dish .im{width:92px;height:92px;border-radius:22px;display:grid;place-items:center;font-size:48px;flex-shrink:0}
+.dish h4{font-size:16px;font-weight:900}
+.dish p{font-size:12px;color:var(--mut);font-weight:700;margin:4px 0 8px;line-height:1.4}
+.dish .pr{display:flex;justify-content:space-between;align-items:center}
+.dish b{font-size:17px;font-weight:900}
+.add{width:36px;height:36px;border-radius:12px;background:var(--red);color:#fff;font-size:22px;font-weight:700;transition:.2s}
+.qty{display:flex;align-items:center;gap:10px;background:var(--red2);border-radius:12px;padding:3px;font-weight:900}
+.qty button{width:30px;height:30px;border-radius:10px;background:var(--wh);color:var(--red);font-weight:900}
+.cartbar{position:absolute;left:16px;right:16px;bottom:24px;background:var(--ink);color:#fff;border-radius:22px;padding:14px 14px 14px 20px;display:flex;align-items:center;justify-content:space-between;font-weight:900;transform:translateY(140%);transition:.45s cubic-bezier(.2,.9,.3,1.2);z-index:5}
+.cartbar.on{transform:none}
+.cartbar small{display:block;font-size:12px;opacity:.6;font-weight:700}
+.cartbar button{background:var(--red);border-radius:16px;padding:14px 18px;font-weight:900}
+.cartbar.bump{animation:bump .35s}
+@keyframes bump{50%{transform:scale(1.04)}}
+/* cart */
+.top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.top button{width:44px;height:44px;border-radius:14px;background:var(--wh);font-size:18px}
+.top h2{font-family:'Unbounded';font-size:20px}
+.ci{display:flex;gap:12px;align-items:center;background:var(--wh);border-radius:20px;padding:12px;margin-bottom:10px}
+.ci .im{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;font-size:32px}
+.ci h4{font-size:15px;font-weight:900}.ci small{color:var(--mut);font-weight:700;font-size:12px}
+.ci .qty{margin-left:auto}
+.box{background:var(--wh);border-radius:22px;padding:16px;margin-bottom:12px}
+.box .rw{display:flex;justify-content:space-between;font-weight:700;margin:8px 0;font-size:15px;color:#5F4E48}
+.box .rw.t{font-size:20px;font-weight:900;color:var(--ink);border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}
+.pay{display:flex;gap:10px;align-items:center;font-weight:800}
+.pay i{width:46px;height:32px;border-radius:8px;background:linear-gradient(135deg,#2B2B2B,#555);font-style:normal;color:#fff;font-size:10px;display:grid;place-items:center}
+.big{width:100%;background:var(--red);color:#fff;border-radius:20px;padding:18px;font-weight:900;font-size:17px;box-shadow:0 14px 30px -12px var(--red);margin-top:6px}
+.tips{display:flex;gap:8px;margin-top:10px}
+.tips button{flex:1;padding:10px;border-radius:12px;background:var(--bg);font-weight:800;font-size:13px}
+.tips button.on{background:var(--ink);color:#fff}
+/* track */
+.map{height:330px;margin:-4px -20px 0;position:relative;overflow:hidden;background:#EAF2E4}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.eta{background:var(--wh);border-radius:28px 28px 0 0;margin:-30px -20px 0;padding:22px 20px;position:relative}
+.eta h2{font-family:'Unbounded';font-size:26px}
+.eta p{color:var(--mut);font-weight:700;font-size:14px;margin-top:4px}
+.steps{display:flex;gap:6px;margin:18px 0}
+.steps i{flex:1;height:6px;border-radius:4px;background:var(--line);overflow:hidden;position:relative}
+.steps i.d{background:var(--gr)}
+.steps i.c:after{content:"";position:absolute;inset:0;background:var(--gr);animation:ld 2s ease-in-out infinite;transform-origin:left}
+@keyframes ld{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.cour{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:20px;padding:14px}
+.cour .av{width:52px;height:52px;border-radius:50%;background:var(--y);display:grid;place-items:center;font-size:24px}
+.cour h4{font-weight:900}.cour small{color:var(--mut);font-weight:700}
+.cour button{margin-left:auto;width:46px;height:46px;border-radius:14px;background:var(--gr);color:#fff;font-size:18px}
+.tl{margin-top:16px;display:grid;gap:12px}
+.tl div{display:flex;gap:12px;align-items:center;font-weight:800;font-size:14px}
+.tl div i{width:26px;height:26px;border-radius:50%;background:var(--gr);color:#fff;display:grid;place-items:center;font-style:normal;font-size:12px}
+.tl div.n{color:var(--mut)}.tl div.n i{background:var(--line)}
+.tl small{margin-left:auto;color:var(--mut)}
+.tap{position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(255,75,43,.25);border:2px solid var(--red);pointer-events:none;z-index:99;transform:translate(-50%,-50%) scale(0);transition:transform .25s}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<div class="sb"><span>9:41</span><span>●●● ⌁ ▮</span></div>
+<div class="scr" id="s-home">
+  <div class="addr"><div class="pin">📍</div><div><small>Доставка сюда ▾</small><b>Тверская, 18 · кв. 42</b></div><div class="bell">🔔</div></div>
+  <h1>Что приготовим<br>вам <span>сегодня?</span></h1>
+  <div class="search"><div>🔍 Пицца, суши, бургеры…</div><button>⚙</button></div>
+  <div class="cats" id="cats"></div>
+  <div class="promo"><h3>−30% на первый заказ</h3><p>от 990 ₽ в любом ресторане</p><span class="code">LOZHKA30</span><em>🍔</em></div>
+  <div class="sec"><h3>Рядом с вами</h3><a>Все 148</a></div>
+  <div id="rests"></div>
+</div>
+<div class="scr off" id="s-menu">
+  <div class="mh"><button class="bk" data-go="home">←</button><button class="lk2">♡</button>🍕</div>
+  <div class="mi"><h2>Пиццерия «Тесто»</h2><div class="meta"><span>⭐ <b>4.9</b> (2,1к)</span><span>🛵 <b>25–35</b> мин</span><span>🚚 <b>0 ₽</b></span></div>
+  <div class="tabs" id="mtabs"><button class="on">Хиты</button><button>Пицца</button><button>Закуски</button><button>Напитки</button><button>Десерты</button></div>
+  <div id="dishes"></div></div>
+</div>
+<div class="scr off" id="s-cart">
+  <div class="top"><button data-go="menu">←</button><h2>Ваш заказ</h2></div>
+  <div id="cartl"></div>
+  <div class="box"><div style="font-weight:900;margin-bottom:6px">Чаевые курьеру</div><div class="tips" id="tips"><button>0 ₽</button><button class="on">100 ₽</button><button>150 ₽</button><button>200 ₽</button></div></div>
+  <div class="box"><div class="pay"><i>VISA</i>•••• 4417<span style="margin-left:auto;color:var(--red)">Изменить</span></div></div>
+  <div class="box" id="sum"></div>
+  <button class="big" id="order">Оформить заказ</button>
+</div>
+<div class="scr off" id="s-track">
+  <div class="map"><svg viewBox="0 0 390 330" id="map"></svg></div>
+  <div class="eta"><h2 id="etat">Курьер в пути · 14 мин</h2><p>Заказ №4821 · Пиццерия «Тесто»</p><div class="steps"><i class="d"></i><i class="d"></i><i class="c"></i><i></i></div>
+  <div class="cour"><div class="av">🧑</div><div><h4>Артём</h4><small>⭐ 4.97 · самокат</small></div><button>📞</button></div>
+  <div class="tl"><div><i>✓</i>Заказ принят<small>19:02</small></div><div><i>✓</i>Готовится<small>19:05</small></div><div><i>✓</i>Передан курьеру<small>19:21</small></div><div class="n"><i></i>Доставлен<small>~19:35</small></div></div>
+  <button class="big" data-go="home" style="margin-top:18px;background:var(--ink);box-shadow:none">На главную</button></div>
+</div>
+<div class="cartbar" id="cb"><div><small id="cbn">1 товар · 25 мин</small><span id="cbs">0 ₽</span></div><button data-go="cart">Корзина →</button></div>
+<div class="tap" id="tap"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fm=n=>n.toLocaleString('ru-RU')+' ₽';
+$('#cats').innerHTML=[['🍕','Пицца'],['🍣','Суши'],['🍔','Бургеры'],['🥗','Салаты'],['🍜','Вок'],['🍰','Десерты'],['☕','Кофе']].map((c,i)=>`<button class="${i==0?'on':''}"><em>${c[0]}</em>${c[1]}</button>`).join('');
+$('#cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#cats button').forEach(x=>x.classList.toggle('on',x==b))};
+const RS=[['Пиццерия «Тесто»','Пицца · Италия · ₽₽','4.9','25 мин','#FFE0C2','🍕🍅'],['Суши-бар «Волна»','Роллы · Япония · ₽₽','4.8','35 мин','#DDEBFF','🍣🥢'],['Бургерная «Гриль»','Бургеры · США · ₽','4.7','20 мин','#FFE7B8','🍔🍟']];
+$('#rests').innerHTML=RS.map((r,i)=>`<div class="rest" ${i==0?'data-go="menu"':''}><div class="pic" style="background:${r[4]}">${[...r[5]].filter(x=>x.trim()).join('')}<span class="tm">🛵 ${r[3]}</span><span class="lk">♡</span></div><div class="bd"><div><h4>${r[0]}</h4><p>${r[1]} · доставка 0 ₽</p></div><span class="rt">⭐ ${r[2]}</span></div></div>`).join('');
+const DS=[{id:1,n:'Маргарита',d:'Томаты, моцарелла, базилик · 30 см',p:590,e:'🍕',c:'#FFE6D5'},{id:2,n:'Пепперони',d:'Острая колбаска, моцарелла, томатный соус',p:690,e:'🍕',c:'#FFDCD2'},{id:3,n:'Карбонара',d:'Бекон, пармезан, сливки, желток',p:740,e:'🥓',c:'#FFF1D0'},{id:4,n:'Брускетта с томатами',d:'Чиабатта, томаты, песто · 4 шт',p:390,e:'🥖',c:'#E8F3DC'},{id:5,n:'Тирамису',d:'Маскарпоне, савоярди, эспрессо',p:350,e:'🍰',c:'#F3E4D7'},{id:6,n:'Лимонад «Цитрус»',d:'Домашний, 0,5 л',p:220,e:'🍋',c:'#FFF6C9'}];
+const cart={};
+function dishes(){$('#dishes').innerHTML=DS.map(d=>`<div class="dish"><div class="im" style="background:${d.c}">${d.e}</div><div style="flex:1"><h4>${d.n}</h4><p>${d.d}</p><div class="pr"><b>${fm(d.p)}</b>${cart[d.id]?`<div class="qty"><button data-q="${d.id}" data-d="-1">−</button>${cart[d.id]}<button data-q="${d.id}" data-d="1">+</button></div>`:`<button class="add" data-q="${d.id}" data-d="1">+</button>`}</div></div></div>`).join('')}
+dishes();
+function total(){return DS.reduce((s,d)=>s+(cart[d.id]||0)*d.p,0)}
+function bar(){const n=Object.values(cart).reduce((a,b)=>a+b,0);$('#cb').classList.toggle('on',n>0&&(cur=='menu'));$('#cbn').textContent=`${n} ${n==1?'товар':n<5?'товара':'товаров'} · 25 мин`;$('#cbs').textContent=fm(total());$('#cb').classList.remove('bump');void $('#cb').offsetWidth;$('#cb').classList.add('bump')}
+document.addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q){const id=q.dataset.q;cart[id]=Math.max(0,(cart[id]||0)+ +q.dataset.d);if(!cart[id])delete cart[id];dishes();cartList();bar()}});
+let tip=100;
+function cartList(){$('#cartl').innerHTML=DS.filter(d=>cart[d.id]).map(d=>`<div class="ci"><div class="im" style="background:${d.c}">${d.e}</div><div><h4>${d.n}</h4><small>${fm(d.p)}</small></div><div class="qty"><button data-q="${d.id}" data-d="-1">−</button>${cart[d.id]}<button data-q="${d.id}" data-d="1">+</button></div></div>`).join('');const t=total(),disc=Math.round(t*.3);$('#sum').innerHTML=`<div class="rw"><span>Товары</span><span>${fm(t)}</span></div><div class="rw" style="color:var(--gr)"><span>Промокод LOZHKA30</span><span>−${fm(disc)}</span></div><div class="rw"><span>Доставка</span><span>0 ₽</span></div><div class="rw"><span>Чаевые</span><span>${fm(tip)}</span></div><div class="rw t"><span>Итого</span><span>${fm(t-disc+tip)}</span></div>`}
+$('#tips').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#tips button').forEach(x=>x.classList.toggle('on',x==b));tip=parseInt(b.textContent);cartList()};
+let cur='home';
+function go(s){if(s==cur)return;$('#s-'+cur).classList.add('off');$('#s-'+s).classList.remove('off');$('#s-'+s).scrollTop=0;cur=s;bar();if(s=='cart')cartList();if(s=='track')track()}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+$('#order').onclick=()=>go('track');
+// map
+function track(){let m='<rect width="390" height="330" fill="#EAF2E4"/>';[[0,60,390,22],[0,190,390,26],[90,0,22,330],[260,0,26,330],[0,280,390,16]].forEach(r=>m+=`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" fill="#fff"/>`);
+ [[20,100,60,70],[130,100,110,70],[300,100,70,70],[20,10,60,40],[130,10,110,40],[300,230,70,40],[130,230,110,40]].forEach((b,i)=>m+=`<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" rx="8" fill="${i==3?'#CFE7C1':'#DCE6D4'}"/>`);
+ m+=`<circle cx="330" cy="40" r="30" fill="#BFE0F2"/><path id="rt" d="M50,203 L101,203 L101,71 L273,71 L273,140" fill="none" stroke="#FF4B2B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 8"/><g><circle cx="50" cy="203" r="16" fill="#231815"/><text x="50" y="208" text-anchor="middle" font-size="14">🍕</text></g><g><circle cx="273" cy="148" r="18" fill="#FF4B2B"><animate attributeName="r" values="16;24;16" dur="1.6s" repeatCount="indefinite"/></circle><text x="273" y="153" text-anchor="middle" font-size="16">🏠</text></g><g><circle r="17" fill="#fff" stroke="#20B26B" stroke-width="3"/><text y="6" text-anchor="middle" font-size="16">🛵</text><animateMotion dur="14s" repeatCount="indefinite" keyPoints="0.15;0.9" keyTimes="0;1"><mpath href="#rt"/></animateMotion></g>`;
+ $('#map').innerHTML=m;let mins=14;clearInterval(window._e);window._e=setInterval(()=>{mins=Math.max(1,mins-1);$('#etat').textContent=`Курьер в пути · ${mins} мин`},2200)}
+const q=new URLSearchParams(location.search);
+if(q.get('s')=='menu'){cart[2]=1;cart[5]=1;dishes();go('menu');}
+if(q.get('s')=='track'){go('track')}
+if(q.get('s')=='cart'){cart[1]=2;cart[6]=1;go('cart')}
+function tapAt(el){const r=el.getBoundingClientRect(),a=$('#app').getBoundingClientRect(),t=$('#tap');t.style.left=r.left-a.left+r.width/2+'px';t.style.top=r.top-a.top+r.height/2+'px';t.style.transform='translate(-50%,-50%) scale(1)';setTimeout(()=>t.style.transform='translate(-50%,-50%) scale(0)',260);el.click()}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function demo(){await wait(2200);tapAt($$('#cats button')[2]);await wait(900);tapAt($$('#cats button')[0]);await wait(900);$('#s-home').scrollTo({top:260,behavior:'smooth'});await wait(1600);tapAt($('.rest[data-go]'));await wait(1600);tapAt($$('#dishes [data-q]')[1]);await wait(900);tapAt($$('#dishes .add')[2]);await wait(900);tapAt($$('#dishes .qty [data-d="1"]')[0]);await wait(900);$('#s-menu').scrollTo({top:220,behavior:'smooth'});await wait(1200);tapAt($$('#dishes .add')[3]);await wait(1200);tapAt($('#cb button'));await wait(1800);tapAt($$('#tips button')[2]);await wait(1400);tapAt($('#order'));await wait(6000)}
+if(q.get('demo'))demo();
+</script>
+</body>
+</html>

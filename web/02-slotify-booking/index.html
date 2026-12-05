@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slotify — онлайн-запись в барбершоп</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<style>
+:root{--bg:#0D0E0B;--p1:#16171A;--p2:#1E2023;--line:#2A2C30;--lime:#C8F53A;--txt:#EEEEE6;--mut:#8A8C86;--red:#FF5C4D}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Onest',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:300px 1fr 380px;min-height:100vh}
+/* side */
+.side{background:var(--p1);border-right:1px solid var(--line);padding:30px 26px;display:flex;flex-direction:column;gap:30px;position:sticky;top:0;height:100vh}
+.logo{font-family:'Geologica';font-weight:800;font-size:26px;display:flex;align-items:center;gap:10px;letter-spacing:-.03em}
+.logo span{width:34px;height:34px;border-radius:10px;background:var(--lime);display:grid;place-items:center;color:#111;font-size:18px}
+.shop{background:var(--p2);border-radius:20px;padding:18px;position:relative;overflow:hidden}
+.shop .pic{height:120px;border-radius:14px;margin-bottom:14px;background:repeating-linear-gradient(135deg,#C8F53A 0 14px,#111 14px 28px,#EEE 28px 42px,#111 42px 56px);animation:pole 3s linear infinite;background-size:79px 79px;position:relative}
+.shop .pic:after{content:"BLADE & BEARD";position:absolute;inset:auto 0 0;padding:10px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-family:'Geologica';font-weight:800;font-size:18px;color:#fff}
+@keyframes pole{to{background-position:79px 0}}
+.shop h4{font-family:'Geologica';font-size:15px}
+.shop p{font-size:13px;color:var(--mut);margin-top:4px;line-height:1.5}
+.rate{display:flex;gap:6px;align-items:center;margin-top:10px;font-size:13px;font-weight:600}.rate b{color:var(--lime)}
+.menu{display:grid;gap:4px}
+.menu button{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;text-align:left;font-weight:600;font-size:14px;color:var(--mut);transition:.2s}
+.menu button:hover{background:var(--p2);color:var(--txt)}
+.menu button.on{background:var(--lime);color:#111}
+.menu i{width:20px;text-align:center;font-style:normal}
+.who{margin-top:auto;display:flex;align-items:center;gap:12px;font-size:13px}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-family:'Geologica';font-weight:700;color:#111;flex-shrink:0}
+/* main */
+main{padding:34px 44px;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+h1{font-family:'Geologica';font-size:40px;font-weight:800;letter-spacing:-.04em}
+h1 small{display:block;font-size:14px;color:var(--mut);font-weight:500;letter-spacing:0;margin-top:6px;font-family:'Onest'}
+.prog{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut);font-weight:600}
+.prog i{width:34px;height:6px;border-radius:4px;background:var(--line);transition:.4s}.prog i.on{background:var(--lime)}
+.pane{animation:slide .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes slide{from{opacity:0;transform:translateY(18px)}}
+.sec-t{font-family:'Geologica';font-size:15px;color:var(--mut);margin:26px 0 14px;font-weight:600;text-transform:uppercase;letter-spacing:.1em}
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.s{background:var(--p1);border:1.5px solid var(--line);border-radius:20px;padding:22px;display:flex;gap:16px;align-items:center;text-align:left;transition:.25s;position:relative}
+.s:hover{border-color:#44474c;transform:translateY(-2px)}
+.s.on{border-color:var(--lime);background:linear-gradient(135deg,rgba(200,245,58,.1),transparent)}
+.s .ic{width:56px;height:56px;border-radius:16px;background:var(--p2);display:grid;place-items:center;font-size:26px;flex-shrink:0}
+.s.on .ic{background:var(--lime)}
+.s h3{font-family:'Geologica';font-size:17px;margin-bottom:4px}
+.s p{font-size:13px;color:var(--mut)}
+.s .pr{margin-left:auto;text-align:right;font-family:'Geologica';font-weight:700;font-size:18px;white-space:nowrap}
+.s .pr small{display:block;font-size:12px;color:var(--mut);font-weight:500;font-family:'Onest'}
+.s .chk{position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:50%;background:var(--lime);color:#111;display:grid;place-items:center;font-size:12px;font-weight:900;transform:scale(0);transition:.3s cubic-bezier(.3,1.6,.5,1)}
+.s.on .chk{transform:scale(1)}
+.masters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.m{background:var(--p1);border:1.5px solid var(--line);border-radius:22px;padding:22px 16px;text-align:center;transition:.25s}
+.m:hover{transform:translateY(-3px)}
+.m.on{border-color:var(--lime)}
+.m .av{width:84px;height:84px;margin:0 auto 14px;font-size:28px;position:relative}
+.m .av:after{content:"";position:absolute;right:4px;bottom:4px;width:16px;height:16px;border-radius:50%;background:#3BD16F;border:3px solid var(--p1)}
+.m h3{font-family:'Geologica';font-size:16px}
+.m p{font-size:12px;color:var(--mut);margin:4px 0 10px}
+.m .st{font-size:13px;font-weight:700}.m .st b{color:var(--lime)}
+.lvl{display:inline-block;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;background:var(--p2);margin-top:10px}
+.dt{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
+.cal{background:var(--p1);border:1px solid var(--line);border-radius:22px;padding:22px}
+.calh{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-family:'Geologica';font-weight:700;font-size:18px}
+.calh button{width:34px;height:34px;border-radius:10px;background:var(--p2)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.days .h{font-size:12px;color:var(--mut);font-weight:600;padding:6px 0}
+.d{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;font-weight:600;font-size:15px;transition:.2s;position:relative}
+.d:hover:not(:disabled){background:var(--p2)}
+.d:disabled{color:#45474b;cursor:default;text-decoration:line-through}
+.d.on{background:var(--lime);color:#111}
+.d.today:after{content:"";position:absolute;bottom:6px;width:4px;height:4px;border-radius:50%;background:var(--lime)}
+.d.on.today:after{background:#111}
+.slots{background:var(--p1);border:1px solid var(--line);border-radius:22px;padding:22px}
+.slots h4{font-family:'Geologica';font-size:18px;margin-bottom:4px}
+.slots p{font-size:13px;color:var(--mut);margin-bottom:16px}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.t{padding:13px 0;border-radius:12px;background:var(--p2);font-weight:700;font-size:15px;transition:.2s;animation:slide .4s both}
+.t:hover:not(:disabled){background:#2a2d31}
+.t:disabled{opacity:.3;text-decoration:line-through;cursor:default}
+.t.on{background:var(--lime);color:#111}
+.grp{font-size:12px;color:var(--mut);font-weight:600;margin:14px 0 8px;grid-column:1/-1}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px}
+.f label{display:block;font-size:12px;color:var(--mut);font-weight:600;margin-bottom:8px;letter-spacing:.05em;text-transform:uppercase}
+.f input,.f textarea{width:100%;background:var(--p1);border:1.5px solid var(--line);border-radius:14px;padding:16px;outline:0;transition:.2s;color:var(--txt);font:inherit;resize:none}
+.f input:focus,.f textarea:focus{border-color:var(--lime)}
+.f.err input{border-color:var(--red)}
+.f.full{grid-column:1/-1}
+.tg{display:flex;align-items:center;gap:12px;font-size:14px;cursor:pointer;color:var(--mut)}
+.tg i{width:46px;height:26px;border-radius:20px;background:var(--line);position:relative;transition:.3s}
+.tg i:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.3s}
+.tg.on i{background:var(--lime)}.tg.on i:after{left:23px;background:#111}
+/* summary */
+.sum{background:var(--p1);border-left:1px solid var(--line);padding:34px 30px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.sum h2{font-family:'Geologica';font-size:22px;margin-bottom:22px}
+.ticket{background:var(--p2);border-radius:22px;padding:22px;position:relative}
+.ticket:before,.ticket:after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:var(--p1);top:calc(100% - 92px)}
+.ticket:before{left:-13px}.ticket:after{right:-13px}
+.ti{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ti:last-of-type{border:0}
+.ti .ic{width:40px;height:40px;border-radius:12px;background:var(--p1);display:grid;place-items:center;font-size:18px;flex-shrink:0}
+.ti small{display:block;font-size:12px;color:var(--mut)}
+.ti b{font-size:15px;font-weight:600}
+.ti.empty b{color:#55575b;font-weight:500}
+.ti.fill{animation:flash .6s}
+@keyframes flash{0%{background:rgba(200,245,58,.18)}}
+.total{border-top:2px dashed var(--line);margin-top:14px;padding-top:18px;display:flex;justify-content:space-between;align-items:end}
+.total span{color:var(--mut);font-size:13px}
+.total b{font-family:'Geologica';font-size:30px}
+.go{margin-top:auto;background:var(--lime);color:#111;font-weight:800;font-size:16px;padding:20px;border-radius:16px;transition:.25s;display:flex;justify-content:space-between;align-items:center}
+.go:disabled{background:var(--line);color:var(--mut);cursor:not-allowed}
+.go:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 16px 40px -14px rgba(200,245,58,.6)}
+.back{margin-top:10px;color:var(--mut);font-size:14px;padding:10px}
+.perks{margin-top:22px;display:grid;gap:10px;font-size:13px;color:var(--mut)}
+.perks div{display:flex;gap:10px}.perks b{color:var(--lime)}
+/* success */
+.succ{text-align:center;padding:30px 0;max-width:560px;margin:0 auto}
+.big{width:120px;height:120px;border-radius:50%;background:var(--lime);color:#111;display:grid;place-items:center;margin:0 auto 26px;animation:pop .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(0) rotate(-90deg)}}
+.big svg path{stroke-dasharray:60;stroke-dashoffset:60;animation:dr .5s .4s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.succ h2{font-family:'Geologica';font-size:38px;letter-spacing:-.03em}
+.succ p{color:var(--mut);margin:12px 0 28px;line-height:1.6}
+.pass{background:var(--p1);border:1px solid var(--line);border-radius:24px;padding:24px;display:grid;grid-template-columns:1fr auto;gap:20px;text-align:left;align-items:center}
+.qr{width:120px;height:120px;display:grid;grid-template-columns:repeat(21,1fr);background:#fff;padding:8px;border-radius:12px}
+.qr i{background:#111}
+.acts{display:flex;gap:10px;justify-content:center;margin-top:24px}
+.acts button{padding:14px 20px;border-radius:14px;background:var(--p2);font-weight:600;font-size:14px}
+/* admin */
+.adm{background:var(--p1);border:1px solid var(--line);border-radius:22px;padding:24px;overflow:auto}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.kp div{background:var(--p1);border:1px solid var(--line);border-radius:18px;padding:18px}
+.kp small{color:var(--mut);font-size:12px}.kp b{display:block;font-family:'Geologica';font-size:28px;margin-top:6px}.kp em{font-style:normal;font-size:12px;color:var(--lime);font-weight:700}
+.gantt{display:grid;grid-template-columns:150px 1fr;row-gap:14px;min-width:820px}
+.hours{display:grid;grid-template-columns:repeat(11,1fr);font-size:12px;color:var(--mut)}
+.trk{position:relative;height:52px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/11));border-radius:10px}
+.bk{position:absolute;top:6px;bottom:6px;border-radius:10px;padding:6px 10px;font-size:12px;font-weight:700;color:#111;overflow:hidden;white-space:nowrap;animation:grow .7s both cubic-bezier(.2,.8,.2,1);transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}}
+.bk small{display:block;font-weight:500;opacity:.7}
+.mrow{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
+.mrow .av{width:36px;height:36px;font-size:13px}
+.now{position:absolute;top:-8px;bottom:-8px;width:2px;background:var(--red);left:46%}
+.now:before{content:"14:05";position:absolute;bottom:-20px;left:-16px;font-size:11px;color:var(--red);font-weight:700}
+.cr{font-size:12px;color:#55575b;margin-top:18px;line-height:1.6}
+@media(max-width:1200px){.app{grid-template-columns:1fr}.side,.sum{position:static;height:auto}.side{display:none}.masters{grid-template-columns:repeat(2,1fr)}.dt,.svc{grid-template-columns:1fr}main{padding:24px 18px}h1{font-size:30px}.form{grid-template-columns:1fr}.kp{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="logo"><span>✂</span>Slotify</div>
+  <div class="shop"><div class="pic"></div><h4>Blade &amp; Beard · Патриаршие</h4><p>Малая Бронная, 24 · ежедневно 10:00–22:00</p><div class="rate"><b>★ 4.97</b> · 1 284 отзыва</div></div>
+  <div class="menu" id="menu"><button class="on" data-v="book"><i>◷</i>Онлайн-запись</button><button data-v="admin"><i>▦</i>Панель администратора</button><button data-v="book"><i>♡</i>Мои записи</button><button data-v="book"><i>✦</i>Бонусы · 340 б.</button></div>
+  <div class="who"><div class="av" style="background:#C8F53A">ДК</div><div><b>Дмитрий К.</b><br><span style="color:var(--mut)">постоянный клиент</span></div></div>
+</aside>
+
+<main id="main"></main>
+
+<aside class="sum" id="sumWrap">
+  <h2>Ваша запись</h2>
+  <div class="ticket" id="ticket"></div>
+  <div class="perks"><div><b>✓</b>Бесплатная отмена за 2 часа</div><div><b>✓</b>Напомним в Telegram за день и за час</div><div><b>✓</b>+5% бонусами с каждого визита</div></div>
+  <button class="go" id="go" disabled><span id="goT">Выберите услугу</span><span>→</span></button>
+  <button class="back" id="back" style="visibility:hidden">← Назад</button>
+  <div class="cr">Концепт веб-приложения онлайн-записи · Никита Кустов</div>
+</aside>
+</div>
+
+<script>
+const S=[{id:1,n:'Мужская стрижка',d:'Консультация, мытьё, укладка',t:60,p:2200,ic:'✂'},{id:2,n:'Стрижка + борода',d:'Комплекс с горячим полотенцем',t:90,p:3400,ic:'🧔'},{id:3,n:'Королевское бритьё',d:'Опасной бритвой, уход',t:45,p:1900,ic:'🪒'},{id:4,n:'Детская стрижка',d:'До 12 лет, мультики в подарок',t:45,p:1500,ic:'⭐'},{id:5,n:'Камуфляж седины',d:'Тонирование волос или бороды',t:30,p:1600,ic:'🎨'},{id:6,n:'Отец + сын',d:'Две стрижки одновременно',t:60,p:3300,ic:'👨‍👦'}];
+const M=[{id:1,n:'Артём',l:'Топ-барбер',r:4.99,c:'#C8F53A',k:12,x:'+20%'},{id:2,n:'Тимур',l:'Арт-директор',r:5.0,c:'#FFB547',k:9,x:'+40%'},{id:3,n:'Марк',l:'Барбер',r:4.94,c:'#7FD8FF',k:6,x:''},{id:4,n:'Лев',l:'Барбер',r:4.91,c:'#FF8FB1',k:3,x:''}];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const st={step:0,s:null,m:null,d:null,t:null,name:'',phone:''};
+const today=new Date(2026,11,4);let view=new Date(2026,11,1);
+const mon=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const mon2=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const wd=['вс','пн','вт','ср','чт','пт','сб'];
+const price=()=>st.s?Math.round(S.find(x=>x.id==st.s).p*(1+(st.m?+(M.find(x=>x.id==st.m).x||'0').replace(/\D/g,'')/100:0))/10)*10:0;
+const fmt=n=>n.toLocaleString('ru-RU')+' ₽';
+const titles=['Выберите услугу','Выберите мастера','Дата и время','Контакты'];
+function main(){const m=$('#main');
+ const head=`<div class="top"><h1>${titles[st.step]}<small>Шаг ${st.step+1} из 4 · запись займёт меньше минуты</small></h1><div class="prog">${[0,1,2,3].map(i=>`<i class="${i<=st.step?'on':''}"></i>`).join('')}</div></div>`;
+ if(st.step==0)m.innerHTML=head+`<div class="pane"><div class="sec-t">Популярное</div><div class="svc">${S.map(s=>`<button class="s ${st.s==s.id?'on':''}" data-s="${s.id}"><span class="chk">✓</span><div class="ic">${s.ic}</div><div><h3>${s.n}</h3><p>${s.d} · ${s.t} мин</p></div><div class="pr">от ${fmt(s.p)}<small>${s.t} мин</small></div></button>`).join('')}</div></div>`;
+ if(st.step==1)m.innerHTML=head+`<div class="pane"><div class="sec-t">Свободны сегодня</div><div class="masters">${M.map(x=>`<button class="m ${st.m==x.id?'on':''}" data-m="${x.id}"><div class="av" style="background:${x.c}">${x.n[0]}</div><h3>${x.n}</h3><p>${x.l} · ${x.k} лет опыта</p><div class="st"><b>★ ${x.r}</b> · ${Math.round(x.r*97)} отзывов</div><span class="lvl">${x.x?'Цена '+x.x:'Базовая цена'}</span></button>`).join('')}</div><div class="sec-t">Или</div><button class="s" data-m="any" style="max-width:420px"><div class="ic">🎲</div><div><h3>Любой свободный мастер</h3><p>Подберём ближайшее время</p></div></button></div>`;
+ if(st.step==2){m.innerHTML=head+`<div class="pane dt"><div class="cal"><div class="calh"><button id="pm">‹</button>${mon[view.getMonth()]} ${view.getFullYear()}<button id="nm">›</button></div><div class="days">${['пн','вт','ср','чт','пт','сб','вс'].map(d=>`<div class="h">${d}</div>`).join('')}${cal()}</div></div><div class="slots" id="slots"></div></div>`;
+  $('#pm').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);if(view<new Date(2026,11,1))view=new Date(2026,11,1);main()};$('#nm').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);main()};slots()}
+ if(st.step==3){m.innerHTML=head+`<div class="pane form"><div class="f"><label>Имя</label><input id="nm1" value="${st.name}" placeholder="Как к вам обращаться"></div><div class="f"><label>Телефон</label><input id="ph" value="${st.phone}" placeholder="+7 (___) ___-__-__"></div><div class="f full"><label>Комментарий мастеру</label><textarea rows="3" placeholder="Например: хочу как на фото, покажу на месте"></textarea></div><div class="f full" style="display:flex;flex-direction:column;gap:14px"><label class="tg on"><i></i>Напомнить в Telegram</label><label class="tg"><i></i>Списать 340 бонусов</label></div></div>`;
+  $('#ph').oninput=e=>{let d=e.target.value.replace(/\D/g,'').replace(/^[78]/,'').slice(0,10);let r='+7';if(d.length)r+=' ('+d.slice(0,3);if(d.length>=3)r+=') '+d.slice(3,6);if(d.length>=6)r+='-'+d.slice(6,8);if(d.length>=8)r+='-'+d.slice(8);e.target.value=r;st.phone=r;sum()};
+  $('#nm1').oninput=e=>{st.name=e.target.value;sum()};$$('.tg').forEach(t=>t.onclick=()=>t.classList.toggle('on'))}
+ sum()}
+function cal(){const y=view.getFullYear(),mo=view.getMonth(),first=(new Date(y,mo,1).getDay()+6)%7,n=new Date(y,mo+1,0).getDate();let h='';for(let i=0;i<first;i++)h+='<span></span>';
+ for(let d=1;d<=n;d++){const dt=new Date(y,mo,d),past=dt<today,full=(d*7+mo)%9==0;const k=dt.toDateString();h+=`<button class="d ${st.d==k?'on':''} ${dt.toDateString()==today.toDateString()?'today':''}" data-d="${k}" ${past||full?'disabled':''}>${d}</button>`}return h}
+function slots(){const el=$('#slots');if(!st.d){el.innerHTML='<h4>Выберите день</h4><p>Слоты появятся здесь</p><div style="height:220px;display:grid;place-items:center;color:#45474b;font-size:60px">◷</div>';return}
+ const dt=new Date(st.d),seed=dt.getDate()+(st.m||1);const T=[];for(let h=10;h<22;h++)for(const mm of ['00','30'])T.push(h+':'+mm);
+ let html=`<h4>${dt.getDate()} ${mon2[dt.getMonth()]}, ${wd[dt.getDay()]}</h4><p>${T.length-6} свободных окон · мастер ${st.m&&st.m!='any'?M.find(x=>x.id==st.m).n:'любой'}</p><div class="tl">`;
+ [['Утро',0,4],['День',4,16],['Вечер',16,24]].forEach(([g,a,b])=>{html+=`<div class="grp">${g}</div>`;T.slice(a,b).forEach((t,i)=>{const busy=((i+a)*seed)%5==1;html+=`<button class="t ${st.t==t?'on':''}" style="animation-delay:${(i+a)*.015}s" data-t="${t}" ${busy?'disabled':''}>${t}</button>`})});
+ el.innerHTML=html+'</div>'}
+function sum(){const s=S.find(x=>x.id==st.s),m=M.find(x=>x.id==st.m);const dt=st.d?new Date(st.d):null;
+ const rows=[['✂','Услуга',s&&s.n],['☺','Мастер',st.m=='any'?'Любой свободный':m&&m.n+' · '+m.l],['◷','Дата и время',dt&&`${dt.getDate()} ${mon2[dt.getMonth()]}${st.t?', '+st.t:''}`],['☏','Контакты',st.phone.length>16&&st.phone]];
+ const prev=$('#ticket').dataset.f||'';const fl=rows.map(r=>r[2]?1:0).join('');
+ $('#ticket').innerHTML=rows.map((r,i)=>`<div class="ti ${r[2]?'':'empty'} ${r[2]&&prev[i]=='0'?'fill':''}"><div class="ic">${r[0]}</div><div><small>${r[1]}</small><b>${r[2]||'не выбрано'}</b></div></div>`).join('')+`<div class="total"><div><span>К оплате в салоне</span><br><span>${s?s.t+' мин':''}</span></div><b>${fmt(price())}</b></div>`;
+ $('#ticket').dataset.f=fl;
+ const ok=[st.s,st.m,st.d&&st.t,st.name.length>1&&st.phone.length>17][st.step];
+ $('#go').disabled=!ok;$('#goT').textContent=ok?(st.step==3?'Записаться':'Далее'):titles[st.step];$('#back').style.visibility=st.step?'visible':'hidden'}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-s],[data-m],[data-d],[data-t]');if(!t)return;
+ if(t.dataset.s){st.s=+t.dataset.s;main()}if(t.dataset.m){st.m=t.dataset.m=='any'?'any':+t.dataset.m;main()}if(t.dataset.d){st.d=t.dataset.d;st.t=null;$$('.d').forEach(x=>x.classList.toggle('on',x==t));slots();sum()}if(t.dataset.t){st.t=t.dataset.t;$$('.t').forEach(x=>x.classList.toggle('on',x==t));sum()}});
+$('#go').onclick=()=>{if(st.step<3){st.step++;main()}else done()};
+$('#back').onclick=()=>{st.step--;main()};
+function done(){const dt=new Date(st.d),m=M.find(x=>x.id==st.m);let q='';for(let i=0;i<441;i++){const x=i%21,y=i/21|0;const f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);const ring=f&&((x%14==0||x%14==6||y%14==0||y%14==6)||((x%14>1&&x%14<5)&&(y%14>1&&y%14<5)));q+=`<i style="opacity:${f?(ring?1:0):((x*7+y*13+x*y)%3==0?1:0)}"></i>`}
+ $('#main').innerHTML=`<div class="pane succ"><div class="big"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Вы записаны!</h2><p>${st.name}, ждём вас ${dt.getDate()} ${mon2[dt.getMonth()]} в ${st.t}. Напоминание придёт в Telegram за день и за час до визита.</p><div class="pass"><div><small style="color:var(--mut)">Запись № SL-48213</small><h3 style="font-family:Geologica;font-size:22px;margin:6px 0">${S.find(x=>x.id==st.s).n}</h3><div style="color:var(--mut);font-size:14px">${st.m=='any'?'Мастер подберётся автоматически':'Мастер: '+m.n}<br>Blade &amp; Beard, Малая Бронная, 24</div><div style="font-family:Geologica;font-size:26px;margin-top:12px;color:var(--lime)">${fmt(price())}</div></div><div class="qr">${q}</div></div><div class="acts"><button>📅 В календарь</button><button>📍 Маршрут</button><button id="again">Новая запись</button></div></div>`;
+ $('#sumWrap').style.opacity=.4;$('#go').disabled=true;$('#again').onclick=()=>{Object.assign(st,{step:0,s:null,m:null,d:null,t:null});$('#sumWrap').style.opacity=1;main()}}
+// admin
+function admin(){const bk=[[0,[[0,1,'Иван П.','Стрижка'],[1.5,1.5,'Олег С.','Стрижка + борода'],[4,1,'Никита Р.','Стрижка'],[6,1.5,'Сергей','Комплекс'],[8.5,.75,'Глеб','Бритьё']]],[1,[[.5,1.5,'Антон','Комплекс'],[3,1,'Марат','Стрижка'],[4.5,2,'VIP: Алексей','Отец + сын'],[7.5,1,'Павел','Стрижка']]],[2,[[0,.75,'Егор','Детская'],[1,1,'Роман','Стрижка'],[3.5,.5,'Илья','Камуфляж'],[5,1.5,'Денис','Комплекс'],[8,1,'Артур','Стрижка']]],[3,[[2,1,'Кирилл','Стрижка'],[4,1.5,'Фёдор','Стрижка + борода'],[6.5,.75,'Ян','Бритьё'],[9,1,'Лука','Стрижка']]]];
+ $('#main').innerHTML=`<div class="top"><h1>Расписание на сегодня<small>Пятница, 4 декабря · обновлено только что</small></h1><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div><div class="pane"><div class="kp"><div><small>Записей сегодня</small><b>18</b><em>▲ 12% к прошлой пт</em></div><div><small>Выручка (план)</small><b>48 600 ₽</b><em>▲ 8%</em></div><div><small>Загрузка мастеров</small><b>86%</b><em>2 окна свободно</em></div><div><small>Новых клиентов</small><b>5</b><em>3 из Яндекс Карт</em></div></div><div class="adm"><div class="gantt"><div></div><div class="hours">${Array.from({length:11},(_,i)=>`<span>${10+i}:00</span>`).join('')}</div>${bk.map(([mi,arr])=>{const m=M[mi];return`<div class="mrow"><div class="av" style="background:${m.c}">${m.n[0]}</div>${m.n}</div><div class="trk">${mi==0?'<div class="now"></div>':''}${arr.map((b,j)=>`<div class="bk" style="left:${b[0]/11*100}%;width:${b[1]/11*100}%;background:${m.c};animation-delay:${(mi*5+j)*.06}s">${b[2]}<small>${b[3]}</small></div>`).join('')}</div>`}).join('')}</div></div></div>`;
+ $('#sumWrap').style.opacity=.4}
+$('#menu').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#menu button').forEach(x=>x.classList.toggle('on',x==b));if(b.dataset.v=='admin')admin();else{$('#sumWrap').style.opacity=1;main()}};
+main();
+</script>
+</body>
+</html>

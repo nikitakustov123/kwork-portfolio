@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мотор — каршеринг</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<style>
+:root{--bg:#EEF0F3;--wh:#fff;--ink:#111317;--mut:#80858F;--y:#FFD60A;--gr:#16C47F;--bl:#2F6BFF;--line:#E6E8EC}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:'Inter Tight',sans-serif;background:var(--bg);color:var(--ink);overflow:hidden;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.app{position:relative;height:100%;max-width:480px;margin:0 auto;overflow:hidden}
+.map{position:absolute;inset:0}
+.map svg{width:100%;height:100%;display:block}
+.sb{position:absolute;top:0;left:0;right:0;height:48px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-weight:700;font-size:15px;z-index:6}
+.tb{position:absolute;top:54px;left:16px;right:16px;display:flex;gap:10px;z-index:5;transition:.4s}
+.tb .s{flex:1;background:var(--wh);border-radius:18px;padding:14px 16px;font-weight:600;color:var(--mut);box-shadow:0 8px 24px rgba(17,19,23,.12);display:flex;gap:10px}
+.tb button{width:52px;height:52px;border-radius:18px;background:var(--wh);box-shadow:0 8px 24px rgba(17,19,23,.12);font-size:18px}
+.chips{position:absolute;top:118px;left:16px;right:16px;display:flex;gap:8px;z-index:5;transition:.4s}
+.chips button{white-space:nowrap;background:var(--wh);border-radius:14px;padding:10px 14px;font-weight:700;font-size:13px;box-shadow:0 6px 16px rgba(17,19,23,.1)}
+.chips button.on{background:var(--ink);color:#fff}
+.pin{cursor:pointer}
+.pin rect{transition:.3s}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--wh);border-radius:30px 30px 0 0;padding:12px 20px 30px;z-index:7;box-shadow:0 -10px 40px rgba(17,19,23,.12);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.sheet.off{transform:translateY(110%)}
+.grab{width:44px;height:5px;border-radius:3px;background:#D8DBE0;margin:0 auto 14px}
+.sheet h3{font-size:20px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.sheet h3 small{font-size:13px;color:var(--mut);font-weight:600}
+.cars{display:flex;gap:12px;overflow-x:auto;margin:14px -20px 0;padding:0 20px 6px;scrollbar-width:none}
+.car{min-width:200px;border-radius:22px;background:var(--bg);padding:14px;transition:.25s;border:2px solid transparent}
+.car.on{border-color:var(--ink);background:var(--wh);box-shadow:0 10px 24px -12px rgba(17,19,23,.3)}
+.car .img{height:78px;display:grid;place-items:center}
+.car b{font-size:16px;display:block;margin-top:6px}
+.car small{color:var(--mut);font-weight:600;font-size:12px}
+.car .pr{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-weight:800}
+.car .pr span{background:var(--y);border-radius:10px;padding:4px 8px;font-size:12px}
+.cta{width:100%;background:var(--ink);color:#fff;border-radius:20px;padding:18px;font-weight:800;font-size:17px;margin-top:16px;display:flex;justify-content:space-between;transition:.2s}
+.cta:active{transform:scale(.98)}
+.cta.y{background:var(--y);color:var(--ink)}
+.cta.r{background:#FF4D4F}
+/* detail */
+.det .hero{height:170px;border-radius:24px;background:linear-gradient(160deg,#F5F6F8,#E4E7EC);display:grid;place-items:center;margin:4px 0 14px;position:relative;overflow:hidden}
+.det .hero:before{content:"";position:absolute;width:260px;height:30px;border-radius:50%;background:rgba(17,19,23,.15);filter:blur(10px);bottom:28px}
+.det .hero svg{position:relative;animation:dr 3s ease-in-out infinite}
+@keyframes dr{50%{transform:translateX(6px)}}
+.det h2{font-size:26px;font-weight:800}
+.det .sub{color:var(--mut);font-weight:600;font-size:14px;margin-top:4px}
+.specs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
+.specs div{background:var(--bg);border-radius:16px;padding:12px 8px;text-align:center;font-size:11px;color:var(--mut);font-weight:700}
+.specs b{display:block;color:var(--ink);font-size:16px;margin-top:4px}
+.tar{display:grid;gap:8px}
+.tar button{display:flex;justify-content:space-between;align-items:center;border:2px solid var(--line);border-radius:18px;padding:14px 16px;font-weight:700;text-align:left}
+.tar button small{display:block;color:var(--mut);font-weight:600;font-size:12px;margin-top:2px}
+.tar button.on{border-color:var(--ink)}
+.tar button b{font-size:17px}
+/* ride */
+.ride .row{display:flex;justify-content:space-between;align-items:center}
+.ride .tm{font-size:44px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ride .cost{text-align:right}.ride .cost small{color:var(--mut);font-weight:600;font-size:13px}.ride .cost b{display:block;font-size:26px;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.stats div{background:var(--bg);border-radius:16px;padding:12px;font-size:12px;color:var(--mut);font-weight:700}
+.stats b{display:block;color:var(--ink);font-size:17px;margin-top:4px}
+.ctrls{display:flex;gap:8px}
+.ctrls button{flex:1;background:var(--bg);border-radius:16px;padding:14px 6px;font-weight:700;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.ctrls button em{font-style:normal;font-size:20px}
+.ctrls button.on{background:var(--ink);color:#fff}
+.live{display:inline-flex;gap:6px;align-items:center;background:#E6FAF1;color:var(--gr);font-weight:800;font-size:12px;border-radius:20px;padding:6px 10px}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--gr);animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.2}}
+/* receipt */
+.rc{text-align:center}
+.rc .ok{width:90px;height:90px;border-radius:50%;background:var(--gr);color:#fff;font-size:44px;display:grid;place-items:center;margin:4px auto 14px;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(0)}}
+.rc h2{font-size:26px;font-weight:800}
+.rc .lines{text-align:left;background:var(--bg);border-radius:20px;padding:6px 16px;margin:16px 0}
+.rc .lines div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #D8DBE0;font-weight:600;font-size:14px}
+.rc .lines div:last-child{border:0;font-weight:800;font-size:18px}
+.stars{display:flex;justify-content:center;gap:8px;font-size:30px;color:#D8DBE0}
+.stars span.on{color:var(--y)}
+.tap{position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(17,19,23,.18);border:2px solid var(--ink);pointer-events:none;z-index:99;transform:translate(-50%,-50%) scale(0);transition:transform .25s}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<div class="map"><svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" id="map"></svg></div>
+<div class="sb"><span>9:41</span><span>●●● ⌁ ▮</span></div>
+<div class="tb" id="tb"><div class="s">🔍 Куда поедем?</div><button>☰</button></div>
+<div class="chips" id="chips"><button class="on">Все · 24</button><button>Эконом</button><button>Комфорт</button><button>⚡ Электро</button></div>
+<div class="sheet" id="sh-list"><div class="grab"></div><h3>Рядом с вами <small>2–5 мин пешком</small></h3><div class="cars" id="cars"></div><button class="cta" id="pick">Выбрать <span>→</span></button></div>
+<div class="sheet off det" id="sh-det"><div class="grab"></div><div class="hero" id="dimg"></div><h2 id="dn">Kia Rio</h2><div class="sub" id="ds">А 482 МР 777 · 3 мин пешком · белый</div><div class="specs"><div>Топливо<b id="df">78%</b></div><div>Запас<b>520 км</b></div><div>Места<b>5</b></div><div>КПП<b>АКПП</b></div></div><div class="tar" id="tar"><button class="on"><div>Поминутно<small>ожидание 3 ₽/мин</small></div><b id="t1">9 ₽/мин</b></button><button><div>Пакет «3 часа»<small>до 70 км включено</small></div><b>1 290 ₽</b></button></div><button class="cta y" id="book">Забронировать · 20 мин бесплатно</button></div>
+<div class="sheet off ride" id="sh-ride"><div class="grab"></div><div class="row"><div><span class="live"><i></i>В поездке</span><div class="tm" id="rt">00:00</div></div><div class="cost"><small>Стоимость</small><b id="rc">0 ₽</b></div></div><div class="stats"><div>Пробег<b id="rk">0,0 км</b></div><div>Топливо<b>76%</b></div><div>Скорость<b id="rs">0 км/ч</b></div></div><div class="ctrls" id="ctl"><button class="on"><em>🔓</em>Открыта</button><button><em>📯</em>Сигнал</button><button><em>⏸</em>Пауза</button><button><em>💬</em>Чат</button></div><button class="cta r" id="end">Завершить аренду</button></div>
+<div class="sheet off rc" id="sh-done"><div class="grab"></div><div class="ok">✓</div><h2>Поездка завершена</h2><p style="color:var(--mut);font-weight:600;margin-top:4px">Спасибо, что выбрали «Мотор»!</p><div class="lines" id="lines"></div><div class="stars" id="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><button class="cta" id="again">На карту <span>→</span></button></div>
+<div class="tap" id="tap"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const carSvg=(c,w=150)=>`<svg width="${w}" viewBox="0 0 220 90"><path d="M18 60c-4-14 6-24 22-28l34-14c14-6 30-8 46-6l28 4c12 2 22 8 30 18l14 6c8 4 12 10 10 20v6c0 4-3 6-7 6H22c-4 0-6-4-4-12z" fill="${c}"/><path d="M78 22l18-8c10-4 24-4 34-2l22 4c8 2 14 6 20 12H66z" fill="#BFD3E6"/><path d="M118 14v20M96 16l-6 20" stroke="${c}" stroke-width="4"/><circle cx="58" cy="70" r="17" fill="#111317"/><circle cx="58" cy="70" r="8" fill="#B9BEC7"/><circle cx="170" cy="70" r="17" fill="#111317"/><circle cx="170" cy="70" r="8" fill="#B9BEC7"/><rect x="196" y="44" width="10" height="6" rx="3" fill="#FFD60A"/><rect x="16" y="46" width="8" height="6" rx="3" fill="#FF4D4F"/></svg>`;
+const CARS=[{n:'Kia Rio',c:'#F4F5F7',p:9,num:'А 482 МР 777',d:'3 мин',x:150,y:330,f:78,col:'белый'},{n:'VW Polo',c:'#2F6BFF',p:10,num:'В 119 КО 799',d:'4 мин',x:250,y:420,f:64,col:'синий'},{n:'Tesla Model 3',c:'#FF4D4F',p:16,num:'Е 007 ЕЕ 777',d:'6 мин',x:90,y:470,f:91,col:'красный',e:1},{n:'Skoda Octavia',c:'#2A2D33',p:12,num:'М 345 ТТ 750',d:'5 мин',x:300,y:260,f:55,col:'чёрный'}];
+let sel=0;
+function map(route){let m=`<rect width="390" height="844" fill="#EEF0F3"/><path d="M-20 600 C80 560 160 640 260 600 S400 520 420 560 L420 700 L-20 700Z" fill="#C9E2F5"/><rect x="20" y="180" width="110" height="80" rx="18" fill="#D6EBCF"/><rect x="260" y="470" width="110" height="70" rx="18" fill="#D6EBCF"/>`;
+ for(let i=0;i<8;i++)m+=`<rect x="${i*56-10}" y="0" width="14" height="844" fill="#fff"/>`;for(let i=0;i<14;i++)m+=`<rect x="0" y="${i*64+20}" width="390" height="12" fill="#fff"/>`;
+ m+=`<rect x="0" y="372" width="390" height="22" fill="#FFF3C4"/><rect x="214" y="0" width="22" height="844" fill="#FFF3C4"/>`;
+ if(route)m+=`<path id="rp" d="M150 340 L150 383 L225 383 L225 150 L330 150" fill="none" stroke="#111317" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="330" cy="150" r="12" fill="#16C47F" stroke="#fff" stroke-width="4"/><g><circle r="18" fill="#FFD60A" stroke="#111317" stroke-width="3"/><text y="6" text-anchor="middle" font-size="16">🚗</text><animateMotion dur="16s" fill="freeze"><mpath href="#rp"/></animateMotion></g>`;
+ else{m+=CARS.map((c,i)=>`<g class="pin" data-c="${i}" transform="translate(${c.x},${c.y})"><rect x="-34" y="-22" width="68" height="36" rx="12" fill="${i==sel?'#111317':'#fff'}" stroke="#111317" stroke-width="2"/><text x="0" y="1" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="13" fill="${i==sel?'#FFD60A':'#111317'}">${c.e?'⚡':''}${c.p} ₽</text><path d="M-6 14 L0 22 L6 14Z" fill="#111317"/></g>`).join('');
+  m+=`<circle cx="190" cy="520" r="34" fill="#2F6BFF" opacity=".15"><animate attributeName="r" values="20;44;20" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="190" cy="520" r="11" fill="#2F6BFF" stroke="#fff" stroke-width="4"/>`}
+ $('#map').innerHTML=m}
+function cars(){$('#cars').innerHTML=CARS.map((c,i)=>`<div class="car ${i==sel?'on':''}" data-c="${i}"><div class="img">${carSvg(c.c,160)}</div><b>${c.n}</b><small>${c.d} пешком · ${c.f}% ${c.e?'заряд':'бак'}</small><div class="pr">${c.p} ₽/мин<span>${c.e?'Электро':'4.9 ★'}</span></div></div>`).join('')}
+function pick(i){sel=i;cars();map();const el=$$('.car')[i];el&&el.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c&&!$('#sh-list').classList.contains('off'))pick(+c.dataset.c)});
+map();cars();
+function sheet(id){$$('.sheet').forEach(s=>s.classList.toggle('off',s.id!=id));const hide=id!='sh-list';$('#tb').style.opacity=hide?0:1;$('#chips').style.opacity=hide?0:1}
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#chips button').forEach(x=>x.classList.toggle('on',x==b))};
+$('#pick').onclick=()=>{const c=CARS[sel];$('#dimg').innerHTML=carSvg(c.c,240);$('#dn').textContent=c.n;$('#ds').textContent=`${c.num} · ${c.d} пешком · ${c.col}`;$('#df').textContent=c.f+'%';$('#t1').textContent=c.p+' ₽/мин';sheet('sh-det')};
+$('#tar').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#tar button').forEach(x=>x.classList.toggle('on',x==b))};
+let sec=0,iv;
+$('#book').onclick=()=>{sheet('sh-ride');map(1);sec=0;clearInterval(iv);iv=setInterval(()=>{sec+=7;const p=CARS[sel].p;$('#rt').textContent=String(sec/60|0).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');$('#rc').textContent=Math.round(sec/60*p)+' ₽';$('#rk').textContent=(sec/60*.55).toFixed(1).replace('.',',')+' км';$('#rs').textContent=(28+Math.round(Math.random()*24))+' км/ч'},200)};
+$('#ctl').onclick=e=>{const b=e.target.closest('button');b&&b.classList.toggle('on')};
+$('#end').onclick=()=>{clearInterval(iv);const p=CARS[sel].p,m=Math.ceil(sec/60);$('#lines').innerHTML=`<div><span>${CARS[sel].n} · ${m} мин</span><span>${m*p} ₽</span></div><div><span>Пробег</span><span>${(sec/60*.55).toFixed(1).replace('.',',')} км</span></div><div><span>Бонусы</span><span style="color:var(--gr)">−${Math.round(m*p*.05)} ₽</span></div><div><span>Итого</span><span>${m*p-Math.round(m*p*.05)} ₽</span></div>`;sheet('sh-done')};
+$('#stars').onclick=e=>{const s=e.target.closest('span');if(!s)return;const i=[...$$('#stars span')].indexOf(s);$$('#stars span').forEach((x,k)=>x.classList.toggle('on',k<=i))};
+$('#again').onclick=()=>{map();sheet('sh-list')};
+const q=new URLSearchParams(location.search);
+if(q.get('s')=='detail'){sel=2;cars();$('#pick').click()}
+if(q.get('s')=='ride'){$('#book').click();sec=840}
+function tapAt(el){const r=el.getBoundingClientRect(),a=$('#app').getBoundingClientRect(),t=$('#tap');t.style.left=r.left-a.left+r.width/2+'px';t.style.top=r.top-a.top+r.height/2+'px';t.style.transform='translate(-50%,-50%) scale(1)';setTimeout(()=>t.style.transform='translate(-50%,-50%) scale(0)',260);el.dispatchEvent(new MouseEvent('click',{bubbles:true}))}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function demo(){await wait(2000);tapAt($$('#chips button')[3]);await wait(900);tapAt($$('#chips button')[0]);await wait(900);tapAt($('.pin[data-c="1"]'));await wait(1200);tapAt($('.pin[data-c="2"]'));await wait(1500);tapAt($('#pick'));await wait(2200);tapAt($$('#tar button')[1]);await wait(900);tapAt($$('#tar button')[0]);await wait(900);tapAt($('#book'));await wait(2000);tapAt($$('#ctl button')[1]);await wait(5000);tapAt($('#end'));await wait(1500);for(let i=0;i<5;i++){tapAt($$('#stars span')[4]);break}await wait(3000)}
+if(q.get('demo'))demo();
+</script>
+</body>
+</html>

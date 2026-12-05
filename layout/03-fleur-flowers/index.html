@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Флёр — цветочная мастерская</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<style>
+:root{--bg:#FBF3EC;--peach:#F6D6C6;--rose:#E9849A;--deep:#7A2E43;--sage:#A9B99A;--olive:#56643F;--ink:#3A2129;--mut:#8C6F74;--cream:#FFFAF5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.w{max-width:1320px;margin:0 auto;padding:0 40px}
+header .w{display:flex;align-items:center;height:96px;gap:40px}
+.lg{font-family:'Cormorant Garamond';font-size:40px;font-weight:600;font-style:italic;color:var(--deep)}
+.lg sup{font-size:14px;font-style:normal;font-family:'Nunito';letter-spacing:.2em;margin-left:4px}
+header nav{display:flex;gap:30px;font-weight:600;margin:0 auto}
+header nav a{position:relative}header nav a:hover{color:var(--deep)}
+.bag{display:flex;align-items:center;gap:10px;background:var(--deep);color:var(--cream);padding:12px 22px;border-radius:40px;font-weight:700}
+.bag b{background:var(--rose);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-size:12px}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);font-size:18px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:20px 0 80px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--cream);border:1px solid var(--peach);border-radius:30px;padding:8px 16px;font-weight:700;font-size:14px;color:var(--olive)}
+h1{font-family:'Cormorant Garamond';font-weight:500;font-size:clamp(54px,7.4vw,112px);line-height:.92;letter-spacing:-.02em;margin:26px 0;color:var(--deep)}
+h1 i{color:var(--rose);font-weight:600}
+.hero p{font-size:19px;line-height:1.7;color:var(--mut);max-width:480px}
+.acts{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.btn{background:var(--deep);color:var(--cream);padding:19px 32px;border-radius:50px;font-weight:800;display:inline-flex;gap:10px;transition:.3s}
+.btn:hover{background:var(--rose)}
+.btn.l{background:transparent;color:var(--deep);border:1.5px solid var(--deep)}
+.btn.l:hover{background:var(--deep);color:var(--cream)}
+.perks{display:flex;gap:28px;margin-top:44px}
+.perks div{font-size:14px;color:var(--mut);font-weight:600}
+.perks b{display:block;font-family:'Cormorant Garamond';font-size:40px;color:var(--deep);font-weight:600}
+.vase{position:relative;height:640px}
+.blob{position:absolute;inset:20px 10px 0 40px;background:var(--peach);border-radius:46% 54% 42% 58%/55% 45% 55% 45%;animation:morph 12s ease-in-out infinite}
+@keyframes morph{50%{border-radius:58% 42% 55% 45%/42% 58% 42% 58%}}
+.vase svg{position:absolute;inset:0;width:100%;height:100%}
+.sway{transform-origin:50% 100%;animation:sway 5s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(1.8deg)}}
+.badge{position:absolute;right:20px;top:60px;width:130px;height:130px;border-radius:50%;background:var(--deep);color:var(--cream);display:grid;place-items:center;text-align:center;font-family:'Cormorant Garamond';font-size:20px;font-style:italic;line-height:1.1;animation:rot 20s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.badge span{animation:rot 20s linear infinite reverse;display:block}
+.tagf{position:absolute;left:0;bottom:80px;background:var(--cream);border-radius:20px;padding:16px 18px;box-shadow:0 20px 40px -20px rgba(122,46,67,.4);display:flex;gap:12px;align-items:center;font-weight:700;font-size:14px;animation:fl 4s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px)}}
+.tagf i{width:44px;height:44px;border-radius:50%;background:var(--sage);display:grid;place-items:center;font-style:normal;font-size:20px}
+.tagf small{display:block;color:var(--mut);font-weight:600}
+section{padding:100px 0}
+h2{font-family:'Cormorant Garamond';font-size:clamp(44px,5.5vw,80px);font-weight:500;line-height:1;color:var(--deep)}
+h2 i{color:var(--rose)}
+.sh{display:flex;justify-content:space-between;align-items:end;margin-bottom:44px;gap:30px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{padding:12px 20px;border-radius:30px;border:1.5px solid var(--peach);font-weight:700;transition:.2s;background:var(--cream)}
+.tabs button.on{background:var(--deep);color:var(--cream);border-color:var(--deep)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.cd{background:var(--cream);border-radius:30px;padding:16px;transition:.4s;animation:in .5s both}
+@keyframes in{from{opacity:0;transform:translateY(24px)}}
+.cd:hover{transform:translateY(-8px);box-shadow:0 30px 50px -30px rgba(122,46,67,.45)}
+.cd .im{height:280px;border-radius:22px;position:relative;overflow:hidden}
+.cd .im svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .8s}
+.cd:hover .im svg{transform:scale(1.08) rotate(-2deg)}
+.cd .lk{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:var(--cream);display:grid;place-items:center;font-size:18px;transition:.3s;z-index:2}
+.cd .lk.on{background:var(--rose);color:#fff;transform:scale(1.15)}
+.cd h3{font-family:'Cormorant Garamond';font-size:28px;font-weight:600;margin:16px 6px 4px}
+.cd p{color:var(--mut);font-size:14px;margin:0 6px}
+.cd .bt{display:flex;justify-content:space-between;align-items:center;margin:16px 6px 4px}
+.cd .bt b{font-size:20px}
+.cd .bt button{width:46px;height:46px;border-radius:50%;background:var(--deep);color:var(--cream);font-size:22px;transition:.3s}
+.cd .bt button:hover{background:var(--rose);transform:rotate(90deg)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s}
+.st{border-top:1.5px solid var(--deep);padding-top:24px;counter-increment:s}
+.st:before{content:"0" counter(s);font-family:'Cormorant Garamond';font-size:70px;font-style:italic;color:var(--rose);line-height:1}
+.st h4{font-size:20px;margin:10px 0 8px;font-weight:800}
+.st p{color:var(--mut);line-height:1.6}
+.deliv{background:var(--deep);color:var(--cream);border-radius:44px;padding:70px;display:grid;grid-template-columns:1fr 1fr;gap:60px;position:relative;overflow:hidden}
+.deliv h2{color:var(--cream)}
+.deliv p{opacity:.75;line-height:1.7;margin:20px 0;font-size:17px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.slots button{border:1.5px solid rgba(255,250,245,.25);border-radius:18px;padding:16px;font-weight:700;text-align:left;transition:.2s}
+.slots button small{display:block;opacity:.6;font-weight:600;font-size:12px;margin-top:4px}
+.slots button.on{background:var(--rose);border-color:var(--rose)}
+.slots button:disabled{opacity:.3;text-decoration:line-through;cursor:default}
+.map{background:rgba(255,250,245,.08);border-radius:30px;position:relative;min-height:340px;overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.rev{display:grid;grid-template-columns:1fr 1.4fr;gap:60px;align-items:center}
+.rc{background:var(--cream);border-radius:36px;padding:50px;position:relative;min-height:330px}
+.rc q{font-family:'Cormorant Garamond';font-size:34px;line-height:1.25;color:var(--deep);display:block;quotes:"«" "»";transition:.4s}
+.rc .who{display:flex;gap:14px;align-items:center;margin-top:30px;font-weight:700}
+.rc .who i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-style:normal;color:#fff;font-weight:800}
+.rc .who small{display:block;color:var(--mut);font-weight:600}
+.nav{display:flex;gap:10px;margin-top:30px}
+.nav button{width:56px;height:56px;border-radius:50%;border:1.5px solid var(--deep);font-size:20px;transition:.2s}
+.nav button:hover{background:var(--deep);color:var(--cream)}
+.dots{display:flex;gap:6px;position:absolute;right:50px;bottom:50px}
+.dots i{width:8px;height:8px;border-radius:8px;background:var(--peach);transition:.3s}.dots i.on{width:28px;background:var(--rose)}
+footer{background:var(--ink);color:var(--peach);padding:60px 0 30px;margin-top:40px}
+footer .w{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:20px}
+footer .lg{color:var(--peach);font-size:80px}
+footer p{opacity:.6;font-size:14px;line-height:1.8;text-align:right}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,140%);background:var(--deep);color:var(--cream);padding:14px 24px;border-radius:30px;font-weight:700;transition:.4s;z-index:20}
+.toast.on{transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+@media(max-width:1050px){header nav{display:none}.burger{display:block}.bag{margin-left:auto}.hero,.deliv,.rev{grid-template-columns:1fr}.vase{height:480px}.cards{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.sh{flex-direction:column;align-items:start}.deliv{padding:36px}}
+@media(max-width:560px){.w{padding:0 18px}.cards,.steps{grid-template-columns:1fr}.bag span{display:none}.perks{gap:18px}.vase{height:400px}.slots{grid-template-columns:1fr 1fr}.rc{padding:30px}.rc q{font-size:26px}footer .lg{font-size:56px}footer p{text-align:left}}
+</style>
+</head>
+<body>
+<header><div class="w"><div class="lg">Флёр<sup>FLOWERS</sup></div><nav><a href="#cat">Букеты</a><a href="#how">Как мы работаем</a><a href="#dl">Доставка</a><a href="#rv">Отзывы</a></nav><a class="bag" href="#cat"><span>Корзина</span><b id="bc">0</b></a><button class="burger">☰</button></div></header>
+<div class="w hero">
+  <div>
+    <span class="eyebrow">🌿 Сезонные цветы от фермеров Подмосковья</span>
+    <h1>Цветы, которые <i>говорят</i> за вас</h1>
+    <p>Собираем авторские букеты в день доставки и привозим за 90 минут. Перед отправкой пришлём фото — если не понравится, соберём заново.</p>
+    <div class="acts"><a class="btn" href="#cat">Выбрать букет →</a><a class="btn l" href="#dl">Собрать свой</a></div>
+    <div class="perks"><div><b>90 мин</b>доставка по Москве</div><div><b>7 дней</b>свежести гарантия</div><div><b>4.98</b>оценка в картах</div></div>
+  </div>
+  <div class="vase"><div class="blob"></div><svg viewBox="0 0 600 640" id="hero"></svg><div class="badge"><span>ручная<br>сборка<br>✿</span></div><div class="tagf"><i>🚲</i><div>Курьер уже в пути<small>Букет «Пион» · 23 мин</small></div></div></div>
+</div>
+
+<section id="cat"><div class="w"><div class="sh rv"><h2>Букеты <i>недели</i></h2><div class="tabs" id="tabs"><button class="on" data-t="all">Все</button><button data-t="mono">Монобукеты</button><button data-t="mix">Авторские</button><button data-t="box">В коробке</button></div></div><div class="cards" id="cards"></div></div></section>
+
+<section id="how" style="padding-top:20px"><div class="w"><div class="sh rv"><h2>Как мы <i>работаем</i></h2></div><div class="steps">
+ <div class="st rv"><h4>Утренняя поставка</h4><p>Каждое утро получаем свежие цветы от фермеров и проверяем каждый стебель.</p></div>
+ <div class="st rv"><h4>Собираем при вас</h4><p>Флорист собирает букет после заказа и присылает фото на согласование.</p></div>
+ <div class="st rv"><h4>Бережная доставка</h4><p>Термобоксы зимой, вода в аквапаке летом. Привезём к нужной минуте.</p></div>
+ <div class="st rv"><h4>Открытка от руки</h4><p>Подпишем открытку вашими словами — каллиграфом, бесплатно.</p></div>
+</div></div></section>
+
+<section id="dl"><div class="w"><div class="deliv rv"><div><h2>Доставка <i style="color:var(--peach)">к минуте</i></h2><p>Выберите удобный интервал — курьер позвонит получателю заранее и сохранит сюрприз.</p><div class="slots" id="slots"></div><a class="btn" href="#cat" style="margin-top:28px;background:var(--cream);color:var(--deep)">Оформить доставку →</a></div><div class="map"><svg viewBox="0 0 500 360" id="map"></svg></div></div></div></section>
+
+<section id="rv"><div class="w rev"><div class="rv"><h2>Нам <i>пишут</i></h2><p style="color:var(--mut);line-height:1.7;margin-top:20px;font-size:17px">Более 2 300 отзывов в Яндекс Картах и 2ГИС — честных, без удалений.</p><div class="nav"><button id="pv">←</button><button id="nx">→</button></div></div><div class="rc rv"><q id="rq"></q><div class="who" id="rw"></div><div class="dots" id="dots"></div></div></div></section>
+<footer><div class="w"><div class="lg">Флёр</div><p>Москва, Покровка, 17 · ежедневно 8:00–23:00<br>Концепт-проект · вёрстка — Никита Кустов</p></div></footer>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// procedural flowers
+function flower(x,y,r,petals,c1,c2,type,rot=0){let s=`<g transform="translate(${x},${y}) rotate(${rot})">`;
+ if(type=='rose'){for(let k=3;k>0;k--){for(let i=0;i<petals;i++){const a=i*360/petals+k*20;s+=`<ellipse cx="0" cy="${-r*k/3*.55}" rx="${r*k/3*.55}" ry="${r*k/3*.62}" fill="${k%2?c1:c2}" transform="rotate(${a})" opacity=".95"/>`}}s+=`<circle r="${r*.18}" fill="${c2}"/>`}
+ else if(type=='daisy'){for(let i=0;i<petals;i++)s+=`<ellipse cx="0" cy="${-r*.6}" rx="${r*.16}" ry="${r*.5}" fill="${c1}" transform="rotate(${i*360/petals})"/>`;s+=`<circle r="${r*.26}" fill="${c2}"/>`}
+ else if(type=='peony'){for(let k=0;k<3;k++)for(let i=0;i<petals;i++)s+=`<circle cx="0" cy="${-r*(.5-k*.15)}" r="${r*(.5-k*.12)}" fill="${k==1?c2:c1}" transform="rotate(${i*360/petals+k*17})" opacity=".9"/>`}
+ else if(type=='tulip'){s+=`<path d="M${-r*.5},0 C${-r*.6},${-r} ${-r*.2},${-r*1.1} 0,${-r*.7} C${r*.2},${-r*1.1} ${r*.6},${-r} ${r*.5},0 C${r*.4},${r*.4} ${-r*.4},${r*.4} ${-r*.5},0Z" fill="${c1}"/><path d="M${-r*.15},${-r*.1} C${-r*.2},${-r*.8} 0,${-r*.9} ${r*.1},${-r*.6}" fill="none" stroke="${c2}" stroke-width="3"/>`}
+ else{for(let i=0;i<40;i++){const a=i*137.5*Math.PI/180,d=Math.sqrt(i)*r*.14;s+=`<circle cx="${Math.cos(a)*d}" cy="${Math.sin(a)*d}" r="${r*.09}" fill="${i%3?c1:c2}"/>`}}
+ return s+'</g>'}
+function stem(x1,y1,x2,y2,c='#56643F'){const mx=(x1+x2)/2+(x2-x1)*.2;return`<path d="M${x1},${y1} Q${mx},${(y1+y2)/2} ${x2},${y2}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/><ellipse cx="${(x1*2+x2)/3+10}" cy="${(y1*2+y2)/3}" rx="22" ry="8" fill="${c}" transform="rotate(-30 ${(x1*2+x2)/3+10} ${(y1*2+y2)/3})"/>`}
+function bouquet(pal,seed,w=600,h=640,vase=true){const cx=w/2,by=h*.68;let s='';const n=9;const items=[];
+ for(let i=0;i<n;i++){const a=-1.2+i*2.4/(n-1)+Math.sin(seed+i)*.12,len=h*(.36+((i*7+seed)%5)*.035);items.push([cx+Math.sin(a)*len*.75,by-Math.cos(a)*len,i])}
+ items.forEach(([x,y])=>s+=stem(cx,by+20,x,y));
+ for(let i=0;i<6;i++){const a=-1.3+i*.52;s+=`<ellipse cx="${cx+Math.sin(a)*h*.2}" cy="${by-Math.cos(a)*h*.18}" rx="${h*.06}" ry="${h*.02}" fill="${['#A9B99A','#7F9468'][i%2]}" transform="rotate(${a*57-90} ${cx+Math.sin(a)*h*.2} ${by-Math.cos(a)*h*.18})"/>`}
+ const types=pal.t;items.sort((a,b)=>b[1]-a[1]).forEach(([x,y,i])=>{const t=types[(i+seed)%types.length];s+=flower(x,y,h*(.06+((i*3+seed)%4)*.012),t=='daisy'?14:6,pal.c[(i+seed)%pal.c.length],pal.d,t,i*23)});
+ if(vase)s+=`<path d="M${cx-70},${by+10} L${cx+70},${by+10} L${cx+50},${h-20} L${cx-50},${h-20}Z" fill="${pal.v}"/><path d="M${cx-70},${by+10} L${cx+70},${by+10} L${cx+66},${by+36} L${cx-66},${by+36}Z" fill="rgba(255,255,255,.25)"/><path d="M${cx-30},${by+40} q30,30 60,0" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="3"/>`;
+ return s}
+const PAL=[{c:['#E9849A','#F4B6C2','#FFFFFF'],d:'#7A2E43',v:'#7A2E43',t:['peony','rose','daisy']},{c:['#FFD27A','#FFFFFF','#F6A75C'],d:'#8A4B12',v:'#56643F',t:['daisy','rose','tulip']},{c:['#B6A6E9','#FFFFFF','#8E7CD6'],d:'#3E2F7A',v:'#3E2F7A',t:['tulip','peony','dots']},{c:['#FF7B6B','#FFC2A8','#FFFFFF'],d:'#7A2E2E',v:'#C46A4A',t:['rose','tulip','daisy']}];
+$('#hero').innerHTML=`<g class="sway">${bouquet(PAL[0],3)}</g>`;
+const B=[['Пионовое облако','mono','11 пионов · коралл и шампань',6900,0,'#F6D6C6'],['Солнечный день','mix','ромашки, розы, тюльпаны',4500,1,'#FBE7C2'],['Лаванда и лён','mix','эустома, тюльпаны, лагурус',5200,2,'#E7E1F6'],['Терракота','box','кустовые розы в шляпной коробке',7400,3,'#F7D7CC'],['Белый шёпот','mono','25 тюльпанов',3900,1,'#EEF0E6'],['Ягодный сорбет','box','пионы и ранункулюсы в коробке',8900,0,'#F5D3DB'],['Утро в Провансе','mix','лизиантус, лаванда, ромашка',5600,2,'#E3E6F7'],['Апельсиновый сад','mix','розы и тюльпаны',4800,3,'#FCE0CF']];
+let liked=new Set(),bag=0;
+function cards(t){$('#cards').innerHTML=B.filter(b=>t=='all'||b[1]==t).map((b,i)=>`<div class="cd" style="animation-delay:${i*.06}s"><div class="im" style="background:${b[5]}"><button class="lk ${liked.has(b[0])?'on':''}" data-l="${b[0]}">♥</button><svg viewBox="0 0 600 640">${bouquet(PAL[b[4]],i+2)}</svg></div><h3>${b[0]}</h3><p>${b[2]}</p><div class="bt"><b>${b[3].toLocaleString('ru-RU')} ₽</b><button data-a="${b[0]}">+</button></div></div>`).join('')}
+cards('all');
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#tabs button').forEach(x=>x.classList.toggle('on',x==b));cards(b.dataset.t)};
+function toast(t){$('#toast').textContent=t;$('#toast').classList.add('on');clearTimeout(window._t);window._t=setTimeout(()=>$('#toast').classList.remove('on'),2200)}
+$('#cards').onclick=e=>{const l=e.target.closest('[data-l]');if(l){liked.has(l.dataset.l)?liked.delete(l.dataset.l):liked.add(l.dataset.l);l.classList.toggle('on')}const a=e.target.closest('[data-a]');if(a){bag++;$('#bc').textContent=bag;toast(`«${a.dataset.a}» в корзине 🌸`)}};
+const SL=[['09–11','утро'],['11–13','до обеда'],['13–15','день',1],['15–17','день'],['17–19','вечер'],['19–21','вечер'],['21–23','поздно'],['Точно к','+500 ₽'],['Самовывоз','Покровка, 17']];
+$('#slots').innerHTML=SL.map((s,i)=>`<button class="${i==4?'on':''}" ${s[2]?'disabled':''}>${s[0]}<small>${s[1]}</small></button>`).join('');
+$('#slots').onclick=e=>{const b=e.target.closest('button:not(:disabled)');if(!b)return;$$('#slots button').forEach(x=>x.classList.toggle('on',x==b))};
+// map
+let m='';for(let i=0;i<14;i++)m+=`<path d="M${-20+i*40},0 Q${40+i*30},180 ${i*38},360" fill="none" stroke="rgba(255,250,245,.12)" stroke-width="${i%4?2:7}"/>`;for(let i=0;i<9;i++)m+=`<path d="M0,${i*45} Q250,${i*40+30} 500,${i*48}" fill="none" stroke="rgba(255,250,245,.12)" stroke-width="${i%3?2:6}"/>`;
+m+=`<path id="rt" d="M90,290 C150,250 140,170 230,160 S330,100 400,80" fill="none" stroke="#E9849A" stroke-width="5" stroke-dasharray="10 10"><animate attributeName="stroke-dashoffset" from="200" to="0" dur="4s" repeatCount="indefinite"/></path><circle cx="90" cy="290" r="12" fill="#FFFAF5"/><circle cx="400" cy="80" r="16" fill="#E9849A"><animate attributeName="r" values="14;22;14" dur="1.6s" repeatCount="indefinite"/></circle><circle r="9" fill="#FFFAF5"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#rt"/></animateMotion></circle><rect x="300" y="300" width="180" height="44" rx="22" fill="#FFFAF5"/><text x="390" y="327" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="15" fill="#7A2E43">≈ 38 минут</text>`;
+$('#map').innerHTML=m;
+const RV=[['Заказывала маме на юбилей из другого города. Прислали фото до отправки, мама плакала от счастья — букет стоял почти две недели!','Екатерина','Санкт-Петербург','#E9849A'],['Делаю здесь заказы для офиса каждую неделю. Ни разу не опоздали, а композиции всегда разные и очень живые.','Артём','офис-менеджер','#A9B99A'],['Собрали свадебный букет и бутоньерки по моему эскизу. Лучше, чем я представляла. Спасибо, девочки!','Анна','невеста','#B6A6E9']];
+let ri=0;function rev(){const r=RV[ri];$('#rq').style.opacity=0;setTimeout(()=>{$('#rq').textContent=r[0];$('#rw').innerHTML=`<i style="background:${r[3]}">${r[1][0]}</i><div>${r[1]}<small>${r[2]} · ★★★★★</small></div>`;$('#rq').style.opacity=1},250);$('#dots').innerHTML=RV.map((_,i)=>`<i class="${i==ri?'on':''}"></i>`).join('')}
+rev();$('#nx').onclick=()=>{ri=(ri+1)%3;rev()};$('#pv').onclick=()=>{ri=(ri+2)%3;rev()};setInterval(()=>{ri=(ri+1)%3;rev()},6000);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*.08+'s';io.observe(el)});
+</script>
+</body>
+</html>

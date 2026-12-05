@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><link rel="stylesheet" href="fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1320px;height:880px;overflow:hidden;font-family:'Manrope',sans-serif;color:#fff;position:relative;background:var(--bg)}
+.glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(var(--acc),transparent 62%);opacity:.35;right:-260px;top:-240px}
+.txt{position:absolute;left:70px;top:76px;width:560px;z-index:3}
+.chip{display:inline-block;background:var(--acc);color:#0B0B12;font-weight:800;font-size:22px;border-radius:30px;padding:10px 20px}
+h1{font-family:'Unbounded';font-weight:800;font-size:68px;line-height:1.02;letter-spacing:-.035em;margin:28px 0 24px}
+ul{list-style:none;display:grid;gap:14px}
+li{font-size:25px;font-weight:700;display:flex;gap:12px;align-items:center}
+li:before{content:"";width:12px;height:12px;border-radius:50%;background:var(--acc);flex-shrink:0}
+.name{position:absolute;left:70px;bottom:60px;font-size:22px;font-weight:700;opacity:.7}
+.st{position:absolute;right:-40px;top:90px;width:700px;height:700px}
+.st img{position:absolute;width:560px;border-radius:18px;box-shadow:0 40px 80px -20px rgba(0,0,0,.7),0 0 0 2px rgba(255,255,255,.12)}
+.st img:nth-child(1){left:140px;top:0;transform:rotate(7deg)}
+.st img:nth-child(2){left:60px;top:190px;transform:rotate(-4deg)}
+.st img:nth-child(3){left:120px;top:390px;transform:rotate(3deg)}
+</style></head><body><div class="glow"></div>
+<div class="txt"><span class="chip" id="chip"></span><h1 id="t"></h1><ul id="ul"></ul></div>
+<div class="st" id="st"></div><div class="name">Никита Кустов · живые демо в портфолио</div>
+<script>
+const q=new URLSearchParams(location.search);
+document.body.style.setProperty('--bg',q.get('bg'));document.body.style.setProperty('--acc',q.get('acc'));
+chip.textContent=q.get('chip');t.innerHTML=q.get('t');ul.innerHTML=q.get('li').split('|').map(s=>`<li>${s}</li>`).join('');
+st.innerHTML=q.get('imgs').split(',').map(s=>`<img src="${s}">`).join('');
+</script></body></html>

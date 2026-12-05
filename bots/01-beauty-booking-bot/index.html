@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лаванда · запись — Telegram-бот · Никита Кустов</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Onest',sans-serif;background:#0B1018;color:#EEF3F8;min-height:100vh;overflow-x:hidden}
+.bgd{position:fixed;inset:0;background:radial-gradient(circle at 50% 40%,#C9A7FF33,transparent 45%),radial-gradient(circle at 90% 90%,#FF8FC722,transparent 40%),#0B1018}
+.wrap{position:relative;display:grid;grid-template-columns:minmax(360px,500px) 430px minmax(320px,420px);gap:60px;align-items:center;justify-content:center;min-height:100vh;padding:40px}
+.kind{display:inline-flex;gap:10px;align-items:center;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#C9A7FF}
+.kind:before{content:"";width:36px;height:2px;background:#C9A7FF}
+.ico{width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,#C9A7FF,#FF8FC7);display:grid;place-items:center;font-size:44px;margin:26px 0 20px;box-shadow:0 20px 50px -16px #C9A7FF}
+h1{font-family:'Unbounded';font-size:48px;overflow-wrap:break-word;font-weight:800;line-height:1;letter-spacing:-.03em}
+.handle{font-family:'JetBrains Mono';color:#C9A7FF;font-size:17px;margin-top:10px}
+.tag{font-size:18px;line-height:1.6;color:#B5C2D1;margin:18px 0 26px}
+ul{list-style:none;display:grid;gap:12px;margin-bottom:26px}
+li{display:flex;gap:12px;align-items:center;font-weight:500;font-size:15px}
+li i{width:30px;height:30px;border-radius:10px;background:#C9A7FF22;color:#C9A7FF;display:grid;place-items:center;font-style:normal;font-weight:900;flex-shrink:0}
+.stack{display:flex;gap:8px;flex-wrap:wrap}
+.stack span{border:1px solid #24324A;border-radius:30px;padding:7px 13px;font-size:13px;font-weight:600;font-family:'JetBrains Mono'}
+.by{margin-top:26px;font-size:12px;color:#6B7A8F;line-height:1.6}
+/* phone */
+#phone{position:relative;width:430px;height:900px;border-radius:64px;background:#000;padding:14px;box-shadow:0 0 0 2px #253142,0 60px 120px -40px rgba(0,0,0,.8)}
+.scrn{position:relative;width:100%;height:100%;border-radius:50px;overflow:hidden;background:#0E1621;display:flex;flex-direction:column}
+.notch{position:absolute;top:12px;left:50%;width:120px;height:34px;margin-left:-60px;background:#000;border-radius:20px;z-index:5}
+.stb{height:54px;display:flex;justify-content:space-between;align-items:end;padding:0 30px 6px;font-size:14px;font-weight:600;background:#17212B}
+.hdr{display:flex;align-items:center;gap:12px;padding:8px 14px 12px;background:#17212B;border-bottom:1px solid #0B1018}
+.hdr .bk{color:#5AAFEF;font-size:24px}
+.hdr .av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#C9A7FF,#FF8FC7);display:grid;place-items:center;font-size:22px}
+.hdr b{font-size:16px}.hdr small{display:block;color:#7D8B99;font-size:13px}
+#feed{flex:1;overflow-y:auto;padding:10px 10px 14px;background:#0E1621 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.035' stroke-width='1.5'%3E%3Ccircle cx='20' cy='20' r='8'/%3E%3Cpath d='M50 55l10-10 10 10M10 60h14'/%3E%3C/g%3E%3C/svg%3E");scrollbar-width:none;display:flex;flex-direction:column;gap:6px}
+#feed::-webkit-scrollbar{display:none}
+.date{align-self:center;background:rgba(0,0,0,.3);color:#C9D3DD;font-size:12px;padding:4px 10px;border-radius:12px;margin:4px 0 6px}
+.msg{display:flex;flex-direction:column;max-width:86%;animation:pop .35s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.msg.me{align-self:flex-end}.msg.bot{align-self:flex-start}.msg.center{align-self:center;max-width:90%}
+.bub{background:#182533;border-radius:16px 16px 16px 6px;padding:8px 12px 6px;font-size:15px;line-height:1.42;position:relative}
+.me .bub{background:#2B5278;border-radius:16px 16px 6px 16px}
+.bub .tm{float:right;font-size:11px;color:#7D8B99;margin:6px 0 0 10px}.me .bub .tm{color:#8FB8DD}.bub .tm i{font-style:normal;color:#5AD1FF}
+.txt b{color:#fff}
+.card{height:170px;border-radius:12px;margin:-2px -6px 8px;display:grid;place-items:center;overflow:hidden}
+.card .ce{font-size:84px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+.inv{background:rgba(255,255,255,.04);border-radius:12px;padding:12px;margin:-2px -4px 8px;display:grid;gap:3px}
+.inv .it{font-size:46px;text-align:center;background:linear-gradient(135deg,#C9A7FF55,#FF8FC744);border-radius:10px;padding:14px 0;margin-bottom:6px}
+.inv small{color:#9FB0C2;font-size:13px}.inv .ip{font-weight:800;font-size:18px;color:#C9A7FF}
+.kb{display:grid;gap:4px;margin-top:4px}
+.kr{display:flex;gap:4px}
+.kb button,#replykb button{flex:1;background:rgba(36,52,72,.85);color:#fff;border:0;border-radius:10px;padding:10px 6px;font:inherit;font-size:13.5px;font-weight:600;transition:.2s}
+.kb button.pressed,#replykb button.pressed{background:#C9A7FF;color:#0B1018}
+.typing .bub,.typing{flex-direction:row;gap:4px;background:#182533;border-radius:16px;padding:12px 14px;width:max-content}
+.typing span{width:7px;height:7px;border-radius:50%;background:#7D8B99;animation:ty 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes ty{30%{transform:translateY(-4px);background:#C9D3DD}}
+.sys{background:rgba(0,0,0,.35);color:#C9D3DD;font-size:12.5px;padding:6px 12px;border-radius:14px;text-align:center}
+#replykb{display:none;padding:6px 8px;background:#17212B;gap:4px;flex-direction:column}
+#replykb.on{display:flex}
+.inbar{display:flex;align-items:center;gap:10px;padding:10px 14px 26px;background:#17212B;color:#7D8B99}
+#inp{flex:1;color:#EEF3F8;font-size:15px;min-height:20px}
+.inbar .ic{font-size:20px}
+#tapc{position:absolute;width:46px;height:46px;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.25);transform:translate(-50%,-50%) scale(0);pointer-events:none;z-index:9}
+#tapc.go{animation:tp .45s}
+@keyframes tp{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(-50%,-50%) scale(1.2);opacity:0}}
+#again{white-space:nowrap;position:absolute;left:50%;bottom:110px;transform:translateX(-50%) scale(0);background:#C9A7FF;color:#0B1018;border:0;border-radius:30px;padding:12px 20px;font:inherit;font-weight:800;cursor:pointer;transition:.3s;z-index:6}
+#again.on{transform:translateX(-50%) scale(1)}
+/* side */
+.sidet{font-family:'Unbounded';font-size:18px;margin-bottom:6px}
+.sides{color:#7D8B99;font-size:13px;margin-bottom:18px}
+#side{display:grid;gap:12px}
+.sidecard{background:rgba(23,33,43,.9);border:1px solid #24324A;border-radius:20px;padding:16px 18px;opacity:0;transform:translateX(30px);transition:.5s cubic-bezier(.2,.8,.2,1);font-size:14px;line-height:1.5}
+.sidecard.on{opacity:1;transform:none}
+.sidecard h4{font-size:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sidecard h4 span{font-size:11px;background:#C9A7FF22;color:#C9A7FF;border-radius:20px;padding:3px 8px;font-family:'JetBrains Mono'}
+.sidecard .k{color:#7D8B99}
+.sidecard code{font-family:'JetBrains Mono';font-size:12px;color:#C9A7FF}
+.sidecard .big{font-family:'Unbounded';font-size:26px;margin:4px 0}
+@media(max-width:1300px){.wrap{grid-template-columns:1fr;justify-items:center}#phone{transform:scale(.9)}}
+</style></head><body><div class="bgd"></div>
+<div class="wrap">
+<div><span class="kind">Telegram-бот · онлайн-запись</span><div class="ico">💅</div><h1>Лаванда · запись</h1><div class="handle">@lavanda_salon_bot</div><p class="tag">Бот записи для салона красоты: клиент выбирает услугу, мастера, дату и время прямо в Telegram, получает напоминания, а администратор — карточку записи и расписание.</p><ul><li><i>✓</i>Каталог услуг с ценами и длительностью</li><li><i>✓</i>Свободные слоты из расписания мастеров</li><li><i>✓</i>Напоминания за 24 часа и за 2 часа</li><li><i>✓</i>Уведомления администратору и Google Таблица</li></ul><div class="stack"><span>Python 3.12</span><span>aiogram 3</span><span>FSM</span><span>PostgreSQL</span><span>APScheduler</span><span>Google Sheets API</span></div><div class="by">Концепт-проект · разработка — Никита Кустов<br>Исходный код бота: bot.py в этой папке · диалог в телефоне проигрывается автоматически</div></div>
+<div id="phone"><div class="scrn"><div class="notch"></div><div class="stb"><span>19:40</span><span>●●● ▮</span></div><div class="hdr"><span class="bk">‹</span><div class="av">💅</div><div><b>Лаванда · запись</b><small id="status">бот</small></div></div><div id="feed"></div><div id="replykb"></div><div class="inbar"><span class="ic">📎</span><div id="inp">Сообщение</div><span class="ic">🎤</span></div></div><div id="tapc"></div><button id="again">↻ Повторить сценарий</button></div>
+<div><div class="sidet">Панель салона</div><div class="sides">Что видит администратор в рабочем чате</div><div id="side"></div></div>
+</div>
+<script src="../../assets/chat.js"></script>
+<script>ChatDemo.start([{"wait": 600}, {"u": "/start"}, {"b": "Здравствуйте, Анна! 👋\nЯ бот салона **«Лаванда»**. Запишу вас к мастеру за минуту.", "kb": [["💅 Записаться"], ["📋 Мои записи", "📍 Как добраться"]], "tap": "Записаться"}, {"b": "Выберите услугу:", "kb": [["Маникюр + покрытие · 2 400 ₽"], ["Педикюр · 2 900 ₽"], ["Окрашивание · от 4 500 ₽"], ["Стрижка · 1 800 ₽"]], "tap": "Маникюр"}, {"b": "Кто из мастеров вам ближе?", "kb": [["⭐ Ольга · топ-мастер"], ["Мария · 4.9", "Дина · 4.8"], ["Любой свободный"]], "tap": "Ольга"}, {"b": "Свободные даты у Ольги:", "kb": [["Сб, 5 дек", "Вс, 6 дек"], ["Пн, 7 дек", "Вт, 8 дек"]], "tap": "Сб, 5"}, {"b": "Суббота, 5 декабря. Выберите время:", "kb": [["10:00", "12:30", "14:00"], ["16:30", "18:00"]], "tap": "14:00"}, {"b": "Остался номер телефона для подтверждения 👇", "reply": [["📱 Отправить номер"]]}, {"u": "📱 Отправить номер", "fromReply": true}, {"sys": "Анна поделилась контактом +7 999 ••• 42-18"}, {"b": "✅ **Готово! Вы записаны.**\n\n💅 Маникюр + покрытие\n👩 Мастер: Ольга\n📅 Сб, 5 декабря, 14:00\n💰 2 400 ₽\n\nНапомню за день и за 2 часа до визита.", "kb": [["📅 В календарь", "✏️ Перенести"], ["❌ Отменить запись"]], "think": 1200}, {"side": "<h4>🆕 Новая запись <span>#1284</span></h4><div><b>Анна К.</b> · +7 999 •••-42-18</div><div class='k'>Маникюр + покрытие · Ольга</div><div class='big'>5 дек · 14:00</div><div class='k'>Источник: Telegram-бот · 2 400 ₽</div>", "after": 1400}, {"side": "<h4>📊 Google Таблица <span>sync</span></h4><div class='k'>Строка добавлена в «Записи декабря»</div><code>B214: Анна К. | 05.12 14:00 | Ольга</code>", "after": 1400}, {"side": "<h4>⏰ Напоминание <span>scheduler</span></h4><div class='k'>Запланировано на</div><div><b>4 дек, 14:00</b> и <b>5 дек, 12:00</b></div>", "after": 1000}, {"wait": 800}, {"sys": "— на следующий день —"}, {"b": "⏰ Анна, напоминаем: завтра в **14:00** вас ждёт Ольга.\nВсё в силе?", "kb": [["✅ Да, приду", "🔁 Перенести"]], "tap": "Да, приду"}, {"b": "Отлично, ждём вас! 💜 Адрес: ул. Пушкина, 12, вход со двора."}]);</script>
+</body></html>

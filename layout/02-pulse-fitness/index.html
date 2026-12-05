@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PULSE — фитнес-клуб нового поколения</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<style>
+:root{--bk:#0A0A0A;--c1:#141414;--lime:#D4FF2E;--mag:#FF2E88;--txt:#F4F4F0;--mut:#8C8C88;--line:#262626}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',sans-serif;background:var(--bk);color:var(--txt);overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.w{max-width:1360px;margin:0 auto;padding:0 36px}
+header{position:fixed;top:16px;left:50%;transform:translateX(-50%);width:min(1300px,calc(100% - 32px));z-index:30;background:rgba(20,20,20,.75);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:60px;display:flex;align-items:center;padding:10px 10px 10px 28px;gap:30px}
+.lg{font-family:'Russo One';font-size:24px;letter-spacing:.04em;display:flex;align-items:center;gap:8px}
+.lg svg{width:34px}
+header nav{display:flex;gap:28px;font-weight:600;font-size:15px;color:#bbb}
+header nav a:hover{color:var(--lime)}
+.hb{margin-left:auto;background:var(--lime);color:#000;font-weight:800;padding:14px 26px;border-radius:40px;transition:.25s}
+.hb:hover{background:#fff}
+.burger{display:none;margin-left:auto;width:48px;height:48px;border-radius:50%;background:var(--lime);color:#000;font-size:20px}
+.hero{min-height:100vh;padding:150px 0 60px;position:relative;overflow:hidden}
+.hero .w{position:relative;z-index:2}
+.big{font-family:'Russo One';font-size:clamp(60px,12vw,180px);line-height:.88;text-transform:uppercase}
+.big .o{color:transparent;-webkit-text-stroke:2px var(--txt)}
+.big .l{color:var(--lime)}
+.ecg{position:absolute;left:0;right:0;top:44%;height:200px;z-index:1;opacity:.9}
+.ecg path{stroke-dasharray:2400;stroke-dashoffset:2400;animation:ecg 3.5s linear infinite}
+@keyframes ecg{to{stroke-dashoffset:0}}
+.hrow{display:grid;grid-template-columns:1.1fr .9fr 1fr;gap:24px;margin-top:50px;align-items:end}
+.hrow p{font-size:18px;line-height:1.6;color:#C9C9C4;max-width:420px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{background:var(--lime);color:#000;font-weight:800;padding:20px 30px;border-radius:50px;display:inline-flex;gap:10px;align-items:center;transition:.3s;font-size:16px}
+.btn:hover{transform:scale(1.04);box-shadow:0 0 50px rgba(212,255,46,.45)}
+.btn.g{background:transparent;color:var(--txt);border:1.5px solid #444}
+.btn.g:hover{border-color:var(--txt);box-shadow:none}
+.stat{background:var(--c1);border:1px solid var(--line);border-radius:28px;padding:26px;display:flex;justify-content:space-between;align-items:end}
+.stat b{font-family:'Russo One';font-size:58px;line-height:1;display:block}
+.stat small{color:var(--mut);font-weight:600}
+.avs{display:flex}.avs i{width:44px;height:44px;border-radius:50%;border:3px solid var(--c1);margin-left:-12px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;color:#000}
+.mq{background:var(--lime);color:#000;padding:20px 0;overflow:hidden;transform:rotate(-2deg);margin:40px -20px;position:relative;z-index:3}
+.mq.m{background:var(--mag);color:#fff;transform:rotate(2deg);margin-top:-30px}
+.mq div{display:flex;gap:40px;white-space:nowrap;font-family:'Russo One';font-size:34px;text-transform:uppercase;animation:mq 22s linear infinite}
+.mq.m div{animation-direction:reverse}
+.mq span:after{content:"✱";margin-left:40px}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:110px 0}
+h2{font-family:'Russo One';font-size:clamp(44px,6.5vw,96px);text-transform:uppercase;line-height:.92}
+h2 em{font-style:normal;color:var(--lime)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:50px}
+.sh p{max-width:380px;color:var(--mut);line-height:1.6}
+.dirs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.dr{background:var(--c1);border:1px solid var(--line);border-radius:28px;padding:26px;height:360px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:.4s}
+.dr:hover{border-color:var(--c);transform:translateY(-8px)}
+.dr .ic{font-family:'Russo One';font-size:120px;line-height:.8;color:var(--c);opacity:.95;position:absolute;right:-6px;top:-8px;transition:.5s}
+.dr:hover .ic{transform:scale(1.15) rotate(-8deg)}
+.dr h3{font-family:'Russo One';font-size:28px;text-transform:uppercase}
+.dr p{color:var(--mut);margin-top:10px;line-height:1.5;font-size:14px;max-width:220px}
+.dr .tg{display:inline-block;background:#222;border-radius:20px;padding:6px 12px;font-size:12px;font-weight:700}
+/* schedule */
+.days{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.days button{padding:14px 22px;border-radius:40px;border:1.5px solid #333;font-weight:800;transition:.2s}
+.days button.on{background:var(--lime);color:#000;border-color:var(--lime)}
+.sched{border-top:1px solid var(--line)}
+.sr{display:grid;grid-template-columns:120px 1.5fr 1fr 1fr 150px;align-items:center;gap:20px;padding:22px 10px;border-bottom:1px solid var(--line);transition:.25s;animation:in .4s both}
+@keyframes in{from{opacity:0;transform:translateX(-20px)}}
+.sr:hover{background:var(--c1)}
+.sr b{font-family:'Russo One';font-size:28px}
+.sr h4{font-size:20px;font-weight:800}
+.sr .lv{display:flex;gap:4px}.sr .lv i{width:8px;height:22px;border-radius:3px;background:#333}.sr .lv i.f{background:var(--lime)}
+.sr .bk{justify-self:end;border:1.5px solid #444;border-radius:30px;padding:12px 20px;font-weight:800;font-size:14px;transition:.2s}
+.sr .bk:hover{background:var(--lime);color:#000;border-color:var(--lime)}
+.sr .bk.ok{background:var(--mag);border-color:var(--mag);color:#fff}
+.sr .pl{color:var(--mut);font-weight:600;font-size:14px}
+/* coaches */
+.coaches{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.co{border-radius:28px;overflow:hidden;position:relative;aspect-ratio:3/4;background:var(--c1)}
+.co svg{position:absolute;inset:0;width:100%;height:100%}
+.co .inf{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(10,10,10,.7);backdrop-filter:blur(10px);border-radius:20px;padding:16px}
+.co h4{font-family:'Russo One';font-size:20px;text-transform:uppercase}
+.co p{font-size:13px;color:var(--mut);margin-top:4px}
+/* prices */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.pc{background:var(--c1);border:1px solid var(--line);border-radius:32px;padding:36px;display:flex;flex-direction:column;transition:.3s}
+.pc.hot{background:var(--lime);color:#000;transform:scale(1.04)}
+.pc .nm{font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.1em;display:flex;justify-content:space-between}
+.pc .nm span{background:#000;color:var(--lime);padding:4px 10px;border-radius:20px;font-size:11px}
+.pc .pr{font-family:'Russo One';font-size:64px;margin:26px 0 4px}
+.pc .pr small{font-family:'Manrope';font-size:16px;font-weight:600;opacity:.6}
+.pc ul{list-style:none;display:grid;gap:12px;margin:26px 0 32px;font-weight:600}
+.pc li:before{content:"✓";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#262626;color:var(--lime);font-size:12px;margin-right:10px}
+.pc.hot li:before{background:#000}
+.pc .btn{margin-top:auto;justify-content:center}
+.pc.hot .btn{background:#000;color:var(--lime)}
+.tgl{display:flex;background:var(--c1);border:1px solid var(--line);border-radius:40px;padding:5px;gap:4px}
+.tgl button{padding:12px 20px;border-radius:30px;font-weight:800;font-size:14px}
+.tgl button.on{background:var(--txt);color:#000}
+.cta{background:radial-gradient(circle at 80% 30%,rgba(255,46,136,.35),transparent 50%),radial-gradient(circle at 10% 80%,rgba(212,255,46,.25),transparent 50%),var(--c1);border:1px solid var(--line);border-radius:40px;padding:70px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.cta form{display:grid;gap:12px}
+.cta input{background:rgba(0,0,0,.5);border:1.5px solid #333;border-radius:18px;padding:20px;color:#fff;font:inherit;outline:0}
+.cta input:focus{border-color:var(--lime)}
+footer{padding:40px 0;color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:60px}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.rv{opacity:0;transform:translateY(50px);transition:.9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+@media(max-width:1050px){header nav,.hb{display:none}.burger{display:block}.hrow{grid-template-columns:1fr}.dirs,.coaches{grid-template-columns:1fr 1fr}.prices{grid-template-columns:1fr}.pc.hot{transform:none}.sr{grid-template-columns:80px 1fr auto}.sr .pl,.sr .lv{display:none}.cta{grid-template-columns:1fr;padding:36px}.sh{flex-direction:column;align-items:start}}
+@media(max-width:560px){.w{padding:0 18px}.dirs,.coaches{grid-template-columns:1fr}.dr{height:280px}.mq div{font-size:24px}.sr b{font-size:20px}.sr h4{font-size:16px}.sr .bk{padding:10px 14px}}
+</style>
+</head>
+<body>
+<header><div class="lg"><svg viewBox="0 0 40 24"><path d="M0 12h10l4-9 6 18 5-14 3 5h12" fill="none" stroke="#D4FF2E" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></svg>PULSE</div><nav><a href="#dir">Направления</a><a href="#sch">Расписание</a><a href="#coach">Тренеры</a><a href="#price">Абонементы</a></nav><a class="hb" href="#cta">Гостевой визит</a><button class="burger">☰</button></header>
+<section class="hero">
+  <svg class="ecg" viewBox="0 0 1600 200" preserveAspectRatio="none"><path d="M0 100 H520 L560 100 L590 30 L630 180 L665 10 L700 150 L725 100 H1000 L1030 100 L1050 60 L1080 140 L1100 100 H1600" fill="none" stroke="#FF2E88" stroke-width="3"/></svg>
+  <div class="w">
+    <div class="big rv">Твой <span class="o">ритм.</span><br>Твои <span class="l">правила</span></div>
+    <div class="hrow">
+      <p class="rv">Клуб 24/7 на 4 200 м²: тренажёрный зал, бассейн 25 м, бокс, функционал и 60+ групповых программ в неделю. Первая тренировка с тренером — в подарок.</p>
+      <div class="btns rv"><a class="btn" href="#cta">Попробовать бесплатно →</a><a class="btn g" href="#sch">Расписание</a></div>
+      <div class="stat rv"><div><b data-n="8400">0</b><small>участников клуба</small></div><div class="avs"><i style="background:#D4FF2E">АК</i><i style="background:#FF2E88">МС</i><i style="background:#2EE6FF">ЮЛ</i><i style="background:#fff">+</i></div></div>
+    </div>
+  </div>
+</section>
+<div class="mq"><div><span>Тренажёрный зал</span><span>Бассейн</span><span>Бокс</span><span>Йога</span><span>Кроссфит</span><span>Сайкл</span><span>Тренажёрный зал</span><span>Бассейн</span><span>Бокс</span><span>Йога</span><span>Кроссфит</span><span>Сайкл</span></div></div>
+<div class="mq m"><div><span>Открыты 24/7</span><span>Без очередей</span><span>Парковка</span><span>Детский клуб</span><span>Открыты 24/7</span><span>Без очередей</span><span>Парковка</span><span>Детский клуб</span></div></div>
+
+<section id="dir"><div class="w"><div class="sh rv"><h2>Направ&shy;ления</h2><p>От первой тренировки до соревнований — подберём программу под цель, уровень и график.</p></div>
+<div class="dirs">
+ <div class="dr rv" style="--c:#D4FF2E"><div><span class="tg">120 тренажёров</span></div><div><h3>Тренажёрный зал</h3><p>Зоны свободных весов, кардио и функционала</p></div><span class="ic">01</span></div>
+ <div class="dr rv" style="--c:#2EE6FF"><div><span class="tg">25 м · 6 дорожек</span></div><div><h3>Бассейн</h3><p>Свободное плавание, аквааэробика, детские группы</p></div><span class="ic">02</span></div>
+ <div class="dr rv" style="--c:#FF2E88"><div><span class="tg">ринг + 14 мешков</span></div><div><h3>Бокс и ММА</h3><p>Техника, спарринги и персональные тренировки</p></div><span class="ic">03</span></div>
+ <div class="dr rv" style="--c:#FFB02E"><div><span class="tg">60+ занятий</span></div><div><h3>Групповые</h3><p>Йога, пилатес, сайкл, стретчинг, HIIT</p></div><span class="ic">04</span></div>
+</div></div></section>
+
+<section id="sch" style="padding-top:0"><div class="w"><div class="sh rv"><h2>Распи&shy;сание</h2><p>Бронируйте место на занятии в один клик — напомним за час до начала.</p></div>
+<div class="days rv" id="days"></div><div class="sched rv" id="sched"></div></div></section>
+
+<section id="coach" style="padding-top:0"><div class="w"><div class="sh rv"><h2>Тренеры</h2><p>Мастера спорта и сертифицированные специалисты с опытом от 7 лет.</p></div><div class="coaches" id="coaches"></div></div></section>
+
+<section id="price" style="padding-top:0"><div class="w"><div class="sh rv"><h2>Абоне&shy;менты</h2><div class="tgl" id="tgl"><button data-k="1">1 месяц</button><button class="on" data-k="0.75">12 месяцев −25%</button></div></div>
+<div class="prices">
+ <div class="pc rv"><div class="nm">Дневной</div><div class="pr" data-p="3200">0<small> ₽/мес</small></div><ul><li>Будни до 17:00</li><li>Тренажёрный зал</li><li>Групповые программы</li></ul><a class="btn g" href="#cta">Выбрать</a></div>
+ <div class="pc hot rv"><div class="nm">Безлимит <span>ХИТ</span></div><div class="pr" data-p="5400">0<small> ₽/мес</small></div><ul><li>24/7 без ограничений</li><li>Бассейн и сауна</li><li>Все групповые программы</li><li>2 персональные тренировки</li></ul><a class="btn" href="#cta">Выбрать</a></div>
+ <div class="pc rv"><div class="nm">Семейный</div><div class="pr" data-p="8900">0<small> ₽/мес</small></div><ul><li>2 взрослых + ребёнок</li><li>Детский клуб и бассейн</li><li>Заморозка до 60 дней</li></ul><a class="btn g" href="#cta">Выбрать</a></div>
+</div></div></section>
+
+<section id="cta" style="padding-top:0"><div class="w"><div class="cta rv"><div><h2>Первая<br>тренировка <em>— 0 ₽</em></h2><p style="color:#bbb;margin-top:20px;line-height:1.6;font-size:17px">Оставьте телефон — администратор подберёт удобное время и тренера.</p></div><form onsubmit="event.preventDefault();this.innerHTML='<h3 style=&quot;font-family:Russo One;font-size:30px;color:#D4FF2E&quot;>Готово! Ждём звонка 💪</h3>'"><input placeholder="Имя" required><input placeholder="+7 (___) ___-__-__" required><button class="btn" style="justify-content:center">Записаться →</button></form></div></div></section>
+<footer><div class="w"><span>PULSE · Москва, Ленинградский пр-т, 39 · концепт</span><span>Вёрстка — Никита Кустов · HTML / CSS / JS</span></div></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const D=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+const CL=[['07:00','Утренний HIIT','Зал 2','Макс Ветров',3],['09:30','Хатха-йога','Зал йоги','Ольга Ли',1],['12:00','Аквааэробика','Бассейн','Ирина Морозова',1],['18:00','Бокс: техника','Ринг','Тимур Алиев',2],['19:30','Кроссфит WOD','Функционал','Макс Ветров',3],['21:00','Сайкл','Сайкл-студия','Дана Ким',2]];
+$('#days').innerHTML=D.map((d,i)=>`<button class="${i==4?'on':''}" data-d="${i}">${d} ${[30,1,2,3,4,5,6][i]}</button>`).join('');
+function sched(d){$('#sched').innerHTML=CL.map((c,i)=>{const k=(i+d)%CL.length;const x=CL[k];return`<div class="sr" style="animation-delay:${i*.05}s"><b>${CL[i][0]}</b><h4>${x[1]}</h4><span class="pl">${x[2]} · ${x[3]}</span><span class="lv">${[1,2,3].map(l=>`<i class="${l<=x[4]?'f':''}"></i>`).join('')}</span><button class="bk">${(i*d)%4==3?'Лист ожидания':'Записаться'}</button></div>`}).join('')}
+sched(4);
+$('#days').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#days button').forEach(x=>x.classList.toggle('on',x==b));sched(+b.dataset.d)};
+$('#sched').onclick=e=>{const b=e.target.closest('.bk');if(!b)return;b.classList.toggle('ok');b.textContent=b.classList.contains('ok')?'✓ Вы записаны':'Записаться'};
+const CO=[['Макс Ветров','Кроссфит, функционал','#D4FF2E'],['Ольга Ли','Йога, стретчинг','#2EE6FF'],['Тимур Алиев','Бокс, МСМК','#FF2E88'],['Дана Ким','Сайкл, HIIT','#FFB02E']];
+$('#coaches').innerHTML=CO.map((c,i)=>`<div class="co rv"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="g${i}" cx="50%" cy="35%"><stop offset="0" stop-color="${c[2]}" stop-opacity=".9"/><stop offset="1" stop-color="#141414"/></radialGradient></defs><rect width="300" height="400" fill="url(#g${i})"/><text x="150" y="250" text-anchor="middle" font-family="Russo One" font-size="210" fill="#0A0A0A" opacity=".85">${c[0][0]}</text>${Array.from({length:12},(_,k)=>`<circle cx="${(k*67)%300}" cy="${(k*97)%400}" r="2" fill="#fff" opacity=".4"/>`).join('')}</svg><div class="inf"><h4>${c[0]}</h4><p>${c[1]}</p></div></div>`).join('');
+function prices(k){$$('.pr[data-p]').forEach(el=>{const v=Math.round(el.dataset.p*k/100)*100,from=+el.dataset.v||0,s=performance.now();el.dataset.v=v;const f=t=>{const q=Math.min(1,(t-s)/600);el.firstChild.textContent=Math.round(from+(v-from)*(1-Math.pow(1-q,3))).toLocaleString('ru-RU');q<1&&requestAnimationFrame(f)};requestAnimationFrame(f)})}
+prices(.75);
+$('#tgl').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#tgl button').forEach(x=>x.classList.toggle('on',x==b));prices(+b.dataset.k)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n,s=performance.now();const f=t=>{const k=Math.min(1,(t-s)/1500);el.textContent=Math.round(n*(1-Math.pow(1-k,3))).toLocaleString('ru-RU');k<1&&requestAnimationFrame(f)};requestAnimationFrame(f)});io.unobserve(e.target)}}),{threshold:.1});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*.07+'s';io.observe(el)});
+</script>
+</body>
+</html>

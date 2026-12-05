@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><link rel="stylesheet" href="fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1920px;height:1280px;overflow:hidden;font-family:'Manrope',sans-serif;position:relative}
+.bg{position:absolute;inset:0}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:64px 64px}
+.txt{position:absolute;left:96px;top:120px;width:700px;color:var(--fg);z-index:3}
+.chip{display:inline-flex;gap:10px;align-items:center;font-weight:800;font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.chip:before{content:"";width:44px;height:3px;background:var(--acc)}
+h1{font-family:'Unbounded';font-weight:800;font-size:68px;line-height:.98;letter-spacing:-.04em;margin:34px 0 26px}
+p{font-size:30px;line-height:1.45;opacity:.82}
+.tags{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.tags span{border:2px solid var(--line);border-radius:40px;padding:10px 20px;font-size:22px;font-weight:700}
+.sig{position:absolute;left:96px;bottom:84px;font-size:22px;color:var(--fg);opacity:.6;font-weight:600}
+.br{position:absolute;right:-90px;top:170px;width:1180px;border-radius:22px;overflow:hidden;box-shadow:0 60px 140px -30px rgba(0,0,0,.55),0 0 0 2px rgba(255,255,255,.08);background:#fff;transform:perspective(2400px) rotateY(-9deg) rotateX(3deg);transform-origin:left center}
+.bar{height:46px;background:#ECECEF;display:flex;align-items:center;gap:9px;padding:0 18px}
+.bar i{width:13px;height:13px;border-radius:50%;background:#FF5F57}.bar i:nth-child(2){background:#FEBC2E}.bar i:nth-child(3){background:#28C840}
+.bar span{margin-left:24px;background:#fff;border-radius:8px;padding:5px 18px;font-size:15px;color:#666;width:560px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br img{display:block;width:100%}
+.ph{position:absolute;right:120px;bottom:-40px;width:330px;border-radius:52px;background:#0d0d10;padding:12px;box-shadow:0 50px 100px -30px rgba(0,0,0,.6),0 0 0 2px #2a2a30}
+.ph img{display:block;width:100%;border-radius:42px}
+.full{position:absolute;inset:0}
+.full img{width:100%;height:100%;object-fit:cover}
+.full:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.25) 55%,transparent)}
+.full~.txt{z-index:2}
+</style></head><body>
+<div class="bg" id="bg"></div><div class="grid"></div>
+<div id="vis"></div>
+<div class="txt"><div class="chip" id="chip"></div><h1 id="t"></h1><p id="d"></p><div class="tags" id="tags"></div></div>
+<div class="sig">Никита Кустов · концепт-проект</div>
+<script>
+const q=new URLSearchParams(location.search);const g=k=>q.get(k)||'';
+document.documentElement.style.setProperty('--fg',g('fg')||'#fff');document.documentElement.style.setProperty('--acc',g('acc')||'#C6FF3D');document.documentElement.style.setProperty('--line',g('line')||'rgba(255,255,255,.25)');
+document.getElementById('bg').style.background=g('bg')||'#0B0B12';
+document.getElementById('chip').textContent=g('chip');document.getElementById('t').innerHTML=g('t');document.getElementById('d').textContent=g('d');
+document.getElementById('tags').innerHTML=g('tags').split(',').filter(Boolean).map(s=>`<span>${s}</span>`).join('');
+const v=document.getElementById('vis');
+if(g('mode')=='full'){v.innerHTML=`<div class="full"><img src="${g('img')}"></div>`;document.querySelector('.grid').style.display='none'}
+else{v.innerHTML=`<div class="br"><div class="bar"><i></i><i></i><i></i><span>${g('url')}</span></div><img src="${g('img')}"></div>`+(g('mob')?`<div class="ph"><img src="${g('mob')}"></div>`:'')}
+</script></body></html>

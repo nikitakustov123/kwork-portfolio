@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Колесо удачи — промо-игра для бизнеса</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<style>
+:root{--bg:#1B0F3B;--pk:#FF3D7F;--y:#FFD23F;--cy:#2EE6D6;--v:#7B4DFF}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Manrope',sans-serif;color:#fff;background:radial-gradient(circle at 70% 40%,#3B1F7A,#1B0F3B 55%,#0E0726);display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 6vw;gap:4vw;user-select:none}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:9}
+.l .tag{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:30px;padding:8px 16px;font-weight:700;font-size:14px}
+.l .tag b{background:var(--pk);border-radius:20px;padding:2px 10px;font-size:12px}
+h1{font-family:'Unbounded';font-weight:900;font-size:clamp(44px,5vw,84px);line-height:.98;letter-spacing:-.03em;margin:26px 0 20px}
+h1 span{color:var(--y);display:inline-block;animation:wig 2.4s ease-in-out infinite}
+@keyframes wig{50%{transform:rotate(-4deg) scale(1.05)}}
+.l p{font-size:19px;line-height:1.6;opacity:.85;max-width:520px}
+.prizes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:28px 0;max-width:520px}
+.prizes div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:14px}
+.prizes em{font-style:normal;font-size:24px}
+.form{display:flex;gap:10px;max-width:520px}
+.form input{flex:1;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);border-radius:16px;padding:18px;color:#fff;font:inherit;font-size:16px;outline:0}
+.form input:focus{border-color:var(--y)}
+.btn{background:linear-gradient(180deg,#FFE27A,#FFB800);color:#3A1A00;font-family:'Unbounded';font-weight:800;font-size:16px;border:0;border-radius:16px;padding:18px 26px;cursor:pointer;box-shadow:0 6px 0 #C46A00,0 20px 40px -10px rgba(255,184,0,.6);transition:.15s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #C46A00}
+.btn:disabled{filter:grayscale(.6);opacity:.6;cursor:default}
+.note{font-size:12px;opacity:.5;margin-top:12px}
+.r{position:relative;display:grid;place-items:center}
+.wheel{position:relative;width:min(40vw,72vh);aspect-ratio:1;display:grid;place-items:center}.wheel>#wsvg{grid-area:1/1}.wheel>.hub{grid-area:1/1}
+.lights{position:absolute;inset:-4%;border-radius:50%;background:radial-gradient(circle,transparent 66%,#2A1260 66.5%,#2A1260 71%,transparent 71.5%)}
+.lights i{position:absolute;width:3%;height:3%;border-radius:50%;background:#FFE9A8;box-shadow:0 0 12px #FFD23F;transform:translate(-50%,-50%);animation:bl .8s infinite}
+.lights i:nth-child(even){animation-delay:.4s}
+@keyframes bl{50%{background:#7B4DFF;box-shadow:none}}
+#wsvg{width:100%;height:100%;filter:drop-shadow(0 30px 50px rgba(0,0,0,.5));transition:transform 6s cubic-bezier(.15,.85,.12,1)}
+.ptr{position:absolute;top:-3%;left:50%;width:9%;transform:translateX(-50%);z-index:3;filter:drop-shadow(0 6px 6px rgba(0,0,0,.4))}
+.ptr.tick{animation:tk .12s}
+@keyframes tk{50%{transform:translateX(-50%) rotate(-14deg)}}
+.hub{position:absolute;width:20%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF2B8,#FFB800 60%,#C46A00);box-shadow:0 0 0 6px #2A1260,0 10px 30px rgba(0,0,0,.4);display:grid;place-items:center;font-family:'Unbounded';font-weight:900;color:#3A1A00;font-size:1.1vw;text-align:center;line-height:1.1;cursor:pointer;z-index:2}
+.modal{position:fixed;inset:0;background:rgba(14,7,38,.75);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:8;opacity:0;pointer-events:none;transition:.3s}
+.modal.on{opacity:1;pointer-events:auto}
+.card{width:min(480px,90vw);background:linear-gradient(160deg,#3B1F7A,#1B0F3B);border:2px solid rgba(255,210,63,.5);border-radius:30px;padding:40px;text-align:center;transform:scale(.7);transition:.5s cubic-bezier(.3,1.6,.5,1)}
+.modal.on .card{transform:none}
+.card em{font-style:normal;font-size:84px;display:block;animation:wig 1.5s infinite}
+.card h2{font-family:'Unbounded';font-size:30px;margin:12px 0 8px}
+.code{display:inline-block;margin:18px 0;background:#fff;color:#1B0F3B;font-family:'JetBrains Mono';font-weight:700;font-size:24px;letter-spacing:.15em;padding:14px 22px;border-radius:14px;border:3px dashed var(--pk)}
+.cr{position:fixed;bottom:12px;left:0;right:0;text-align:center;font-size:12px;opacity:.45}
+@media(max-width:900px){body{grid-template-columns:1fr;overflow:auto;padding:30px 20px;height:auto}html,body{overflow:auto}.wheel{width:86vw}.hub{font-size:3vw}}
+</style>
+</head>
+<body>
+<canvas class="conf" id="conf"></canvas>
+<div class="l"><span class="tag"><b>АКЦИЯ</b>только до 31 декабря</span><h1>Крутите колесо —<br>заберите <span>подарок!</span></h1><p>Новогодняя промо-игра для интернет-магазина: гость оставляет телефон, крутит колесо и получает промокод. Каждый второй — с подарком.</p>
+<div class="prizes"><div><em>🎁</em>Подарок к заказу</div><div><em>🚚</em>Бесплатная доставка</div><div><em>💸</em>Скидка до 30%</div><div><em>🔁</em>Ещё одна попытка</div></div>
+<div class="form"><input id="ph" placeholder="+7 (___) ___-__-__" inputmode="tel"><button class="btn" id="spin">Крутить</button></div><div class="note">Нажимая «Крутить», вы соглашаетесь с правилами акции · 1 попытка на номер</div></div>
+<div class="r"><div class="wheel"><div class="lights" id="lights"></div><svg class="ptr" id="ptr" viewBox="0 0 60 80"><path d="M30 78 L4 18 A28 28 0 1 1 56 18Z" fill="#FF3D7F" stroke="#fff" stroke-width="4"/><circle cx="30" cy="26" r="9" fill="#fff"/></svg><svg id="wsvg" viewBox="-200 -200 400 400"></svg><div class="hub" id="hub">КРУТИ<br>МЕНЯ</div></div></div>
+<div class="modal" id="modal"><div class="card"><em id="me">🎁</em><h2 id="mt">Вы выиграли!</h2><p id="md" style="opacity:.8">Скидка 15% на любой заказ</p><div class="code" id="mc">NY-15-K7P</div><p style="opacity:.6;font-size:13px">Промокод уже отправлен в SMS · действует 7 дней</p><button class="btn" style="margin-top:22px" id="mok">Перейти в каталог →</button></div></div>
+<div class="cr">Промо-игра на JavaScript · сбор лидов + выдача промокодов через API · разработка Никита Кустов</div>
+<script>
+const $=s=>document.querySelector(s);
+const P=[['−10%','💸','#FF3D7F','Скидка 10% на заказ'],['Доставка','🚚','#7B4DFF','Бесплатная доставка'],['−30%','🔥','#FFD23F','Скидка 30% — джекпот!'],['Ещё раз','🔁','#2EE6D6','Ещё одна попытка'],['Подарок','🎁','#FF3D7F','Подарок к заказу'],['−15%','💸','#7B4DFF','Скидка 15% на любой заказ'],['−5%','✨','#FFD23F','Скидка 5% на заказ'],['Кешбэк','🪙','#2EE6D6','500 бонусов на счёт']];
+const n=P.length,seg=360/n;let s='<circle r="196" fill="#2A1260"/>';
+P.forEach((p,i)=>{const a0=(i*seg-90-seg/2)*Math.PI/180,a1=((i+1)*seg-90-seg/2)*Math.PI/180,r=184;const dark=p[2]=='#FFD23F'||p[2]=='#2EE6D6';
+ s+=`<path d="M0 0 L${r*Math.cos(a0)} ${r*Math.sin(a0)} A${r} ${r} 0 0 1 ${r*Math.cos(a1)} ${r*Math.sin(a1)}Z" fill="${p[2]}" stroke="#2A1260" stroke-width="3"/>`;
+ s+=`<g transform="rotate(${i*seg})"><text y="-163" text-anchor="middle" dominant-baseline="middle" font-size="26">${p[1]}</text><text transform="translate(0,-106) rotate(-90)" text-anchor="middle" dominant-baseline="middle" font-family="Unbounded" font-weight="800" font-size="15" fill="${dark?'#2A1260':'#fff'}">${p[0]}</text></g>`});
+s+='<circle r="184" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/>';$('#wsvg').innerHTML=s;
+$('#lights').innerHTML=Array.from({length:24},(_,i)=>{const a=i/24*Math.PI*2;return`<i style="left:${50+46.5*Math.cos(a)}%;top:${50+46.5*Math.sin(a)}%"></i>`}).join('');
+$('#ph').oninput=e=>{let d=e.target.value.replace(/\D/g,'').replace(/^[78]/,'').slice(0,10);let r='+7';if(d.length)r+=' ('+d.slice(0,3);if(d.length>=3)r+=') '+d.slice(3,6);if(d.length>=6)r+='-'+d.slice(6,8);if(d.length>=8)r+='-'+d.slice(8);e.target.value=r};
+let rot=0,spinning=false;
+function spin(){if(spinning)return;if($('#ph').value.replace(/\D/g,'').length<11){$('#ph').focus();$('#ph').style.borderColor='#FF3D7F';setTimeout(()=>$('#ph').style.borderColor='',800);return}
+ spinning=true;$('#spin').disabled=true;const win=[5,1,4,2][Math.floor(Math.random()*4)];rot+=360*6+(360-win*seg)-(rot%360)+(Math.random()-.5)*seg*.6;$('#wsvg').style.transform=`rotate(${rot}deg)`;
+ let last=0;const t0=performance.now();const tick=()=>{const m=getComputedStyle($('#wsvg')).transform;if(m&&m!='none'){const[a,b]=m.slice(7).split(',').map(parseFloat);const ang=(Math.atan2(b,a)*180/Math.PI+360)%360;const k=Math.floor((ang+seg/2)/seg);if(k!=last){last=k;$('#ptr').classList.remove('tick');void $('#ptr').offsetWidth;$('#ptr').classList.add('tick')}}if(performance.now()-t0<6000)requestAnimationFrame(tick)};requestAnimationFrame(tick);
+ setTimeout(()=>{const p=P[win];$('#me').textContent=p[1];$('#mt').textContent=win==3?'Почти!':'Вы выиграли!';$('#md').textContent=p[3];$('#mc').textContent='NY-'+(p[0].replace(/\D/g,'')||{'Доставка':'SHIP','Подарок':'GIFT','Кешбэк':'BONUS','Ещё раз':'RETRY'}[p[0]])+'-'+Math.random().toString(36).slice(2,5).toUpperCase();$('#modal').classList.add('on');confetti();spinning=false;$('#spin').disabled=false},6200)}
+$('#spin').onclick=spin;$('#hub').onclick=spin;$('#mok').onclick=()=>$('#modal').classList.remove('on');
+const cv=$('#conf'),cx=cv.getContext('2d');let bits=[];
+function confetti(){cv.width=innerWidth;cv.height=innerHeight;for(let i=0;i<180;i++)bits.push({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*22,vy:Math.random()*-20-4,r:Math.random()*6.28,vr:(Math.random()-.5)*.4,c:['#FF3D7F','#FFD23F','#2EE6D6','#7B4DFF','#fff'][i%5],w:6+Math.random()*8,l:1})}
+(function loop(){requestAnimationFrame(loop);if(!bits.length)return;cx.clearRect(0,0,cv.width,cv.height);bits.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.vy+=.5;b.vx*=.99;b.r+=b.vr;b.l-=.006;cx.save();cx.translate(b.x,b.y);cx.rotate(b.r);cx.globalAlpha=Math.max(0,b.l);cx.fillStyle=b.c;cx.fillRect(-b.w/2,-3,b.w,6);cx.restore()});bits=bits.filter(b=>b.l>0&&b.y<cv.height+40)})();
+if(new URLSearchParams(location.search).get('demo')){const ph='9161234567';setTimeout(async()=>{for(let i=1;i<=ph.length;i++){$('#ph').value=ph.slice(0,i);$('#ph').dispatchEvent(new Event('input'));await new Promise(r=>setTimeout(r,120))}await new Promise(r=>setTimeout(r,500));spin();setTimeout(()=>$('#modal').classList.remove('on'),10500);setTimeout(()=>{$('#ph').value='+7 (903) 555-12-12';spin()},11500)},1200)}
+</script>
+</body>
+</html>

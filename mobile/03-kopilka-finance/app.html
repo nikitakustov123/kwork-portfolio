@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Копилка — финансы под контролем</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<style>
+:root{--bg:#F2F0FA;--wh:#fff;--ink:#17142B;--mut:#8A86A3;--v:#6C4CF5;--v2:#EAE4FF;--pk:#FF6FB1;--gr:#1FBF85;--rd:#FF5A5F;--y:#FFC94D}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:'Onest',sans-serif;background:var(--bg);color:var(--ink);overflow:hidden;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.app{position:relative;height:100%;max-width:480px;margin:0 auto;overflow:hidden}
+.sb{height:48px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-weight:700;font-size:15px;position:relative;z-index:3}
+.scr{position:absolute;top:0;left:0;right:0;bottom:0;overflow-y:auto;padding:52px 20px 120px;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .35s;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
+.scr.off{opacity:0;transform:translateY(40px);pointer-events:none}
+.hd{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.av{width:46px;height:46px;border-radius:16px;background:linear-gradient(135deg,var(--y),#FF9F43);display:grid;place-items:center;font-weight:800}
+.hd small{color:var(--mut);font-size:13px;font-weight:500}.hd b{display:block;font-size:17px}
+.hd .ib{margin-left:auto;width:46px;height:46px;border-radius:16px;background:var(--wh);display:grid;place-items:center;font-size:18px}
+.bal{margin:6px 0 18px}
+.bal small{color:var(--mut);font-weight:600;display:flex;gap:8px;align-items:center}
+.bal b{font-family:'Geologica';font-size:44px;font-weight:800;letter-spacing:-.03em;display:block;margin-top:4px}
+.bal b span{font-size:26px;color:var(--mut)}
+.bal em{font-style:normal;font-size:13px;font-weight:700;color:var(--gr);background:#DFF7EE;border-radius:20px;padding:4px 10px}
+.cards{display:flex;gap:14px;overflow-x:auto;margin:0 -20px 18px;padding:4px 20px 10px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.card{min-width:300px;height:184px;border-radius:28px;padding:22px;color:#fff;position:relative;overflow:hidden;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between}
+.card:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.14);right:-90px;top:-110px}
+.card:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.1);right:40px;bottom:-120px}
+.card .t{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1;font-weight:700}
+.card .chip{width:40px;height:30px;border-radius:7px;background:linear-gradient(135deg,#FFE29A,#D7A84B)}
+.card .n{font-family:'JetBrains Mono';font-size:17px;letter-spacing:.12em;position:relative;z-index:1}
+.card .bt{display:flex;justify-content:space-between;align-items:end;position:relative;z-index:1}
+.card .bt b{font-family:'Geologica';font-size:24px}
+.card .bt small{opacity:.7;font-size:12px;display:block}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.acts button{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;font-weight:600}
+.acts button i{width:58px;height:58px;border-radius:20px;background:var(--wh);display:grid;place-items:center;font-style:normal;font-size:22px;transition:.2s;box-shadow:0 6px 16px rgba(23,20,43,.05)}
+.acts button:first-child i{background:var(--v);color:#fff}
+.acts button:active i{transform:scale(.9)}
+.sec{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.sec h3{font-family:'Geologica';font-size:19px;font-weight:700}
+.sec a{color:var(--v);font-weight:700;font-size:13px}
+.list{background:var(--wh);border-radius:26px;padding:6px 16px}
+.tx{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #F1EFF7;animation:in .4s both}
+.tx:last-child{border:0}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.tx i{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-style:normal;font-size:20px}
+.tx b{font-size:15px;font-weight:700}.tx small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.tx span{margin-left:auto;font-weight:800;font-family:'Geologica'}
+.tx span.p{color:var(--gr)}
+/* analytics */
+.big h1{font-family:'Geologica';font-size:28px;font-weight:800;margin-bottom:14px}
+.seg{display:flex;background:var(--wh);border-radius:16px;padding:4px;margin-bottom:16px}
+.seg button{flex:1;padding:10px;border-radius:12px;font-weight:700;font-size:13px;color:var(--mut)}
+.seg button.on{background:var(--ink);color:#fff}
+.donut{background:var(--wh);border-radius:28px;padding:22px;display:flex;flex-direction:column;align-items:center;margin-bottom:14px}
+.donut .dw{position:relative;width:220px;height:220px}
+.donut .dw div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut .dw small{color:var(--mut);font-weight:600}.donut .dw b{font-family:'Geologica';font-size:30px;font-weight:800}
+.cats{display:grid;gap:10px;width:100%;margin-top:18px}
+.cat{display:flex;align-items:center;gap:12px}
+.cat i{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-style:normal}
+.cat .bar{flex:1}
+.cat .bar div{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:6px}
+.cat .bar p{height:6px;border-radius:4px;background:#F1EFF7;overflow:hidden}.cat .bar p span{display:block;height:100%;border-radius:4px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.tip{background:linear-gradient(135deg,var(--v),#9B7BFF);color:#fff;border-radius:24px;padding:18px;display:flex;gap:14px;align-items:center}
+.tip em{font-style:normal;font-size:30px}
+.tip p{font-size:14px;line-height:1.45;font-weight:500}
+/* transfer */
+.ppl{display:flex;gap:14px;overflow-x:auto;margin:0 -20px 18px;padding:0 20px;scrollbar-width:none}
+.ppl button{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;font-weight:600;min-width:64px}
+.ppl button i{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff;font-size:20px;transition:.25s;border:3px solid transparent}
+.ppl button.on i{border-color:var(--v);transform:scale(1.08);box-shadow:0 0 0 4px var(--v2)}
+.amt{text-align:center;background:var(--wh);border-radius:28px;padding:22px}
+.amt small{color:var(--mut);font-weight:600}
+.amt b{display:block;font-family:'Geologica';font-size:52px;font-weight:800;letter-spacing:-.03em;margin:8px 0;min-height:62px}
+.amt .fee{font-size:13px;color:var(--gr);font-weight:700}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.kp button{height:58px;border-radius:18px;background:var(--wh);font-family:'Geologica';font-size:24px;font-weight:600;transition:.12s}
+.kp button:active{background:var(--v2);transform:scale(.95)}
+.send{width:100%;background:var(--v);color:#fff;font-weight:800;font-size:17px;padding:18px;border-radius:20px;box-shadow:0 14px 30px -12px var(--v)}
+.ok{position:absolute;inset:0;background:var(--v);color:#fff;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;clip-path:circle(0% at 50% 85%);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+.ok.on{clip-path:circle(150% at 50% 85%)}
+.ok .c{width:120px;height:120px;border-radius:50%;background:#fff;color:var(--v);display:grid;place-items:center;font-size:56px;margin-bottom:24px}
+.ok h2{font-family:'Geologica';font-size:30px}
+.ok p{opacity:.8;margin-top:8px}
+/* goals */
+.goal{background:var(--wh);border-radius:26px;padding:18px;margin-bottom:12px;display:flex;gap:14px;align-items:center}
+.goal .ring{position:relative;width:70px;height:70px;flex-shrink:0}
+.goal .ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:26px}
+.goal h4{font-size:16px;font-weight:700}
+.goal small{color:var(--mut);font-size:13px}
+.goal b{display:block;font-family:'Geologica';font-size:18px;margin-top:4px}
+.newg{border:2px dashed #D8D2F0;border-radius:26px;padding:20px;text-align:center;color:var(--v);font-weight:800}
+.tabbar{position:absolute;left:16px;right:16px;bottom:18px;height:70px;border-radius:26px;background:var(--ink);display:flex;justify-content:space-around;align-items:center;z-index:5}
+.tabbar button{display:flex;flex-direction:column;align-items:center;gap:4px;color:#7D7898;font-size:11px;font-weight:700;padding:8px 12px;border-radius:16px;transition:.2s}
+.tabbar button.on{color:#fff;background:rgba(255,255,255,.08)}
+.tabbar button svg{width:22px;height:22px}
+.tap{position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(108,76,245,.25);border:2px solid var(--v);pointer-events:none;z-index:99;transform:translate(-50%,-50%) scale(0);transition:transform .25s}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<div class="sb"><span>9:41</span><span>●●● ⌁ ▮</span></div>
+<div class="scr" id="s-home">
+  <div class="hd"><div class="av">ЛС</div><div><small>Добрый вечер</small><b>Лиза Смирнова</b></div><div class="ib">🔔</div></div>
+  <div class="bal"><small>Общий баланс <span>👁</span></small><b id="balv">0<span>,00 ₽</span></b><em>▲ +12 400 ₽ за месяц</em></div>
+  <div class="cards"><div class="card" style="background:linear-gradient(135deg,#6C4CF5,#9B7BFF)"><div class="t"><span>Копилка Black</span><span class="chip"></span></div><div class="n">5536 •••• •••• 4417</div><div class="bt"><div><small>Баланс</small><b>186 240 ₽</b></div><span style="font-weight:800;letter-spacing:.1em">◐◑</span></div></div><div class="card" style="background:linear-gradient(135deg,#FF6FB1,#FF9F7A)"><div class="t"><span>Накопительный</span><span>12% годовых</span></div><div class="n">Счёт •• 8802</div><div class="bt"><div><small>Баланс</small><b>63 300 ₽</b></div><span>＋1 920 ₽/мес</span></div></div></div>
+  <div class="acts"><button data-go="send"><i>↗</i>Перевести</button><button><i>＋</i>Пополнить</button><button><i>⚡</i>Платежи</button><button><i>⋯</i>Ещё</button></div>
+  <div class="sec"><h3>Операции</h3><a data-go="stats">Аналитика</a></div>
+  <div class="list" id="txl"></div>
+</div>
+<div class="scr off big" id="s-stats">
+  <h1>Расходы</h1>
+  <div class="seg" id="seg"><button>Неделя</button><button class="on">Декабрь</button><button>Год</button></div>
+  <div class="donut"><div class="dw"><svg width="220" height="220" viewBox="0 0 42 42" id="dn"></svg><div><small>Потрачено</small><b id="spent">48 620 ₽</b></div></div><div class="cats" id="cats"></div></div>
+  <div class="tip"><em>💡</em><p>На кафе ушло на 18% больше, чем в ноябре. Включить лимит 8 000 ₽ в месяц?</p></div>
+</div>
+<div class="scr off big" id="s-send">
+  <h1>Перевод</h1>
+  <div class="ppl" id="ppl"></div>
+  <div class="amt"><small id="to">Кому: Мама · по номеру телефона</small><b id="amt">0 ₽</b><span class="fee">Без комиссии · придёт мгновенно</span></div>
+  <div class="kp" id="kp"></div>
+  <button class="send" id="sendb">Отправить</button>
+</div>
+<div class="scr off big" id="s-goals">
+  <h1>Цели</h1>
+  <div id="gl"></div>
+  <div class="newg">＋ Новая цель</div>
+</div>
+<div class="ok" id="ok"><div class="c">✓</div><h2 id="okt">Отправлено!</h2><p>Деньги уже на карте получателя</p><button style="margin-top:30px;background:#fff;color:var(--v);font-weight:800;padding:16px 30px;border-radius:18px" id="okb">Готово</button></div>
+<nav class="tabbar" id="tabs"><button class="on" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9H3z"/></svg>Главная</button><button data-go="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 9 9h-9z"/></svg>Аналитика</button><button data-go="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Платежи</button><button data-go="goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Цели</button></nav>
+<div class="tap" id="tap"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fm=n=>n.toLocaleString('ru-RU')+' ₽';
+const TX=[['🛒','Супермаркет «Сезон»','Продукты · 19:24',-2340,'#E9F8EF'],['💼','Зарплата','ООО «Вектор» · 15:00',+96000,'#EAE4FF'],['☕','Кофейня «Зерно»','Кафе · 09:12',-420,'#FFF1DC'],['🚕','Такси','Транспорт · вчера',-610,'#FFF6CC'],['🎬','Кинотеатр','Развлечения · вчера',-1200,'#FFE4F0'],['↩','Кэшбэк за ноябрь','Копилка · 1 дек',+1840,'#DFF7EE']];
+$('#txl').innerHTML=TX.map((t,i)=>`<div class="tx" style="animation-delay:${i*.05}s"><i style="background:${t[4]}">${t[0]}</i><div><b>${t[1]}</b><small>${t[2]}</small></div><span class="${t[3]>0?'p':''}">${t[3]>0?'+':'−'}${fm(Math.abs(t[3]))}</span></div>`).join('');
+function bal(){const n=249540,s=performance.now();const f=t=>{const k=Math.min(1,(t-s)/1400);$('#balv').firstChild.textContent=Math.round(n*(1-Math.pow(1-k,3))).toLocaleString('ru-RU');k<1&&requestAnimationFrame(f)};requestAnimationFrame(f)}bal();
+const CT=[['🍔','Кафе и рестораны',14200,'#FF6FB1'],['🛒','Продукты',12800,'#6C4CF5'],['🚕','Транспорт',6400,'#FFC94D'],['🎁','Подарки',8900,'#1FBF85'],['📱','Связь и подписки',6320,'#4DB8FF']];
+function stats(k=1){const tot=CT.reduce((s,c)=>s+c[2]*k,0);let off=25;$('#dn').innerHTML='<circle cx="21" cy="21" r="15.9" fill="none" stroke="#F1EFF7" stroke-width="5"/>'+CT.map(c=>{const p=c[2]*k/tot*100;const el=`<circle cx="21" cy="21" r="15.9" fill="none" stroke="${c[3]}" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 100" stroke-dashoffset="${off}"><animate attributeName="stroke-dasharray" to="${Math.max(p-2,1)} ${100-p+2}" dur="1s" fill="freeze"/></circle>`;off-=p;return el}).join('');
+ $('#spent').textContent=fm(Math.round(tot));$('#cats').innerHTML=CT.map(c=>`<div class="cat"><i style="background:${c[3]}22">${c[0]}</i><div class="bar"><div><span>${c[1]}</span><span>${fm(Math.round(c[2]*k))}</span></div><p><span style="background:${c[3]}" data-w="${c[2]/14200*100}"></span></p></div></div>`).join('');setTimeout(()=>$$('.cat .bar p span').forEach(s=>s.style.width=s.dataset.w+'%'),60)}
+stats();
+$('#seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#seg button').forEach(x=>x.classList.toggle('on',x==b));stats([.25,1,11.4][[...$$('#seg button')].indexOf(b)])};
+const PP=[['Мама','#FF6FB1'],['Артём','#6C4CF5'],['Ника','#1FBF85'],['Олег','#FFC94D'],['Вера','#4DB8FF']];
+$('#ppl').innerHTML=`<button><i style="background:#DCD6F5;color:var(--v)">＋</i>Новый</button>`+PP.map((p,i)=>`<button class="${i==0?'on':''}" data-p="${p[0]}"><i style="background:${p[1]}">${p[0][0]}</i>${p[0]}</button>`).join('');
+$('#ppl').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;$$('#ppl button').forEach(x=>x.classList.toggle('on',x==b));$('#to').textContent=`Кому: ${b.dataset.p} · по номеру телефона`};
+let amount='';$('#kp').innerHTML=['1','2','3','4','5','6','7','8','9','000','0','⌫'].map(k=>`<button data-k="${k}">${k}</button>`).join('');
+$('#kp').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;if(k=='⌫')amount=amount.slice(0,-1);else if(amount.length<7)amount=(amount+k).replace(/^0+/,'');$('#amt').textContent=fm(+amount||0)};
+$('#sendb').onclick=()=>{if(!+amount)return;$('#okt').textContent=`${fm(+amount)} отправлено`;$('#ok').classList.add('on')};
+$('#okb').onclick=()=>{$('#ok').classList.remove('on');amount='';$('#amt').textContent='0 ₽';go('home')};
+const GL=[['🏝','Отпуск в Турции',112000,160000,'#FFC94D'],['💻','Новый MacBook',64000,180000,'#6C4CF5'],['🛟','Подушка безопасности',240000,300000,'#1FBF85']];
+$('#gl').innerHTML=GL.map(g=>{const p=g[2]/g[3],c=2*Math.PI*30;return`<div class="goal"><div class="ring"><svg width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="35" r="30" fill="none" stroke="#F1EFF7" stroke-width="7"/><circle cx="35" cy="35" r="30" fill="none" stroke="${g[4]}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p)}" transform="rotate(-90 35 35)"/></svg><span>${g[0]}</span></div><div><h4>${g[1]}</h4><small>${Math.round(p*100)}% · автопополнение 5 000 ₽/нед</small><b>${fm(g[2])} <small>из ${fm(g[3])}</small></b></div></div>`}).join('');
+let cur='home';function go(s){if(s==cur)return;$('#s-'+cur).classList.add('off');$('#s-'+s).classList.remove('off');cur=s;$$('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.go==s));if(s=='stats')stats();if(s=='home')bal()}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+const q=new URLSearchParams(location.search);if(q.get('s')){go(q.get('s'));if(q.get('s')=='send'){amount='15000';$('#amt').textContent=fm(15000)}}
+function tapAt(el){const r=el.getBoundingClientRect(),a=$('#app').getBoundingClientRect(),t=$('#tap');t.style.left=r.left-a.left+r.width/2+'px';t.style.top=r.top-a.top+r.height/2+'px';t.style.transform='translate(-50%,-50%) scale(1)';setTimeout(()=>t.style.transform='translate(-50%,-50%) scale(0)',260);el.click()}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function demo(){await wait(2400);$('.cards').scrollTo({left:320,behavior:'smooth'});await wait(1600);$('.cards').scrollTo({left:0,behavior:'smooth'});await wait(1200);tapAt($('.sec a'));await wait(2200);tapAt($$('#seg button')[2]);await wait(1600);tapAt($$('#seg button')[1]);await wait(1400);tapAt($('#tabs [data-go=send]'));await wait(1200);tapAt($$('#ppl [data-p]')[1]);await wait(700);for(const k of ['5','0','0','0']){tapAt($(`#kp [data-k="${k}"]`));await wait(380)}await wait(600);tapAt($('#sendb'));await wait(2400);tapAt($('#okb'));await wait(900);tapAt($('#tabs [data-go=goals]'));await wait(3000)}
+if(q.get('demo'))demo();
+</script>
+</body>
+</html>

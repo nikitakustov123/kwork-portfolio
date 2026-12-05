@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мотор — Мобильное приложение · каршеринг · Никита Кустов</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Manrope',sans-serif;background:#EEF0F3;color:#111317;min-height:100vh;overflow-x:hidden}
+.bgd{position:fixed;inset:0;background:radial-gradient(circle at 75% 30%,rgba(255,214,10,.45),transparent 45%),radial-gradient(circle at 60% 90%,rgba(47,107,255,.18),transparent 45%),#EEF0F3;z-index:0}
+.wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(380px,560px) 1fr;gap:40px;align-items:center;min-height:100vh;padding:40px 70px;max-width:1920px;margin:0 auto}
+.kind{display:inline-flex;gap:10px;align-items:center;font-weight:800;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#111317}
+.kind:before{content:"";width:40px;height:2px;background:#111317}
+.ico{width:92px;height:92px;border-radius:26px;background:#FFD60A;display:grid;place-items:center;font-size:46px;margin:28px 0 22px;box-shadow:0 20px 50px -18px #111317}
+h1{font-family:'Inter Tight';font-size:76px;font-weight:800;line-height:.95;letter-spacing:-.04em}
+.tag{font-size:21px;line-height:1.55;opacity:.82;margin:18px 0 30px;max-width:500px}
+ul{list-style:none;display:grid;gap:14px;margin-bottom:34px}
+li{display:flex;gap:14px;align-items:center;font-weight:600;font-size:16px}
+li i{width:34px;height:34px;border-radius:11px;background:rgba(255,214,10,.5);display:grid;place-items:center;font-style:normal;flex-shrink:0;color:#111317;font-weight:900}
+.stack{display:flex;gap:8px;flex-wrap:wrap}
+.stack span{border:1.5px solid #D5D8DE;border-radius:30px;padding:8px 14px;font-size:13px;font-weight:700}
+.by{margin-top:34px;font-size:13px;opacity:.55}
+.phones{position:relative;height:880px;display:flex;justify-content:center;align-items:center}
+.ph{position:absolute;width:418px;height:872px;border-radius:64px;background:#0d0d10;padding:14px;box-shadow:0 0 0 2px #2a2a30,0 60px 120px -40px rgba(0,0,0,.6);transform-origin:center}
+.ph:before{content:"";position:absolute;top:26px;left:50%;width:120px;height:34px;margin-left:-60px;background:#000;border-radius:20px;z-index:3}
+.ph iframe{width:390px;height:844px;border:0;border-radius:50px;background:#EEF0F3;display:block}
+.ph.c{z-index:3;transform:scale(.96)}
+.ph.l{transform:translateX(-330px) scale(.8) rotate(-6deg);z-index:1;opacity:.95}
+.ph.r{transform:translateX(330px) scale(.8) rotate(6deg);z-index:1;opacity:.95}
+body.rowm .wrap{display:flex;justify-content:center;gap:44px}
+.ph2{position:relative;width:418px;height:872px;border-radius:64px;background:#0d0d10;padding:14px;box-shadow:0 0 0 2px #2a2a30,0 60px 120px -40px rgba(0,0,0,.6);flex-shrink:0}
+.ph2:before{content:"";position:absolute;top:26px;left:50%;width:120px;height:34px;margin-left:-60px;background:#000;border-radius:20px;z-index:3}
+.ph2 iframe{width:390px;height:844px;border:0;border-radius:50px;background:#EEF0F3;display:block}
+@media(max-width:1300px){.wrap{grid-template-columns:1fr;padding:40px 24px}.ph.l,.ph.r{display:none}h1{font-size:52px}.phones{height:auto;min-height:880px}}
+@media(max-width:480px){.phones{transform:scale(.85);transform-origin:top center;min-height:760px}}
+</style></head><body><div class="bgd"></div>
+<div class="wrap"><div>
+<span class="kind">Мобильное приложение · каршеринг</span><div class="ico">🚗</div><h1>Мотор</h1><p class="tag">Каршеринг с картой свободных машин: выбор авто и тарифа, бронирование, управление машиной из приложения и расчёт стоимости в реальном времени.</p>
+<ul><li><i>✓</i>Карта машин с ценами и фильтрами</li><li><i>✓</i>Карточка авто, тарифы и бесплатное ожидание</li><li><i>✓</i>Поездка онлайн: время, пробег, стоимость</li><li><i>✓</i>Чек, бонусы и оценка поездки</li></ul><div class="stack"><span>Kotlin</span><span>Swift</span><span>Mapbox SDK</span><span>WebSocket</span><span>Go</span></div>
+<div class="by">Концепт-проект · UI/UX и разработка — Никита Кустов · интерактивный прототип: нажимайте на экран телефона</div>
+</div>
+<div class="phones"><div class="ph l"><iframe src="app.html?s=detail" loading="lazy" tabindex="-1"></iframe></div><div class="ph r"><iframe src="app.html?s=ride" loading="lazy" tabindex="-1"></iframe></div><div class="ph c"><iframe id="main" src="app.html?s=home"></iframe></div></div>
+</div>
+<script>const rq=new URLSearchParams(location.search).get('row');if(rq){document.body.classList.add('rowm');document.querySelector('.wrap').innerHTML=rq.split(',').map(x=>`<div class="ph2"><iframe src="app.html?s=${x}"></iframe></div>`).join('')}
+if(new URLSearchParams(location.search).get('demo'))document.getElementById('main').src='app.html?demo=1';</script>
+</body></html>

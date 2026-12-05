@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><link rel="stylesheet" href="fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1920px;height:1280px;overflow:hidden;background:radial-gradient(circle at 80% 20%,var(--acc,#5AD1FF)33,transparent 45%),#0B1018;font-family:'JetBrains Mono',monospace;display:flex;align-items:center;justify-content:center}
+.win{width:1680px;height:1100px;background:#11161F;border-radius:22px;box-shadow:0 60px 140px -40px #000,0 0 0 1px #243042;overflow:hidden;display:flex;flex-direction:column}
+.bar{height:56px;background:#0D121A;display:flex;align-items:center;gap:10px;padding:0 22px;border-bottom:1px solid #1E2836}
+.bar i{width:14px;height:14px;border-radius:50%;background:#FF5F57}.bar i:nth-child(2){background:#FEBC2E}.bar i:nth-child(3){background:#28C840}
+.tab{margin-left:26px;background:#11161F;color:#D6E2F0;padding:10px 20px;border-radius:10px 10px 0 0;font-size:16px;align-self:end}
+.meta{margin-left:auto;color:#6B7A8F;font-size:15px;font-family:'Manrope'}
+pre{flex:1;padding:26px 0;font-size:19px;line-height:1.62;color:#C9D6E5;overflow:hidden;counter-reset:l}
+pre div{padding:0 40px 0 0;white-space:pre}
+pre div:before{counter-increment:l;content:counter(l);display:inline-block;width:76px;text-align:right;margin-right:30px;color:#3C4A5E}
+.k{color:#FF7AB6}.s{color:#9BE58C}.c{color:#5F6F86;font-style:italic}.f{color:#62C8FF}.n{color:#FFC66D}.d{color:#C9A7FF}
+</style></head><body><div class="win"><div class="bar"><i></i><i></i><i></i><span class="tab" id="tab"></span><span class="meta" id="meta"></span></div><pre id="code"></pre></div>
+<script>
+const q=new URLSearchParams(location.search);document.body.style.setProperty('--acc',q.get('acc')||'#5AD1FF');
+const src=q.get('src'),from=+(q.get('from')||1),n=+(q.get('n')||40);
+fetch(src).then(r=>r.text()).then(t=>{const L=t.split('\n');document.getElementById('tab').textContent=src.split('/').pop();document.getElementById('meta').textContent=`${L.length} строк · Python 3.12 · aiogram 3 · автор: Никита Кустов`;
+ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ const KW=/\b(import|from|as|def|async|await|return|if|elif|else|for|in|while|try|except|class|with|not|and|or|None|True|False|global|lambda|pass|raise|assert|continue|break)\b/g;
+ const hl=line=>{let out='',m;const re=/(#.*$)|("""|'''|f?"(?:[^"\\]|\\.)*"|f?'(?:[^'\\]|\\.)*')|(@[\w.]+)|\b(\d+(?:\.\d+)?)\b/g;let last=0;
+  while((m=re.exec(line))){out+=kw(esc(line.slice(last,m.index)));if(m[1])out+=`<span class="c">${esc(m[1])}</span>`;else if(m[2])out+=`<span class="s">${esc(m[2])}</span>`;else if(m[3])out+=`<span class="d">${esc(m[3])}</span>`;else out+=`<span class="n">${m[4]}</span>`;last=re.lastIndex}
+  return out+kw(esc(line.slice(last)))};
+ const kw=s=>s.replace(KW,'<span class="k">$1</span>').replace(/\b(\w+)(?=\()/g,'<span class="f">$1</span>');
+ document.getElementById('code').innerHTML=L.slice(from-1,from-1+n).map(l=>`<div>${hl(l)||' '}</div>`).join('');
+ document.getElementById('code').style.counterReset='l '+(from-1)});
+</script></body></html>

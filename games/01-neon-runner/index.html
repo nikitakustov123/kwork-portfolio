@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Neon Runner — HTML5-игра</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#0A0418;overflow:hidden;font-family:'Russo One',sans-serif;color:#fff;user-select:none;touch-action:none}
+canvas{display:block;width:100%;height:100%}
+.hud{position:fixed;top:24px;left:30px;right:30px;display:flex;justify-content:space-between;pointer-events:none;font-size:22px;text-shadow:0 0 12px #FF2BD6}
+.hud b{font-size:38px;display:block;color:#FFE66D;text-shadow:0 0 18px #FF9F1C}
+.hud .r{text-align:right}
+.ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle,rgba(10,4,24,.4),rgba(10,4,24,.85));transition:.4s}
+.ov.off{opacity:0;pointer-events:none}
+.ov h1{font-size:clamp(54px,10vw,130px);line-height:.9;background:linear-gradient(180deg,#FFE66D,#FF2BD6 60%,#7B2BFF);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 30px rgba(255,43,214,.6));font-style:italic;letter-spacing:-.02em}
+.ov p{font-family:'Manrope';font-size:18px;opacity:.8;margin:20px 0 34px;max-width:520px;line-height:1.6}
+.ov button{font-family:'Russo One';font-size:24px;color:#0A0418;background:#FFE66D;border:0;border-radius:60px;padding:20px 54px;cursor:pointer;box-shadow:0 0 0 6px rgba(255,230,109,.25),0 0 50px #FF9F1C;animation:pl 1.4s infinite}
+@keyframes pl{50%{transform:scale(1.06)}}
+.ov small{font-family:'Manrope';margin-top:28px;opacity:.55;font-size:13px}
+.keys{display:flex;gap:10px;justify-content:center;margin-top:16px;font-family:'Manrope';font-size:13px;opacity:.7}
+.keys span{border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:4px 10px}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud"><div>ОЧКИ<b id="sc">0</b></div><div class="r">РЕКОРД<b id="hi">0</b></div></div>
+<div class="ov" id="ov"><h1>NEON<br>RUNNER</h1><p>Беги по неоновому городу, перепрыгивай препятствия и собирай кристаллы. Скорость растёт каждые 10 секунд.</p><button id="play">ИГРАТЬ</button><div class="keys"><span>Пробел / ↑ / тап — прыжок</span><span>двойной прыжок</span></div><small>HTML5 Canvas · JavaScript · концепт-игра · разработка Никита Кустов</small></div>
+<script>
+const cv=document.getElementById('c'),x=cv.getContext('2d');let W,H,DPR=Math.min(2,devicePixelRatio||1);
+function rs(){W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0)}addEventListener('resize',rs);rs();
+const demo=new URLSearchParams(location.search).get('demo');
+let st='menu',t=0,speed,score,hi=+(localStorageGet()||0),obs=[],gems=[],parts=[],pl,shake=0,dist=0;
+function localStorageGet(){try{return localStorage.getItem('nr_hi')}catch(e){return 0}}
+document.getElementById('hi').textContent=hi;
+const GY=()=>H*.74;
+function reset(){speed=7;score=0;obs=[];gems=[];parts=[];dist=0;pl={x:W*.18,y:GY(),vy:0,j:0,trail:[]}}
+function jump(){if(st!='play')return;if(pl.j<2){pl.vy=pl.j?-15:-17;pl.j++;burst(pl.x,pl.y,'#3DF5FF',10)}}
+function burst(px,py,c,n){for(let i=0;i<n;i++)parts.push({x:px,y:py,vx:(Math.random()-.5)*8,vy:(Math.random()-1)*7,l:1,c})}
+addEventListener('keydown',e=>{if(e.code=='Space'||e.code=='ArrowUp'){e.preventDefault();st=='play'?jump():start()}});
+cv.addEventListener('pointerdown',jump);
+document.getElementById('play').onclick=start;
+function start(){reset();st='play';document.getElementById('ov').classList.add('off')}
+function over(){st='over';shake=20;burst(pl.x,pl.y-20,'#FF2BD6',40);if(score>hi){hi=score;try{localStorage.setItem('nr_hi',hi)}catch(e){}document.getElementById('hi').textContent=hi}
+ setTimeout(()=>{const o=document.getElementById('ov');o.querySelector('h1').innerHTML='GAME<br>OVER';o.querySelector('p').textContent=`Вы набрали ${score} очков. Рекорд: ${hi}. Ещё забег?`;o.querySelector('button').textContent='ЕЩЁ РАЗ';o.classList.remove('off');if(demo)setTimeout(start,1800)},900)}
+function spawn(){const last=obs[obs.length-1];if(!last||last.x<W-(320+Math.random()*380)){const tp=Math.random();if(tp<.55)obs.push({x:W+40,w:34,h:50+Math.random()*40,t:'block'});else if(tp<.8)obs.push({x:W+40,w:90,h:28,t:'low'});else obs.push({x:W+40,w:40,h:40,t:'fly',y:GY()-130});
+ if(Math.random()<.7)for(let i=0;i<4;i++)gems.push({x:W+200+i*46,y:GY()-80-Math.sin(i/3*Math.PI)*70,a:0})}}
+function city(off,h,col,sp){x.fillStyle=col;let bx=-(dist*sp)%160;for(let i=-1;i<W/160+2;i++){const s=Math.sin((i+Math.floor(dist*sp/160))*12.9898)*43758.5453;const r=s-Math.floor(s);const bh=h*(.4+r*.6);x.fillRect(bx+i*160,GY()-bh-off,120,bh+off);if(sp>.3){x.fillStyle='rgba(255,230,109,.5)';for(let k=0;k<5;k++)for(let m=0;m<3;m++)if((k*3+m+i)%4==0)x.fillRect(bx+i*160+16+m*34,GY()-bh-off+16+k*28,14,10);x.fillStyle=col}}}
+function loop(){t++;requestAnimationFrame(loop);
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0A0418');g.addColorStop(.55,'#2A0B4F');g.addColorStop(.75,'#FF2BD6');g.addColorStop(.76,'#120626');g.addColorStop(1,'#0A0418');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.save();if(shake>0){x.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.9}
+ // sun
+ const sy=GY()-H*.3;const sg=x.createLinearGradient(0,sy-160,0,sy+160);sg.addColorStop(0,'#FFE66D');sg.addColorStop(1,'#FF2BD6');x.fillStyle=sg;x.beginPath();x.arc(W*.68,sy,160,0,Math.PI*2);x.fill();x.fillStyle='#2A0B4F';for(let i=0;i<7;i++)x.fillRect(W*.68-170,sy+20+i*20,340,4+i*1.6);
+ for(let i=0;i<60;i++){x.fillStyle=`rgba(255,255,255,${(i*37%10)/14})`;x.fillRect((i*137)%W,(i*91)%(H*.45),2,2)}
+ city(0,H*.32,'#1B0838',.2);city(0,H*.22,'#2C0D52',.45);
+ // grid floor
+ x.strokeStyle='rgba(255,43,214,.6)';x.lineWidth=1.5;const gy=GY();for(let i=0;i<14;i++){const yy=gy+Math.pow(i/14,2)*(H-gy);x.beginPath();x.moveTo(0,yy);x.lineTo(W,yy);x.stroke()}
+ const off=(dist*1.2)%80;for(let i=-20;i<40;i++){const bx=W/2+(i*80-off-W/2);x.beginPath();x.moveTo(bx,gy);x.lineTo(W/2+(bx-W/2)*4,H);x.stroke()}
+ x.fillStyle='#3DF5FF';x.shadowColor='#3DF5FF';x.shadowBlur=20;x.fillRect(0,gy-2,W,3);x.shadowBlur=0;
+ if(st=='play'||st=='over'){
+  if(st=='play'){dist+=speed;speed+=.0035;score=Math.floor(dist/10);document.getElementById('sc').textContent=score;spawn();
+   pl.vy+=.85;pl.y+=pl.vy;if(pl.y>=GY()){pl.y=GY();pl.vy=0;pl.j=0}
+   if(demo){const n=obs.find(o=>o.x+o.w>pl.x-10);if(n){const d=n.x-pl.x;if(n.t!='fly'&&d<speed*13+(n.t=='low'?30:10)&&d>0&&pl.j==0)jump();if(n.t=='fly'&&d<speed*6&&d>0&&pl.j==0&&false)jump()}}}
+  obs.forEach(o=>{if(st=='play')o.x-=speed;const oy=o.t=='fly'?o.y:GY()-o.h;x.shadowBlur=24;
+   if(o.t=='block'){x.shadowColor='#FF2BD6';x.fillStyle='#FF2BD6';x.fillRect(o.x,oy,o.w,o.h);x.fillStyle='#120626';x.fillRect(o.x+6,oy+6,o.w-12,o.h-12)}
+   else if(o.t=='low'){x.shadowColor='#FF9F1C';x.fillStyle='#FF9F1C';for(let k=0;k<4;k++){x.beginPath();x.moveTo(o.x+k*22,GY());x.lineTo(o.x+k*22+11,GY()-o.h);x.lineTo(o.x+k*22+22,GY());x.fill()}}
+   else{x.shadowColor='#7B2BFF';x.fillStyle='#B98BFF';x.beginPath();x.arc(o.x+20,oy+20+Math.sin(t/8)*6,18,0,7);x.fill();x.fillStyle='#120626';x.beginPath();x.arc(o.x+20,oy+20+Math.sin(t/8)*6,8,0,7);x.fill()}
+   x.shadowBlur=0;
+   const py=pl.y-46,ph=46,px=pl.x-16;const hy=o.t=='fly'?oy:oy;if(st=='play'&&px+32>o.x+4&&px<o.x+o.w-4&&py+ph>hy+4&&py<hy+o.h)over()});
+  obs=obs.filter(o=>o.x>-120);
+  gems.forEach(g=>{if(st=='play')g.x-=speed;g.a+=.1;x.save();x.translate(g.x,g.y+Math.sin(g.a)*4);x.rotate(Math.PI/4);x.shadowColor='#3DF5FF';x.shadowBlur=16;x.fillStyle='#3DF5FF';x.fillRect(-8,-8,16,16);x.restore();if(!g.got&&Math.abs(g.x-pl.x)<26&&Math.abs(g.y-(pl.y-24))<34){g.got=1;score+=0;dist+=250;burst(g.x,g.y,'#3DF5FF',12)}});
+  gems=gems.filter(g=>!g.got&&g.x>-20);
+  // player
+  if(st=='play'||t%6<3){pl.trail.push({x:pl.x,y:pl.y});if(pl.trail.length>14)pl.trail.shift();pl.trail.forEach((p,i)=>{x.fillStyle=`rgba(61,245,255,${i/40})`;x.fillRect(p.x-16-(pl.trail.length-i)*speed*.9,p.y-46,32,46)});
+   x.shadowColor='#3DF5FF';x.shadowBlur=26;x.fillStyle='#3DF5FF';const sq=pl.vy<0?1.1:pl.y<GY()?1:1+Math.sin(t/3)*.05;x.save();x.translate(pl.x,pl.y);x.scale(1/sq,sq);x.fillRect(-16,-46,32,46);x.fillStyle='#0A0418';x.fillRect(2,-38,10,8);x.restore();x.shadowBlur=0}
+ }
+ parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.3;p.l-=.025;x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.c;x.fillRect(p.x,p.y,4,4)});x.globalAlpha=1;parts=parts.filter(p=>p.l>0);
+ x.restore()}
+loop();reset();if(demo)setTimeout(start,1500);
+</script>
+</body>
+</html>

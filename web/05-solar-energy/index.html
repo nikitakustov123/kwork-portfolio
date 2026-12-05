@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Гелиос Энерджи — солнечные электростанции для бизнеса и дома</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<style>
+:root{--navy:#06122B;--navy2:#0B1C3F;--sun:#FFC83D;--sun2:#FF8A1F;--teal:#3EE6C8;--txt:#EAF0FF;--mut:#8EA0C8;--line:rgba(142,160,200,.18)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',sans-serif;background:var(--navy);color:var(--txt);overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1300px;margin:0 auto;padding:0 40px}
+header{position:fixed;top:0;left:0;right:0;z-index:20;transition:.3s}
+header.sc{background:rgba(6,18,43,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:40px;height:84px}
+.logo{font-family:'Inter Tight';font-weight:800;font-size:22px;display:flex;gap:10px;align-items:center}
+.logo i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,var(--sun) 40%,transparent 42%),repeating-conic-gradient(var(--sun) 0 10deg,transparent 10deg 30deg);}
+nav{display:flex;gap:30px;font-weight:600;font-size:15px;color:var(--mut)}
+nav a{color:inherit;text-decoration:none;transition:.2s}nav a:hover{color:#fff}
+.call{margin-left:auto;display:flex;gap:18px;align-items:center;font-weight:700}
+.btn{background:linear-gradient(135deg,var(--sun),var(--sun2));color:#1A1000;font-weight:800;padding:16px 26px;border-radius:14px;transition:.25s;display:inline-flex;gap:10px;align-items:center;text-decoration:none}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 40px -12px rgba(255,170,40,.7)}
+.btn.o{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.3)}
+.hero{height:100vh;min-height:760px;position:relative;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,18,43,.92) 0%,rgba(6,18,43,.55) 45%,transparent 70%),linear-gradient(0deg,var(--navy),transparent 30%);pointer-events:none}
+.hc{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center}.hc>*{max-width:720px}
+.kick{display:inline-flex;gap:10px;align-items:center;font-weight:700;font-size:14px;color:var(--sun);letter-spacing:.12em;text-transform:uppercase}
+.kick:before{content:"";width:34px;height:2px;background:var(--sun)}
+h1{font-family:'Inter Tight';font-size:84px;font-weight:800;line-height:1;letter-spacing:-.045em;margin:24px 0}
+h1 span{background:linear-gradient(90deg,var(--sun),var(--sun2),var(--sun));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200%;animation:sh 4s linear infinite}
+@keyframes sh{to{background-position:200%}}
+.hc p{font-size:19px;line-height:1.65;color:#C3CEEA;max-width:560px}
+.hc .cta{display:flex;gap:14px;margin-top:38px}
+.live{position:absolute;right:40px;bottom:60px;z-index:3;background:rgba(11,28,63,.7);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:22px;padding:22px 24px;width:330px}
+.live small{color:var(--mut);font-weight:600;display:flex;gap:8px;align-items:center}
+.live small i{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal);animation:bl 1.4s infinite}
+@keyframes bl{50%{opacity:.3}}
+.live b{font-family:'Inter Tight';font-size:40px;display:block;margin:8px 0 2px}
+.live svg{display:block;margin-top:10px}
+section{padding:110px 0}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.nums div{padding:40px 30px;border-right:1px solid var(--line)}.nums div:last-child{border:0}
+.nums b{font-family:'Inter Tight';font-size:54px;font-weight:800;color:#fff;display:block}
+.nums b em{font-style:normal;color:var(--sun);font-size:32px}
+.nums span{color:var(--mut);font-weight:600}
+h2{font-family:'Inter Tight';font-size:56px;font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.st{display:flex;justify-content:space-between;align-items:end;margin-bottom:50px;gap:40px}
+.st p{max-width:440px;color:var(--mut);line-height:1.6;font-size:17px}
+.srv{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sv{background:linear-gradient(180deg,var(--navy2),rgba(11,28,63,.3));border:1px solid var(--line);border-radius:26px;padding:34px;position:relative;overflow:hidden;transition:.4s}
+.sv:hover{transform:translateY(-6px);border-color:rgba(255,200,61,.5)}
+.sv:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(var(--c),transparent 65%);opacity:.18;right:-90px;top:-90px;transition:.5s}
+.sv:hover:before{opacity:.4;transform:scale(1.3)}
+.sv .ic{width:64px;height:64px;border-radius:18px;background:rgba(255,255,255,.06);display:grid;place-items:center;margin-bottom:50px}
+.sv h3{font-family:'Inter Tight';font-size:24px;margin-bottom:12px}
+.sv p{color:var(--mut);line-height:1.6}
+.sv ul{list-style:none;margin-top:20px;display:grid;gap:8px;font-weight:600;font-size:14px}
+.sv li:before{content:"→ ";color:var(--sun)}
+/* calc */
+.calc{display:grid;grid-template-columns:1fr 1.1fr;gap:30px;background:var(--navy2);border:1px solid var(--line);border-radius:32px;padding:50px}
+.rng{margin-bottom:34px}
+.rng label{display:flex;justify-content:space-between;font-weight:700;margin-bottom:16px}
+.rng label b{font-family:'Inter Tight';color:var(--sun);font-size:20px}
+input[type=range]{-webkit-appearance:none;width:100%;height:8px;border-radius:6px;background:linear-gradient(90deg,var(--sun) var(--p,50%),rgba(255,255,255,.1) var(--p,50%));outline:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:6px solid var(--sun);box-shadow:0 4px 14px rgba(0,0,0,.4);cursor:pointer}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{padding:14px;border-radius:14px;border:1.5px solid var(--line);font-weight:700;transition:.2s}
+.seg button.on{background:rgba(255,200,61,.12);border-color:var(--sun);color:var(--sun)}
+.res{background:var(--navy);border-radius:24px;padding:34px;border:1px solid var(--line)}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.rg div{background:rgba(255,255,255,.04);border-radius:18px;padding:20px}
+.rg small{color:var(--mut);font-weight:600;font-size:13px}
+.rg b{display:block;font-family:'Inter Tight';font-size:32px;margin-top:6px}
+.rg div.hl{background:linear-gradient(135deg,var(--sun),var(--sun2));color:#1A1000;grid-column:1/-1}
+.rg div.hl small{color:#5A3A00}.rg div.hl b{font-size:46px}
+.bars{display:flex;gap:6px;align-items:end;height:150px;margin-top:8px}
+.bars i{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(0deg,rgba(62,230,200,.35),var(--teal));transition:height .6s cubic-bezier(.2,.8,.2,1);position:relative}
+.bars i.neg{background:linear-gradient(0deg,rgba(255,110,110,.25),#FF6E6E)}
+.axis{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;margin-top:8px;font-weight:600}
+/* projects */
+.pr{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.pj{border-radius:24px;overflow:hidden;background:var(--navy2);border:1px solid var(--line);transition:.4s}
+.pj:hover{transform:translateY(-6px)}
+.pj .vis{height:200px;position:relative;overflow:hidden}
+.pj .vis svg{position:absolute;inset:0}
+.pj .bd{padding:22px}
+.pj h4{font-family:'Inter Tight';font-size:18px;margin-bottom:6px}
+.pj p{color:var(--mut);font-size:14px}
+.pj .kw{display:flex;gap:18px;margin-top:16px;font-weight:700;font-size:14px}.pj .kw b{color:var(--sun)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.form{background:var(--navy2);border:1px solid var(--line);border-radius:28px;padding:40px;display:grid;gap:14px}
+.form input{background:var(--navy);border:1.5px solid var(--line);border-radius:14px;padding:18px;color:#fff;font:inherit;outline:0;transition:.2s}
+.form input:focus{border-color:var(--sun)}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:13px}
+.ft{display:flex;justify-content:space-between}
+.rv{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+@media(max-width:1100px){h1{font-size:50px}.live{display:none}nav{display:none}.nums,.srv,.pr{grid-template-columns:1fr 1fr}.calc,.contact{grid-template-columns:1fr}h2{font-size:40px}.st{flex-direction:column;align-items:start}}
+@media(max-width:640px){.wrap{padding:0 20px}.nums,.srv,.pr{grid-template-columns:1fr}h1{font-size:40px}.calc{padding:24px}.call .ph{display:none}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="wrap hd"><div class="logo"><i></i>Гелиос</div><nav><a href="#srv">Решения</a><a href="#calc">Калькулятор</a><a href="#pr">Объекты</a><a href="#ct">Контакты</a></nav><div class="call"><span class="ph">8 800 555-27-11</span><a class="btn" href="#calc" style="padding:12px 20px">Рассчитать</a></div></div></header>
+<section class="hero" style="padding:0"><canvas id="gl"></canvas>
+  <div class="wrap hc"><div class="kick">Солнечные электростанции под ключ</div><h1>Электричество,<br>которое <span>не дорожает</span></h1><p>Проектируем и строим солнечные станции для предприятий, ферм и частных домов. Окупаемость от 4 лет, гарантия на панели — 25 лет, мониторинг выработки в приложении.</p><div class="cta"><a class="btn" href="#calc">Рассчитать выгоду →</a><a class="btn o" href="#pr">Наши объекты</a></div></div>
+  <div class="live"><small><i></i>Выработка всех станций сейчас</small><b id="kw">0 кВт·ч</b><span style="color:var(--mut);font-size:13px">сегодня · 214 станций онлайн</span><svg width="282" height="56" id="spark"></svg></div>
+</section>
+<div class="wrap"><div class="nums rv"><div><b data-n="214">0</b><span>построенных станций</span></div><div><b data-n="38">0</b><em> МВт</em><span><br>общая мощность</span></div><div><b data-n="31">0</b><em> тыс т</em><span><br>CO₂ не выброшено</span></div><div><b data-n="4">0</b><em>,2 года</em><span><br>средняя окупаемость</span></div></div></div>
+<section id="srv"><div class="wrap"><div class="st rv"><h2>Решения для<br>любого масштаба</h2><p>Один подрядчик от аудита крыши до подключения к сети и сервиса — без субподрядчиков и сюрпризов в смете.</p></div>
+<div class="srv">
+ <div class="sv rv" style="--c:var(--sun)"><div class="ic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFC83D" stroke-width="1.8"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg></div><h3>Для частного дома</h3><p>Станции 5–30 кВт на крышу или участок, с накопителями на случай отключений.</p><ul><li>Монтаж за 2 дня</li><li>Продажа излишков в сеть</li></ul></div>
+ <div class="sv rv" style="--c:var(--teal)"><div class="ic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3EE6C8" stroke-width="1.8"><path d="M3 21V8l6 4V8l6 4V4h6v17z"/></svg></div><h3>Для производства</h3><p>Крышные и наземные станции до 5 МВт: снижаем пиковую нагрузку и счёт за энергию.</p><ul><li>Лизинг от 0% первого взноса</li><li>Энергосервисный контракт</li></ul></div>
+ <div class="sv rv" style="--c:#7DA2FF"><div class="ic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#7DA2FF" stroke-width="1.8"><path d="M12 3v18M5 8c4 0 7 3 7 7M19 8c-4 0-7 3-7 7"/></svg></div><h3>Для агробизнеса</h3><p>Питание насосов, теплиц и ферм там, где сеть далеко или дорогая.</p><ul><li>Гибрид с дизель-генератором</li><li>Удалённый мониторинг</li></ul></div>
+</div></div></section>
+<section id="calc" style="padding-top:20px"><div class="wrap"><div class="st rv"><h2>Сколько вы<br>сэкономите</h2><p>Двигайте ползунки — расчёт обновится мгновенно. Точную смету подготовим после бесплатного выезда инженера.</p></div>
+<div class="calc rv"><div>
+ <div class="rng"><label>Счёт за электричество в месяц <b id="vb">45 000 ₽</b></label><input type="range" id="bill" min="5000" max="300000" step="1000" value="45000"></div>
+ <div class="rng"><label>Площадь крыши или участка <b id="va">320 м²</b></label><input type="range" id="area" min="30" max="3000" step="10" value="320"></div>
+ <div class="rng"><label>Регион</label><div class="seg" id="reg"><button data-k="0.85">Север</button><button class="on" data-k="1">Центр</button><button data-k="1.3">Юг</button></div></div>
+ <div class="rng"><label>Тип объекта</label><div class="seg" id="typ"><button data-t="7.2">Дом</button><button class="on" data-t="6.4">Бизнес</button><button data-t="6.8">Ферма</button></div></div>
+</div><div class="res"><div class="rg"><div class="hl"><small>Экономия за 25 лет</small><b id="r25">0 ₽</b></div><div><small>Мощность станции</small><b id="rp">0 кВт</b></div><div><small>Окупаемость</small><b id="rpb">0 лет</b></div><div><small>Стоимость под ключ</small><b id="rc">0 ₽</b></div><div><small>Экономия в год</small><b id="ry">0 ₽</b></div></div><small style="color:var(--mut);font-weight:600">Накопленный результат по годам</small><div class="bars" id="bars"></div><div class="axis"><span>1 год</span><span>10</span><span>20</span><span>25 лет</span></div></div></div></div></section>
+<section id="pr"><div class="wrap"><div class="st rv"><h2>Объекты</h2><p>Каждую станцию видно в нашем приложении: выработка, экономия и состояние оборудования в реальном времени.</p></div><div class="pr" id="prj"></div></div></section>
+<section id="ct" style="padding-top:20px"><div class="wrap contact"><div class="rv"><h2>Бесплатный<br>выезд инженера</h2><p style="color:var(--mut);line-height:1.7;margin-top:20px;font-size:17px">Осмотрим крышу, снимем показания счётчиков и через 3 дня пришлём проект с 3D-моделью станции и точной сметой.</p></div><form class="form rv" onsubmit="event.preventDefault();this.innerHTML='<h3 style=&quot;font-family:Inter Tight;font-size:28px&quot;>Спасибо! ☀️</h3><p style=&quot;color:var(--mut)&quot;>Инженер позвонит в течение 30 минут.</p>'"><input placeholder="Ваше имя" required><input placeholder="Телефон" required><input placeholder="Адрес объекта"><button class="btn" style="justify-content:center">Записаться на выезд →</button></form></div></section>
+<footer><div class="wrap ft"><span>© 2026 Гелиос Энерджи — концепт-проект</span><span>Дизайн и разработка — Никита Кустов · Three.js · JavaScript</span></div></footer>
+<script type="module">
+import * as THREE from '../../assets/three.module.min.js';
+const cv=document.getElementById('gl');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+const S=new THREE.Scene();S.fog=new THREE.Fog(0x06122B,18,60);
+const cam=new THREE.PerspectiveCamera(42,1,.1,200);
+const N=22,M=16,cnt=N*M;
+const geo=new THREE.BoxGeometry(1.6,.06,1);
+const mat=new THREE.MeshStandardMaterial({color:0x3a6cf0,metalness:.6,roughness:.28,emissive:0x0d2a6e});
+const inst=new THREE.InstancedMesh(geo,mat,cnt);S.add(inst);
+// grid lines texture on panels via second mesh
+const lineMat=new THREE.MeshBasicMaterial({color:0x6f8fd8,wireframe:true,transparent:true,opacity:.35});
+const geo2=new THREE.BoxGeometry(1.6,.07,1,4,1,3);const inst2=new THREE.InstancedMesh(geo2,lineMat,cnt);S.add(inst2);
+const sun=new THREE.Mesh(new THREE.SphereGeometry(2.2,48,48),new THREE.MeshBasicMaterial({color:0xFFD24A,fog:false}));S.add(sun);
+const halo=new THREE.Mesh(new THREE.SphereGeometry(3.6,48,48),new THREE.MeshBasicMaterial({color:0xFF9A2F,transparent:true,opacity:.22,fog:false}));S.add(halo);
+const halo2=new THREE.Mesh(new THREE.SphereGeometry(6,48,48),new THREE.MeshBasicMaterial({color:0xFF8A1F,transparent:true,opacity:.08,fog:false}));S.add(halo2);
+const L=new THREE.PointLight(0xffd27a,900,80);S.add(L);
+S.add(new THREE.AmbientLight(0x6688cc,1.1));S.add(new THREE.HemisphereLight(0x9fc0ff,0x061230,1.2));
+const dl=new THREE.DirectionalLight(0xffffff,.6);dl.position.set(-5,10,4);S.add(dl);
+// particles
+const pg=new THREE.BufferGeometry(),pc=600,pp=new Float32Array(pc*3);for(let i=0;i<pc*3;i++)pp[i]=(Math.random()-.5)*60;pp.forEach((v,i)=>{if(i%3==1)pp[i]=Math.abs(v)*.4});pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xFFD98A,size:.06,transparent:true,opacity:.7}));S.add(pts);
+const d=new THREE.Object3D();
+function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+let mx=0,my=0;addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function loop(t){t*=.001;
+ const sx=15+Math.sin(t*.25)*3,sy=5.5+Math.cos(t*.2)*1,sz=-12;sun.position.set(sx,sy,sz);halo.position.copy(sun.position);halo2.position.copy(sun.position);L.position.set(sx,sy,sz+4);
+ halo.scale.setScalar(1+Math.sin(t*2)*.04);
+ let k=0;for(let i=0;i<N;i++)for(let j=0;j<M;j++){const x=(i-N/2)*2.0+4,z=(j-M/2)*1.6-2;const w=Math.sin(t*1.2+i*.35+j*.25)*.25;d.position.set(x,Math.sin(t*.8+i*.3)*.18+Math.cos(t*.6+j*.4)*.12,z);d.rotation.set(-.42+w*.3,Math.atan2(sx-x,sz-z)*.15,w*.15);d.updateMatrix();inst.setMatrixAt(k,d.matrix);inst2.setMatrixAt(k,d.matrix);k++}
+ inst.instanceMatrix.needsUpdate=true;inst2.instanceMatrix.needsUpdate=true;
+ pts.rotation.y=t*.02;
+ cam.position.set(-4+Math.sin(t*.1)*2+mx*3,6.5-my*2,14+Math.cos(t*.1)*1.5);cam.lookAt(7,1.2,-5);
+ R.render(S,cam);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+addEventListener('scroll',()=>$('#hd').classList.toggle('sc',scrollY>40));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(cnt);io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*.08+'s';io.observe(el)});
+function cnt(el){const n=+el.dataset.n,s=performance.now();const f=t=>{const k=Math.min(1,(t-s)/1600);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));k<1&&requestAnimationFrame(f)};requestAnimationFrame(f)}
+// live
+let kw=184320;const sp=[];setInterval(()=>{kw+=Math.round(Math.random()*90+30);$('#kw').textContent=kw.toLocaleString('ru-RU')+' кВт·ч';sp.push(20+Math.random()*26);if(sp.length>30)sp.shift();$('#spark').innerHTML=`<polyline fill="none" stroke="#3EE6C8" stroke-width="2.5" stroke-linejoin="round" points="${sp.map((v,i)=>i*9.6+','+(56-v)).join(' ')}"/>`},400);
+for(let i=0;i<30;i++)sp.push(20+Math.random()*26);
+// calc
+const fm=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+let shown={};function anim(id,val,suf,fn){const el=$('#'+id),from=shown[id]||0,s=performance.now();shown[id]=val;const f=t=>{const k=Math.min(1,(t-s)/500),v=from+(val-from)*(1-Math.pow(1-k,3));el.textContent=fn?fn(v):Math.round(v).toLocaleString('ru-RU')+suf;k<1&&requestAnimationFrame(f)};requestAnimationFrame(f)}
+function calc(){const bill=+$('#bill').value,area=+$('#area').value,k=+$('#reg .on').dataset.k,tar=+$('#typ .on').dataset.t;
+ $$('input[type=range]').forEach(r=>r.style.setProperty('--p',(r.value-r.min)/(r.max-r.min)*100+'%'));
+ $('#vb').textContent=fm(bill);$('#va').textContent=area.toLocaleString('ru-RU')+' м²';
+ const need=bill*12/tar/1100/k;const p=Math.max(3,Math.min(area/6.5,need));const cost=p*52000;const year=Math.min(bill*12*.92,p*1100*k*tar);const pb=cost/year;let tot=0;
+ anim('rp',p,' кВт');anim('rc',cost,'',fm);anim('ry',year,'',fm);anim('rpb',pb,'',v=>v.toFixed(1).replace('.',',')+' лет');
+ const arr=[];for(let y=1;y<=25;y++){tot+=year*Math.pow(1.07,y-1);arr.push(tot-cost)}anim('r25',arr[24],'',fm);
+ const mx=Math.max(...arr.map(Math.abs));$('#bars').innerHTML=arr.map(v=>`<i class="${v<0?'neg':''}" style="height:${Math.max(3,Math.abs(v)/mx*100)}%"></i>`).join('')}
+$$('input[type=range]').forEach(r=>r.oninput=calc);
+$$('.seg').forEach(s=>s.onclick=e=>{const b=e.target.closest('button');if(!b)return;s.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));calc()});
+calc();
+// projects
+const PJ=[['Логистический центр','Подмосковье · крыша 12 000 м²','1,2 МВт','−38%','#FFC83D'],['Агрохолдинг «Колос»','Краснодарский край · наземная','3,4 МВт','4,1 года','#3EE6C8'],['Частный дом','Ленобласть · с накопителем','15 кВт','0 ₽ зимой','#7DA2FF'],['Торговый центр','Казань · фасад и крыша','860 кВт','−41%','#FF8A1F']];
+$('#prj').innerHTML=PJ.map((p,i)=>`<div class="pj rv"><div class="vis" style="background:linear-gradient(160deg,${p[4]}33,#06122B)"><svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice"><circle cx="${230-i*30}" cy="50" r="22" fill="${p[4]}"><animate attributeName="r" values="20;26;20" dur="4s" repeatCount="indefinite"/></circle>${Array.from({length:6},(_,r)=>Array.from({length:7},(_,c)=>`<polygon points="${20+c*40+r*8},${110+r*15} ${54+c*40+r*8},${110+r*15} ${60+c*40+r*8},${122+r*15} ${26+c*40+r*8},${122+r*15}" fill="#1b3f8f" stroke="${p[4]}" stroke-opacity=".5" stroke-width=".8"><animate attributeName="fill" values="#1b3f8f;#2f5fc7;#1b3f8f" dur="3s" begin="${(r+c)*.15}s" repeatCount="indefinite"/></polygon>`).join('')).join('')}</svg></div><div class="bd"><h4>${p[0]}</h4><p>${p[1]}</p><div class="kw"><span><b>${p[2]}</b></span><span>${p[3]}</span></div></div></div>`).join('');
+$$('#prj .rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

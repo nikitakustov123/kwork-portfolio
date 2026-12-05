@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Башня — 3D-игра на Three.js</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;user-select:none;touch-action:none;font-family:'Unbounded',sans-serif;color:#fff}
+body{background:linear-gradient(180deg,#FFB4A2 0%,#E5989B 45%,#6D6875 100%);transition:background 1s}
+canvas{display:block}
+.sc{position:fixed;top:7vh;left:0;right:0;text-align:center;font-size:96px;font-weight:800;text-shadow:0 6px 0 rgba(0,0,0,.12);pointer-events:none}
+.pf{position:fixed;top:calc(7vh + 120px);left:0;right:0;text-align:center;font-size:22px;font-weight:700;opacity:0;transition:.3s;pointer-events:none;letter-spacing:.1em}
+.pf.on{opacity:1;transform:scale(1.1)}
+.ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:12vh;text-align:center;transition:.4s;cursor:pointer}
+.ov.off{opacity:0;pointer-events:none}
+.ov h1{font-size:clamp(40px,7vw,90px);font-weight:900;letter-spacing:-.03em;text-shadow:0 8px 0 rgba(0,0,0,.12)}
+.ov p{font-family:'Manrope';font-size:18px;margin:12px 0 26px;opacity:.9}
+.ov span{font-family:'Manrope';font-weight:800;border:2px solid #fff;border-radius:40px;padding:14px 30px;animation:pl 1.3s infinite}
+@keyframes pl{50%{transform:scale(1.07)}}
+.cr{position:fixed;bottom:16px;left:0;right:0;text-align:center;font-family:'Manrope';font-size:12px;opacity:.7}
+</style>
+</head>
+<body>
+<div class="sc" id="sc">0</div><div class="pf" id="pf">ИДЕАЛЬНО ×<span id="pc">1</span></div>
+<div class="ov" id="ov"><h1>БАШНЯ</h1><p>Ставьте блоки точно друг на друга. Чем точнее — тем выше башня.</p><span>Нажмите, чтобы начать</span></div>
+<div class="cr">Three.js · WebGL · гиперказуальная 3D-игра · разработка Никита Кустов</div>
+<script type="module">
+import * as THREE from '../../assets/three.module.min.js';
+const demo=new URLSearchParams(location.search).get('demo');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.shadowMap.enabled=true;document.body.prepend(R.domElement);
+const S=new THREE.Scene();const cam=new THREE.OrthographicCamera(-1,1,1,-1,.1,200);
+S.add(new THREE.HemisphereLight(0xffffff,0x6D6875,1.6));const dl=new THREE.DirectionalLight(0xffffff,1.6);dl.position.set(8,20,6);dl.castShadow=true;dl.shadow.mapSize.set(1024,1024);dl.shadow.camera.left=-12;dl.shadow.camera.right=12;dl.shadow.camera.top=12;dl.shadow.camera.bottom=-12;S.add(dl);S.add(dl.target);
+const H=1,BASE=6;let stack=[],falling=[],cur=null,state='menu',dir='x',speed=.12,score=0,perfect=0,camY=4,t=0;
+const pal=[[255,180,162],[229,152,155],[181,131,141],[109,104,117],[132,165,157],[246,189,96],[242,132,130],[132,94,194]];
+const colAt=i=>{const k=(i/3)%pal.length,a=pal[Math.floor(k)],b=pal[Math.ceil(k)%pal.length],f=k%1;return new THREE.Color(`rgb(${a.map((v,j)=>Math.round(v+(b[j]-v)*f)).join(',')})`)};
+function box(w,d,x,y,z,i){const m=new THREE.Mesh(new THREE.BoxGeometry(w,H,d),new THREE.MeshLambertMaterial({color:colAt(i)}));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;S.add(m);return m}
+function size(){const w=innerWidth,h=innerHeight,a=w/h,v=15;cam.left=-v*a;cam.right=v*a;cam.top=v;cam.bottom=-v;cam.updateProjectionMatrix();R.setSize(w,h)}addEventListener('resize',size);size();
+function reset(){[...stack,...falling].forEach(b=>S.remove(b.m));stack=[];falling=[];score=0;perfect=0;speed=.12;camY=4;document.getElementById('sc').textContent=0;
+ const base=box(BASE,BASE,0,-6,0,0);base.scale.y=12;stack.push({m:base,w:BASE,d:BASE,x:0,z:0});for(let i=1;i<=1;i++){stack.push({m:box(BASE,BASE,0,0,0,1),w:BASE,d:BASE,x:0,z:0})}next()}
+function next(){const top=stack[stack.length-1],i=stack.length;dir=i%2?'x':'z';const m=box(top.w,top.d,dir=='x'?-12:top.x,i*H-H,dir=='z'?-12:top.z,i);cur={m,w:top.w,d:top.d,x:dir=='x'?-12:top.x,z:dir=='z'?-12:top.z,v:speed,err:(Math.random()<.55?0:(Math.random()<.5?1:-1)*(.25+Math.random()*(score>15?1.6:.7)))};
+ document.body.style.background=`linear-gradient(180deg,#${colAt(i+3).offsetHSL(0,0,.12).getHexString()} 0%,#${colAt(i+5).getHexString()} 55%,#${colAt(i+7).offsetHSL(0,0,-.15).getHexString()} 100%)`}
+function place(){if(state!='play')return;const top=stack[stack.length-1];const k=dir=='x'?'x':'z',sz=dir=='x'?'w':'d';const delta=cur[k]-top[k];const over=Math.abs(delta);
+ if(over>=top[sz]){fall(cur.m,cur[k]);state='over';end();return}
+ if(over<.18){cur[k]=top[k];cur.m.position[k]=top[k];perfect++;flash()}else{perfect=0;const keep=top[sz]-over;const cutW=over;const cutPos=cur[k]+Math.sign(delta)*(keep/2);
+  const piece=box(dir=='x'?cutW:cur.w,dir=='z'?cutW:cur.d,dir=='x'?cutPos:cur.x,cur.m.position.y,dir=='z'?cutPos:cur.z,stack.length);falling.push({m:piece,vy:0,rx:(Math.random()-.5)*.08,rz:(Math.random()-.5)*.08});
+  cur[sz]=keep;cur[k]=top[k]+delta/2;S.remove(cur.m);cur.m=box(cur.w,cur.d,cur.x,cur.m.position.y,cur.z,stack.length)}
+ stack.push({m:cur.m,w:cur.w,d:cur.d,x:cur.x,z:cur.z});score++;document.getElementById('sc').textContent=score;speed=Math.min(.32,speed+.004);next()}
+function flash(){const p=document.getElementById('pf');document.getElementById('pc').textContent=perfect;p.classList.add('on');setTimeout(()=>p.classList.remove('on'),500);const top=stack[stack.length-1];
+ const ring=new THREE.Mesh(new THREE.RingGeometry(.1,.25,4),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.rotation.z=Math.PI/4;ring.position.set(cur.x,cur.m.position.y-H/2+.02,cur.z);S.add(ring);ring.userData={t:0,w:cur.w};falling.push({m:ring,ring:1})}
+function fall(m,pos){falling.push({m,vy:0,rx:.05,rz:.03})}
+function end(){setTimeout(()=>{const o=document.getElementById('ov');o.querySelector('h1').textContent=score;o.querySelector('p').textContent='этажей построено · попробуйте ещё раз';o.querySelector('span').textContent='Нажмите, чтобы сыграть снова';o.classList.remove('off');state='menu2';if(demo)setTimeout(go,1800)},900)}
+function go(){document.getElementById('ov').classList.add('off');reset();state='play'}
+addEventListener('pointerdown',()=>{if(state=='menu'||state=='menu2')go();else place()});addEventListener('keydown',e=>{if(e.code=='Space')state=='play'?place():go()});
+function loop(){requestAnimationFrame(loop);t++;
+ if(state=='play'&&cur){const k=dir=='x'?'x':'z';cur[k]+=cur.v;if(Math.abs(cur[k])>12)cur.v*=-1;cur.m.position[k]=cur[k];
+  if(demo){const top=stack[stack.length-1];if(Math.abs((cur[k]-top[k])-cur.err)<Math.abs(cur.v)&&Math.abs(cur[k])<11)place()}}
+ falling.forEach(f=>{if(f.ring){f.m.userData.t+=.05;const s=f.m.userData.w*(1+f.m.userData.t*2)*2;f.m.scale.set(s,s,1);f.m.material.opacity=1-f.m.userData.t;if(f.m.userData.t>1){S.remove(f.m);f.dead=1}return}f.vy-=.02;f.m.position.y+=f.vy;f.m.rotation.x+=f.rx;f.m.rotation.z+=f.rz;if(f.m.position.y<camY-40){S.remove(f.m);f.dead=1}});falling=falling.filter(f=>!f.dead);
+ const target=stack.length*H+2;camY+=(target-camY)*.06;cam.position.set(14,camY+14,14);cam.lookAt(0,camY-6,0);dl.position.set(8,camY+20,6);dl.target.position.set(0,camY-6,0);
+ if(state=='menu'){S.rotation.y=Math.sin(t/120)*.15}else S.rotation.y*=.9;
+ R.render(S,cam)}
+reset();state='menu';loop();
+for(let i=0;i<7;i++){const top=stack[stack.length-1];cur.x=top.x;cur.z=top.z;cur.m.position.set(top.x,cur.m.position.y,top.z);stack.push({m:cur.m,w:cur.w,d:cur.d,x:cur.x,z:cur.z});next()}S.remove(cur.m);cur=null;
+if(demo)setTimeout(go,1500);
+</script>
+</body>
+</html>

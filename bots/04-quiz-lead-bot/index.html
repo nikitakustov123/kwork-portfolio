@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ремонт-калькулятор — Telegram-бот · Никита Кустов</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Onest',sans-serif;background:#0B1018;color:#EEF3F8;min-height:100vh;overflow-x:hidden}
+.bgd{position:fixed;inset:0;background:radial-gradient(circle at 50% 40%,#FFC24B33,transparent 45%),radial-gradient(circle at 90% 90%,#FF7A4522,transparent 40%),#0B1018}
+.wrap{position:relative;display:grid;grid-template-columns:minmax(360px,500px) 430px minmax(320px,420px);gap:60px;align-items:center;justify-content:center;min-height:100vh;padding:40px}
+.kind{display:inline-flex;gap:10px;align-items:center;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#FFC24B}
+.kind:before{content:"";width:36px;height:2px;background:#FFC24B}
+.ico{width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,#FFC24B,#FF7A45);display:grid;place-items:center;font-size:44px;margin:26px 0 20px;box-shadow:0 20px 50px -16px #FFC24B}
+h1{font-family:'Unbounded';font-size:48px;overflow-wrap:break-word;font-weight:800;line-height:1;letter-spacing:-.03em}
+.handle{font-family:'JetBrains Mono';color:#FFC24B;font-size:17px;margin-top:10px}
+.tag{font-size:18px;line-height:1.6;color:#B5C2D1;margin:18px 0 26px}
+ul{list-style:none;display:grid;gap:12px;margin-bottom:26px}
+li{display:flex;gap:12px;align-items:center;font-weight:500;font-size:15px}
+li i{width:30px;height:30px;border-radius:10px;background:#FFC24B22;color:#FFC24B;display:grid;place-items:center;font-style:normal;font-weight:900;flex-shrink:0}
+.stack{display:flex;gap:8px;flex-wrap:wrap}
+.stack span{border:1px solid #24324A;border-radius:30px;padding:7px 13px;font-size:13px;font-weight:600;font-family:'JetBrains Mono'}
+.by{margin-top:26px;font-size:12px;color:#6B7A8F;line-height:1.6}
+/* phone */
+#phone{position:relative;width:430px;height:900px;border-radius:64px;background:#000;padding:14px;box-shadow:0 0 0 2px #253142,0 60px 120px -40px rgba(0,0,0,.8)}
+.scrn{position:relative;width:100%;height:100%;border-radius:50px;overflow:hidden;background:#0E1621;display:flex;flex-direction:column}
+.notch{position:absolute;top:12px;left:50%;width:120px;height:34px;margin-left:-60px;background:#000;border-radius:20px;z-index:5}
+.stb{height:54px;display:flex;justify-content:space-between;align-items:end;padding:0 30px 6px;font-size:14px;font-weight:600;background:#17212B}
+.hdr{display:flex;align-items:center;gap:12px;padding:8px 14px 12px;background:#17212B;border-bottom:1px solid #0B1018}
+.hdr .bk{color:#5AAFEF;font-size:24px}
+.hdr .av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#FFC24B,#FF7A45);display:grid;place-items:center;font-size:22px}
+.hdr b{font-size:16px}.hdr small{display:block;color:#7D8B99;font-size:13px}
+#feed{flex:1;overflow-y:auto;padding:10px 10px 14px;background:#0E1621 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.035' stroke-width='1.5'%3E%3Ccircle cx='20' cy='20' r='8'/%3E%3Cpath d='M50 55l10-10 10 10M10 60h14'/%3E%3C/g%3E%3C/svg%3E");scrollbar-width:none;display:flex;flex-direction:column;gap:6px}
+#feed::-webkit-scrollbar{display:none}
+.date{align-self:center;background:rgba(0,0,0,.3);color:#C9D3DD;font-size:12px;padding:4px 10px;border-radius:12px;margin:4px 0 6px}
+.msg{display:flex;flex-direction:column;max-width:86%;animation:pop .35s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.msg.me{align-self:flex-end}.msg.bot{align-self:flex-start}.msg.center{align-self:center;max-width:90%}
+.bub{background:#182533;border-radius:16px 16px 16px 6px;padding:8px 12px 6px;font-size:15px;line-height:1.42;position:relative}
+.me .bub{background:#2B5278;border-radius:16px 16px 6px 16px}
+.bub .tm{float:right;font-size:11px;color:#7D8B99;margin:6px 0 0 10px}.me .bub .tm{color:#8FB8DD}.bub .tm i{font-style:normal;color:#5AD1FF}
+.txt b{color:#fff}
+.card{height:170px;border-radius:12px;margin:-2px -6px 8px;display:grid;place-items:center;overflow:hidden}
+.card .ce{font-size:84px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+.inv{background:rgba(255,255,255,.04);border-radius:12px;padding:12px;margin:-2px -4px 8px;display:grid;gap:3px}
+.inv .it{font-size:46px;text-align:center;background:linear-gradient(135deg,#FFC24B55,#FF7A4544);border-radius:10px;padding:14px 0;margin-bottom:6px}
+.inv small{color:#9FB0C2;font-size:13px}.inv .ip{font-weight:800;font-size:18px;color:#FFC24B}
+.kb{display:grid;gap:4px;margin-top:4px}
+.kr{display:flex;gap:4px}
+.kb button,#replykb button{flex:1;background:rgba(36,52,72,.85);color:#fff;border:0;border-radius:10px;padding:10px 6px;font:inherit;font-size:13.5px;font-weight:600;transition:.2s}
+.kb button.pressed,#replykb button.pressed{background:#FFC24B;color:#0B1018}
+.typing .bub,.typing{flex-direction:row;gap:4px;background:#182533;border-radius:16px;padding:12px 14px;width:max-content}
+.typing span{width:7px;height:7px;border-radius:50%;background:#7D8B99;animation:ty 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes ty{30%{transform:translateY(-4px);background:#C9D3DD}}
+.sys{background:rgba(0,0,0,.35);color:#C9D3DD;font-size:12.5px;padding:6px 12px;border-radius:14px;text-align:center}
+#replykb{display:none;padding:6px 8px;background:#17212B;gap:4px;flex-direction:column}
+#replykb.on{display:flex}
+.inbar{display:flex;align-items:center;gap:10px;padding:10px 14px 26px;background:#17212B;color:#7D8B99}
+#inp{flex:1;color:#EEF3F8;font-size:15px;min-height:20px}
+.inbar .ic{font-size:20px}
+#tapc{position:absolute;width:46px;height:46px;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.25);transform:translate(-50%,-50%) scale(0);pointer-events:none;z-index:9}
+#tapc.go{animation:tp .45s}
+@keyframes tp{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(-50%,-50%) scale(1.2);opacity:0}}
+#again{white-space:nowrap;position:absolute;left:50%;bottom:110px;transform:translateX(-50%) scale(0);background:#FFC24B;color:#0B1018;border:0;border-radius:30px;padding:12px 20px;font:inherit;font-weight:800;cursor:pointer;transition:.3s;z-index:6}
+#again.on{transform:translateX(-50%) scale(1)}
+/* side */
+.sidet{font-family:'Unbounded';font-size:18px;margin-bottom:6px}
+.sides{color:#7D8B99;font-size:13px;margin-bottom:18px}
+#side{display:grid;gap:12px}
+.sidecard{background:rgba(23,33,43,.9);border:1px solid #24324A;border-radius:20px;padding:16px 18px;opacity:0;transform:translateX(30px);transition:.5s cubic-bezier(.2,.8,.2,1);font-size:14px;line-height:1.5}
+.sidecard.on{opacity:1;transform:none}
+.sidecard h4{font-size:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sidecard h4 span{font-size:11px;background:#FFC24B22;color:#FFC24B;border-radius:20px;padding:3px 8px;font-family:'JetBrains Mono'}
+.sidecard .k{color:#7D8B99}
+.sidecard code{font-family:'JetBrains Mono';font-size:12px;color:#FFC24B}
+.sidecard .big{font-family:'Unbounded';font-size:26px;margin:4px 0}
+@media(max-width:1300px){.wrap{grid-template-columns:1fr;justify-items:center}#phone{transform:scale(.9)}}
+</style></head><body><div class="bgd"></div>
+<div class="wrap">
+<div><span class="kind">Telegram-бот · квиз и лидогенерация</span><div class="ico">🏠</div><h1>Ремонт-калькулятор</h1><div class="handle">@remont_calc_bot</div><p class="tag">Бот-квиз для ремонтной компании: за 6 вопросов считает стоимость ремонта, присылает смету в PDF, собирает контакт и сразу создаёт сделку в amoCRM с UTM-метками рекламы.</p><ul><li><i>✓</i>Квиз из 6 шагов с прогресс-баром</li><li><i>✓</i>Мгновенный расчёт сметы и PDF</li><li><i>✓</i>Сделка в amoCRM + UTM из рекламной ссылки</li><li><i>✓</i>Догоняющие сообщения тем, кто не дошёл до конца</li></ul><div class="stack"><span>Python</span><span>aiogram 3</span><span>amoCRM API</span><span>ReportLab</span><span>Redis</span><span>Docker</span></div><div class="by">Концепт-проект · разработка — Никита Кустов<br>Исходный код бота: bot.py в этой папке · диалог в телефоне проигрывается автоматически</div></div>
+<div id="phone"><div class="scrn"><div class="notch"></div><div class="stb"><span>19:40</span><span>●●● ▮</span></div><div class="hdr"><span class="bk">‹</span><div class="av">🏠</div><div><b>Ремонт-калькулятор</b><small id="status">бот</small></div></div><div id="feed"></div><div id="replykb"></div><div class="inbar"><span class="ic">📎</span><div id="inp">Сообщение</div><span class="ic">🎤</span></div></div><div id="tapc"></div><button id="again">↻ Повторить сценарий</button></div>
+<div><div class="sidet">Отдел продаж</div><div class="sides">Лид приходит в CRM за секунды</div><div id="side"></div></div>
+</div>
+<script src="../../assets/chat.js"></script>
+<script>ChatDemo.start([{"wait": 500}, {"u": "/start"}, {"b": "Здравствуйте! 👷 Я посчитаю стоимость ремонта вашей квартиры за **1 минуту** и пришлю смету в PDF.\n\nГотовы? Всего 6 вопросов.", "kb": [["🚀 Начать расчёт"]], "tap": "Начать"}, {"b": "▓░░░░░ 1/6\n**Какой тип ремонта нужен?**", "kb": [["Косметический"], ["Капитальный"], ["Дизайнерский"]], "tap": "Капитальный"}, {"b": "▓▓░░░░ 2/6\n**Тип жилья?**", "kb": [["🏢 Новостройка", "🏚 Вторичка"]], "tap": "Новостройка", "think": 700}, {"b": "▓▓▓░░░ 3/6\n**Площадь квартиры, м²?**\nНапишите число 👇", "think": 700}, {"u": "64"}, {"b": "▓▓▓▓░░ 4/6\n**Нужен дизайн-проект?**", "kb": [["Да, нужен", "Уже есть", "Не нужен"]], "tap": "Да", "think": 700}, {"b": "▓▓▓▓▓░ 5/6\n**Когда планируете начать?**", "kb": [["В этом месяце"], ["1–3 месяца", "Просто прицениваюсь"]], "tap": "В этом месяце", "think": 700}, {"b": "▓▓▓▓▓▓ 6/6\nОтлично! Смета готова 🎉\nКуда отправить расчёт и подарок — **3D-визуализацию одной комнаты**?", "reply": [["📱 Поделиться номером"]], "think": 900}, {"u": "📱 Поделиться номером", "fromReply": true}, {"b": "📄 **Ваш расчёт:**\n\nКапитальный ремонт · новостройка · 64 м²\nДизайн-проект: включён\n\n💰 **от 1 152 000 ₽** (18 000 ₽/м²)\n⏱ Срок: 3,5 месяца\n🎁 3D-визуализация комнаты — бесплатно", "kb": [["📥 Скачать смету PDF"], ["📞 Обсудить с прорабом"]], "think": 1500}, {"side": "<h4>🔥 Новый лид <span>amoCRM</span></h4><div><b>Игорь</b> · +7 916 •••-55-31</div><div class='k'>Капитальный · новостройка · 64 м² · дизайн</div><div class='big'>1 152 000 ₽</div><div class='k'>Старт: в этом месяце · горячий 🔥</div>", "after": 1200}, {"side": "<h4>📊 UTM <span>tracking</span></h4><code>utm_source=yandex · utm_campaign=remont_msk</code><div class='k'>Стоимость лида: 640 ₽ · конверсия квиза 31%</div>", "after": 1200}, {"side": "<h4>👷 Назначен прораб <span>auto</span></h4><div>Дмитрий Волков</div><div class='k'>Задача: позвонить в течение 15 минут</div>", "after": 900}, {"sys": "📎 smeta_remont_64m2.pdf · 248 КБ"}, {"b": "Прораб **Дмитрий** позвонит вам в течение 15 минут 👷‍♂️\nА пока — посмотрите наши работы в новостройках:", "kb": [["🖼 Портфолио", "⭐ Отзывы"]]}]);</script>
+</body></html>

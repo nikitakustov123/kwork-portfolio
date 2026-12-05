@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEURO SUMMIT 2027 — конференция об ИИ</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<style>
+:root{--bg:#07060F;--c:#110F22;--line:#25223F;--v:#8B5CFF;--cy:#21E1FF;--pk:#FF4FD8;--txt:#F2F0FF;--mut:#9592B8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Geologica',sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.w{max-width:1340px;margin:0 auto;padding:0 36px}
+.mono{font-family:'JetBrains Mono',monospace}
+header{position:sticky;top:0;z-index:30;background:rgba(7,6,15,.7);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;height:74px;gap:36px}
+.lg{font-weight:800;font-size:20px;letter-spacing:.06em;display:flex;align-items:center;gap:10px}
+.lg i{width:28px;height:28px;border-radius:8px;background:conic-gradient(var(--v),var(--cy),var(--pk),var(--v));animation:sp 6s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+header nav{display:flex;gap:28px;font-size:14px;color:var(--mut);font-weight:500}
+header nav a:hover{color:#fff}
+.tk{margin-left:auto;background:#fff;color:#000;font-weight:700;padding:12px 22px;border-radius:12px;transition:.2s}
+.tk:hover{background:var(--cy)}
+.hero{position:relative;padding:90px 0 70px;overflow:hidden}
+#mesh{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.hero .w{position:relative}
+.chip{display:inline-flex;gap:10px;align-items:center;border:1px solid var(--line);background:rgba(17,15,34,.7);border-radius:30px;padding:8px 16px;font-size:13px}
+.chip b{background:var(--v);border-radius:20px;padding:2px 8px;font-size:11px}
+h1{font-size:clamp(56px,10vw,156px);font-weight:900;line-height:.9;letter-spacing:-.05em;margin:30px 0 20px}
+h1 .gr{background:linear-gradient(90deg,var(--cy),var(--v) 40%,var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .glitch{position:relative;display:inline-block}
+h1 .glitch:before,h1 .glitch:after{content:attr(data-t);position:absolute;inset:0;background:var(--bg);overflow:hidden}
+h1 .glitch:before{left:3px;text-shadow:-3px 0 var(--pk);clip-path:inset(0 0 60% 0);animation:gl 3s infinite steps(1)}
+h1 .glitch:after{left:-3px;text-shadow:3px 0 var(--cy);clip-path:inset(60% 0 0 0);animation:gl 2.4s infinite reverse steps(1)}
+@keyframes gl{0%,88%{clip-path:inset(0 0 100% 0)}90%{clip-path:inset(10% 0 60% 0)}93%{clip-path:inset(50% 0 20% 0)}96%{clip-path:inset(80% 0 5% 0)}}
+.hgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;margin-top:30px}
+.hgrid p{font-size:19px;line-height:1.6;color:#C8C5E6;max-width:560px}
+.info{display:flex;gap:26px;margin-top:26px;font-size:15px;font-weight:600}
+.info span{display:flex;gap:8px;align-items:center}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cd div{background:rgba(17,15,34,.8);border:1px solid var(--line);border-radius:18px;padding:18px 10px;text-align:center;backdrop-filter:blur(10px)}
+.cd b{display:block;font-family:'JetBrains Mono';font-size:46px;font-weight:700}
+.cd small{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+.cta{display:flex;gap:12px;margin-top:16px}
+.btn{flex:1;text-align:center;background:linear-gradient(90deg,var(--v),var(--pk));padding:18px;border-radius:14px;font-weight:700;transition:.25s}
+.btn:hover{box-shadow:0 0 40px rgba(139,92,255,.6)}
+.btn.o{background:transparent;border:1px solid var(--line)}
+.logos{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;overflow:hidden;white-space:nowrap}
+.logos div{display:inline-flex;gap:80px;animation:mq 28s linear infinite;font-weight:800;font-size:24px;color:#4E4A78;letter-spacing:.04em}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:110px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;margin-bottom:46px;gap:30px}
+.sh .k{font-family:'JetBrains Mono';color:var(--cy);font-size:13px;margin-bottom:14px;display:block}
+h2{font-size:clamp(40px,5.5vw,76px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.sh p{color:var(--mut);max-width:380px;line-height:1.6}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.nm{background:var(--c);border:1px solid var(--line);border-radius:24px;padding:30px;position:relative;overflow:hidden}
+.nm b{font-size:64px;font-weight:900;letter-spacing:-.04em;display:block}
+.nm span{color:var(--mut)}
+.nm:after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;filter:blur(50px);background:var(--g);right:-50px;top:-50px;opacity:.6}
+.spk{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sp{background:var(--c);border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:.35s;cursor:pointer}
+.sp:hover{transform:translateY(-6px);border-color:var(--v)}
+.sp .ph{aspect-ratio:1;position:relative;overflow:hidden}
+.sp .ph canvas{width:100%;height:100%;display:block}
+.sp .ph span{position:absolute;left:16px;top:16px;font-family:'JetBrains Mono';font-size:11px;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.2);padding:4px 8px;border-radius:8px}
+.sp .bd{padding:20px}
+.sp h4{font-size:20px;font-weight:700}
+.sp p{color:var(--mut);font-size:14px;margin-top:6px}
+.sp .tp{margin-top:14px;font-size:13px;color:var(--cy);font-family:'JetBrains Mono'}
+.tabs{display:inline-flex;background:var(--c);border:1px solid var(--line);border-radius:14px;padding:5px;gap:4px}
+.tabs button{padding:12px 20px;border-radius:10px;font-weight:600;font-size:14px;color:var(--mut);transition:.2s}
+.tabs button.on{background:var(--v);color:#fff}
+.ag{display:grid;gap:10px}
+.it{display:grid;grid-template-columns:140px 1fr 220px 120px;gap:24px;align-items:center;background:var(--c);border:1px solid var(--line);border-radius:20px;padding:22px 26px;animation:in .4s both;transition:.25s}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.it:hover{border-color:#3B376A;background:#15132B}
+.it .t{font-family:'JetBrains Mono';font-weight:700;font-size:18px}
+.it h4{font-size:19px;font-weight:700}
+.it .tr{display:inline-block;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;margin-top:8px;font-family:'JetBrains Mono'}
+.it .wh{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mut)}
+.it .wh i{width:36px;height:36px;border-radius:50%;flex-shrink:0}
+.it .add{justify-self:end;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600}
+.it .add.on{background:var(--cy);color:#000;border-color:var(--cy)}
+.tix{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tc{border-radius:28px;padding:34px;background:var(--c);border:1px solid var(--line);position:relative;overflow:hidden}
+.tc.f{background:linear-gradient(160deg,#2A1A66,#110F22 60%);border-color:var(--v)}
+.tc h3{font-size:24px;font-weight:700;display:flex;justify-content:space-between}
+.tc h3 span{font-size:11px;font-family:'JetBrains Mono';background:var(--pk);border-radius:20px;padding:4px 10px;align-self:center}
+.tc .p{font-size:58px;font-weight:900;letter-spacing:-.04em;margin:20px 0 4px}
+.tc .p s{font-size:20px;color:var(--mut);font-weight:500;margin-left:8px}
+.tc .left{font-family:'JetBrains Mono';font-size:12px;color:var(--mut)}
+.tc .bar{height:6px;background:var(--line);border-radius:4px;margin:10px 0 24px;overflow:hidden}.tc .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--v))}
+.tc ul{list-style:none;display:grid;gap:10px;margin-bottom:28px;color:#C8C5E6}
+.tc li:before{content:"→ ";color:var(--cy)}
+.tc .btn{display:block}
+.venue{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.vm{background:var(--c);border:1px solid var(--line);border-radius:28px;min-height:380px;position:relative;overflow:hidden}
+.vm svg{position:absolute;inset:0;width:100%;height:100%}
+.vi{background:var(--c);border:1px solid var(--line);border-radius:28px;padding:40px;display:flex;flex-direction:column;justify-content:space-between}
+.vi h3{font-size:34px;font-weight:800;letter-spacing:-.03em}
+.vi p{color:var(--mut);line-height:1.7;margin-top:12px}
+.vi .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.vi .row div{border:1px solid var(--line);border-radius:16px;padding:16px;font-size:14px;color:var(--mut)}.vi .row b{display:block;color:#fff;font-size:18px;margin-top:4px}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:13px}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.rv{opacity:0;transform:translateY(40px);transition:.9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+@media(max-width:1050px){header nav{display:none}.hgrid,.venue{grid-template-columns:1fr}.nums,.spk{grid-template-columns:1fr 1fr}.tix{grid-template-columns:1fr}.it{grid-template-columns:90px 1fr}.it .wh,.it .add{grid-column:2}.it .add{justify-self:start}.sh{flex-direction:column;align-items:start}}
+@media(max-width:560px){.w{padding:0 18px}.nums,.spk{grid-template-columns:1fr}.cd b{font-size:30px}.info{flex-direction:column;gap:8px}.it{grid-template-columns:1fr}.it .wh,.it .add{grid-column:1}}
+</style>
+</head>
+<body>
+<header><div class="w"><div class="lg"><i></i>NEURO SUMMIT</div><nav><a href="#spk">Спикеры</a><a href="#ag">Программа</a><a href="#tix">Билеты</a><a href="#ven">Площадка</a></nav><a class="tk" href="#tix">Купить билет</a></div></header>
+<section class="hero"><canvas id="mesh"></canvas><div class="w">
+  <span class="chip"><b>NEW</b>Объявлены первые 40 спикеров</span>
+  <h1><span class="glitch" data-t="NEURO">NEURO</span><br><span class="gr">SUMMIT ’27</span></h1>
+  <div class="hgrid"><div><p>Главная конференция о прикладном искусственном интеллекте: 3 000 участников, 80 докладов, хакатон и выставка стартапов. Без воды — только реальные кейсы внедрения.</p><div class="info"><span>📅 15–16 апреля 2027</span><span>📍 Москва, «Технопарк Орбита»</span><span class="mono">+ онлайн</span></div></div>
+  <div><div class="cd" id="cd"><div><b>00</b><small>дней</small></div><div><b>00</b><small>часов</small></div><div><b>00</b><small>минут</small></div><div><b>00</b><small>секунд</small></div></div><div class="cta"><a class="btn" href="#tix">Купить билет</a><a class="btn o" href="#ag">Программа</a></div></div></div>
+</div></section>
+<div class="logos"><div><span>◆ NEXTLAB</span><span>▲ DATAFORGE</span><span>● CLOUDLY</span><span>■ VECTRA</span><span>✱ SYNAPSE</span><span>◆ QUANTA</span><span>▲ ORBITAL</span><span>◆ NEXTLAB</span><span>▲ DATAFORGE</span><span>● CLOUDLY</span><span>■ VECTRA</span><span>✱ SYNAPSE</span><span>◆ QUANTA</span><span>▲ ORBITAL</span></div></div>
+<section><div class="w"><div class="nums">
+ <div class="nm rv" style="--g:var(--v)"><b data-n="3000">0</b><span>участников офлайн</span></div>
+ <div class="nm rv" style="--g:var(--cy)"><b data-n="80">0</b><span>докладов в 4 потоках</span></div>
+ <div class="nm rv" style="--g:var(--pk)"><b data-n="48">0</b><span>часов хакатона</span></div>
+ <div class="nm rv" style="--g:#FFB02E"><b data-n="120">0</b><span>стартапов на выставке</span></div>
+</div></div></section>
+<section id="spk" style="padding-top:0"><div class="w"><div class="sh rv"><div><span class="k">// 01 спикеры</span><h2>Кто выступит</h2></div><p>Руководители ИИ-направлений, исследователи и основатели стартапов, которые уже зарабатывают на нейросетях.</p></div><div class="spk" id="spkg"></div></div></section>
+<section id="ag" style="padding-top:0"><div class="w"><div class="sh rv"><div><span class="k">// 02 программа</span><h2>Программа</h2></div><div class="tabs" id="tabs"><button class="on" data-d="0">День 1 · 15 апр</button><button data-d="1">День 2 · 16 апр</button></div></div><div class="ag" id="agl"></div></div></section>
+<section id="tix" style="padding-top:0"><div class="w"><div class="sh rv"><div><span class="k">// 03 билеты</span><h2>Билеты</h2></div><p>Цена растёт каждые 2 недели. Для компаний от 5 человек — скидка 15% и закрывающие документы.</p></div><div class="tix">
+ <div class="tc rv"><h3>Онлайн</h3><div class="p">4 900 ₽</div><div class="left">осталось без ограничений</div><div class="bar"><i style="width:30%"></i></div><ul><li>Трансляция всех залов</li><li>Записи докладов на год</li><li>Чат с участниками</li></ul><a class="btn o" href="#">Выбрать</a></div>
+ <div class="tc f rv"><h3>Стандарт <span>−30%</span></h3><div class="p">18 900 ₽<s>27 000</s></div><div class="left">осталось 214 из 1 500</div><div class="bar"><i style="width:86%"></i></div><ul><li>Два дня офлайн</li><li>Выставка и нетворкинг</li><li>Обед и кофе-брейки</li><li>Afterparty</li></ul><a class="btn" href="#">Купить</a></div>
+ <div class="tc rv"><h3>VIP</h3><div class="p">64 000 ₽</div><div class="left">осталось 18 из 100</div><div class="bar"><i style="width:82%"></i></div><ul><li>Закрытый ужин со спикерами</li><li>Отдельная лаунж-зона</li><li>Места в первых рядах</li></ul><a class="btn o" href="#">Выбрать</a></div>
+</div></div></section>
+<section id="ven" style="padding-top:0"><div class="w"><div class="venue"><div class="vm rv"><svg viewBox="0 0 600 380" id="vmap"></svg></div><div class="vi rv"><div><span class="k mono" style="color:var(--cy);font-size:13px">// 04 площадка</span><h3>Технопарк «Орбита»</h3><p>4 зала, выставочная зона 6 000 м² и отдельный ангар для хакатона. Бесплатные шаттлы от метро каждые 10 минут.</p></div><div class="row"><div>Шаттл от м. Славянский бульвар<b>каждые 10 мин</b></div><div>Парковка<b>1 200 мест</b></div></div></div></div></div></section>
+<footer><div class="w"><span>NEURO SUMMIT 2027 · концепт-проект</span><span>Вёрстка — Никита Кустов · HTML · CSS · Canvas</span></div></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// mesh gradient canvas
+const cv=$('#mesh'),cx=cv.getContext('2d');const B=[[.75,.3,'139,92,255'],[.9,.7,'255,79,216'],[.6,.8,'33,225,255'],[.3,.2,'139,92,255']];
+function mesh(t){const w=cv.width=cv.clientWidth/2,h=cv.height=cv.clientHeight/2;cx.fillStyle='#07060F';cx.fillRect(0,0,w,h);
+ B.forEach((b,i)=>{const x=w*(b[0]+.08*Math.sin(t/1800+i*2)),y=h*(b[1]+.1*Math.cos(t/2200+i)),r=w*.32;const g=cx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${b[2]},.55)`);g.addColorStop(1,`rgba(${b[2]},0)`);cx.fillStyle=g;cx.fillRect(0,0,w,h)});
+ cx.strokeStyle='rgba(255,255,255,.05)';for(let x=0;x<w;x+=24){cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,h);cx.stroke()}for(let y=0;y<h;y+=24){cx.beginPath();cx.moveTo(0,y);cx.lineTo(w,y);cx.stroke()}
+ requestAnimationFrame(mesh)}
+requestAnimationFrame(mesh);
+// countdown
+const target=new Date('2027-04-15T10:00:00+03:00');function tick(){let d=Math.max(0,target-Date.now())/1000;const v=[d/86400|0,d%86400/3600|0,d%3600/60|0,d%60|0];$$('#cd b').forEach((b,i)=>b.textContent=String(v[i]).padStart(2,'0'))}tick();setInterval(tick,1000);
+// speakers with generative avatar
+const SP=[['Алина Воронцова','Head of AI, NextLab','LLM в банковском скоринге','#8B5CFF'],['Дмитрий Рябов','CTO, DataForge','Как мы сократили ML-инфраструктуру втрое','#21E1FF'],['Камила Юсупова','Research Lead, Synapse','Агенты, которые не ломаются','#FF4FD8'],['Игорь Белов','Основатель, Vectra','Компьютерное зрение на заводе','#FFB02E'],['Софья Лин','Product, Cloudly','ИИ-продукт за 90 дней','#2EE6A0'],['Марат Ахметов','ML-инженер, Quanta','Fine-tuning без боли','#8B5CFF'],['Елена Гросс','CEO, Orbital','Этика и регулирование ИИ в 2027','#FF4FD8'],['Павел Сотников','Data Scientist','Прогноз спроса для ритейла','#21E1FF']];
+$('#spkg').innerHTML=SP.map((s,i)=>`<div class="sp rv"><div class="ph"><canvas width="300" height="300" data-i="${i}"></canvas><span>${['KEYNOTE','DEEP TECH','RESEARCH','INDUSTRY','PRODUCT','WORKSHOP','PANEL','CASE'][i]}</span></div><div class="bd"><h4>${s[0]}</h4><p>${s[1]}</p><div class="tp">▸ ${s[2]}</div></div></div>`).join('');
+$$('.sp canvas').forEach(c=>{const i=+c.dataset.i,x=c.getContext('2d'),col=SP[i][3];const draw=t=>{x.fillStyle='#110F22';x.fillRect(0,0,300,300);for(let k=0;k<26;k++){const a=k/26*Math.PI*2+t/3000*(i%2?1:-1),r=60+40*Math.sin(t/900+k*.6+i);x.strokeStyle=col;x.globalAlpha=.25+.5*(k%3==0);x.lineWidth=2;x.beginPath();x.moveTo(150,170);x.lineTo(150+Math.cos(a)*r*1.6,170+Math.sin(a)*r*1.6);x.stroke()}x.globalAlpha=1;
+ x.fillStyle=col;x.beginPath();x.arc(150,120,46,0,7);x.fill();x.beginPath();x.ellipse(150,270,90,80,0,Math.PI,0);x.fill();x.fillStyle='#07060F';x.font='800 40px Geologica';x.textAlign='center';x.fillText(SP[i][0].split(' ').map(w=>w[0]).join(''),150,134);requestAnimationFrame(draw)};requestAnimationFrame(draw)});
+// agenda
+const AG=[[['10:00','Открытие: где деньги в ИИ в 2027','Главный зал','KEYNOTE','#8B5CFF',0],['11:00','LLM в банковском скоринге','Зал A','FINTECH','#21E1FF',0],['12:30','Агенты, которые не ломаются','Зал B','RESEARCH','#FF4FD8',2],['14:30','Компьютерное зрение на заводе','Зал A','INDUSTRY','#FFB02E',3],['16:00','Панель: регулирование ИИ','Главный зал','PANEL','#2EE6A0',6]],[['10:00','ИИ-продукт за 90 дней','Главный зал','PRODUCT','#2EE6A0',4],['11:30','Fine-tuning без боли — воркшоп','Лаборатория','WORKSHOP','#8B5CFF',5],['13:30','Как мы сократили ML-инфраструктуру','Зал A','DEEP TECH','#21E1FF',1],['15:00','Прогноз спроса для ритейла','Зал B','CASE','#FF4FD8',7],['18:00','Финал хакатона и afterparty','Ангар','EVENT','#FFB02E',0]]];
+function ag(d){$('#agl').innerHTML=AG[d].map((a,i)=>`<div class="it" style="animation-delay:${i*.06}s"><span class="t">${a[0]}</span><div><h4>${a[1]}</h4><span class="tr" style="background:${a[4]}22;color:${a[4]}">${a[3]} · ${a[2]}</span></div><div class="wh"><i style="background:${SP[a[5]][3]}"></i>${SP[a[5]][0]}</div><button class="add">＋ В мой план</button></div>`).join('')}
+ag(0);$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#tabs button').forEach(x=>x.classList.toggle('on',x==b));ag(+b.dataset.d)};
+$('#agl').onclick=e=>{const b=e.target.closest('.add');if(!b)return;b.classList.toggle('on');b.textContent=b.classList.contains('on')?'✓ В плане':'＋ В мой план'};
+// venue map
+let v='';for(let i=0;i<30;i++)v+=`<line x1="${i*22}" y1="0" x2="${i*22}" y2="380" stroke="#25223F" stroke-width=".6"/>`;for(let i=0;i<18;i++)v+=`<line y1="${i*22}" x1="0" y2="${i*22}" x2="600" stroke="#25223F" stroke-width=".6"/>`;
+[[80,80,140,90,'Главный зал','#8B5CFF'],[250,80,100,90,'Зал A','#21E1FF'],[370,80,100,90,'Зал B','#FF4FD8'],[80,200,200,110,'Выставка','#2EE6A0'],[310,200,160,110,'Ангар · хакатон','#FFB02E']].forEach((r,i)=>v+=`<g><rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="12" fill="${r[5]}22" stroke="${r[5]}" stroke-width="1.5"><animate attributeName="fill-opacity" values=".6;1;.6" dur="3s" begin="${i*.4}s" repeatCount="indefinite"/></rect><text x="${r[0]+14}" y="${r[1]+26}" fill="#F2F0FF" font-family="Geologica" font-weight="700" font-size="14">${r[4]}</text></g>`);
+v+=`<path d="M520,340 L520,260 L490,260" stroke="#21E1FF" stroke-width="3" fill="none" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="24" to="0" dur="1s" repeatCount="indefinite"/></path><circle cx="520" cy="345" r="8" fill="#21E1FF"/><text x="500" y="370" fill="#9592B8" font-family="JetBrains Mono" font-size="11">вход · шаттл</text>`;
+$('#vmap').innerHTML=v;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n,s=performance.now();const f=t=>{const k=Math.min(1,(t-s)/1500);el.textContent=Math.round(n*(1-Math.pow(1-k,3))).toLocaleString('ru-RU')+(k>=1&&n>=100?'+':'');k<1&&requestAnimationFrame(f)};requestAnimationFrame(f)});io.unobserve(e.target)}}),{threshold:.1});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*.07+'s';io.observe(el)});
+</script>
+</body>
+</html>

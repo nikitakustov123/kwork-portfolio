@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Никита Кустов — портфолио разработчика</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Manrope',sans-serif;background:#0B0B12;color:#F2F2F7}
+a{color:inherit;text-decoration:none}
+.w{max-width:1360px;margin:0 auto;padding:0 32px}
+header{padding:80px 0 40px}
+h1{font-family:'Unbounded';font-size:clamp(40px,6vw,84px);line-height:1;letter-spacing:-.04em}
+h1 span{background:linear-gradient(90deg,#C6FF3D,#3DE1FF,#B07CFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{font-size:19px;opacity:.75;max-width:720px;margin-top:22px;line-height:1.6}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+nav a{border:1.5px solid #2A2A3A;border-radius:30px;padding:10px 18px;font-weight:700;font-size:14px}
+nav a:hover{border-color:#C6FF3D;color:#C6FF3D}
+section{padding:40px 0}
+h2{font-family:'Unbounded';font-size:30px;margin-bottom:22px;display:flex;align-items:baseline;gap:14px}
+h2 small{font-family:'Manrope';font-size:15px;opacity:.5;font-weight:600}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.c{background:#14141E;border:1px solid #23233A;border-radius:20px;overflow:hidden;transition:.3s;display:block}
+.c:hover{transform:translateY(-6px);border-color:#3DE1FF}
+.c img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;background:#1d1d2b}
+.c div{padding:14px 18px 18px}
+.c b{display:block;font-size:16px}
+.c span{font-size:13px;opacity:.6}
+footer{padding:50px 0;opacity:.5;font-size:13px}
+</style>
+</head>
+<body>
+<div class="w">
+<header><h1>Никита Кустов<br><span>разработка и дизайн</span></h1>
+<p>25 концепт-проектов: сайты и веб-приложения, вёрстка лендингов, мобильные приложения, Telegram-боты и HTML5-игры. Всё работает прямо в браузере — откройте любую карточку.</p>
+<nav><a href="#web">Веб-разработка</a><a href="#layout">Вёрстка</a><a href="#mobile">Мобильные приложения</a><a href="#bots">Telegram-боты</a><a href="#games">Игры</a></nav></header>
+<div id="list"></div>
+<footer>Все компании, люди и цифры в работах вымышлены — это концепт-проекты для портфолио. © Никита Кустов, 2026</footer>
+</div>
+<script>
+const S=[['web','Веб-разработка','сайты и веб-приложения',[['01-zerno-coffee-shop','ЗЕРНО','Интернет-магазин кофе'],['02-slotify-booking','Slotify','Онлайн-запись в барбершоп'],['03-orbita-crm','Orbita CRM','Дашборд продаж и канбан'],['04-kvant-lms','Квант','Платформа онлайн-обучения'],['05-solar-energy','Гелиос','Корпоративный сайт с 3D']]],
+['layout','Вёрстка','адаптивные лендинги',[['01-monolit-architects','МОНОЛИТ','Архитектурное бюро'],['02-pulse-fitness','PULSE','Фитнес-клуб'],['03-fleur-flowers','Флёр','Цветочная мастерская'],['04-tech-summit','NEURO SUMMIT','IT-конференция'],['05-denta-light','Дента Лайт','Стоматология']]],
+['mobile','Мобильные приложения','интерактивные прототипы',[['01-kinetic-fitness','Kinetic','Фитнес-трекер'],['02-lozhka-delivery','Ложка','Доставка еды'],['03-kopilka-finance','Копилка','Банк и финансы'],['04-tishina-meditation','Тишина','Медитации и сон'],['05-motor-carsharing','Мотор','Каршеринг']]],
+['bots','Telegram-боты','демо + исходный код на aiogram 3',[['01-beauty-booking-bot','Лаванда','Запись в салон красоты'],['02-shop-bot','ÜRBAN Store','Магазин с оплатой'],['03-ai-support-bot','Нетика','ИИ-поддержка на GPT'],['04-quiz-lead-bot','Ремонт-калькулятор','Квиз и лиды в amoCRM'],['05-club-subscription-bot','Клуб «Инвестор»','Платные подписки']]],
+['games','HTML5-игры','играйте в браузере',[['01-neon-runner','Neon Runner','Раннер в стиле synthwave'],['02-gems-match3','Самоцветы','Три в ряд'],['03-astro-defender','Astro Defender','Космический шутер'],['04-stack-tower','Башня 3D','Игра на Three.js'],['05-fortune-wheel','Колесо удачи','Промо-игра для бизнеса']]]];
+document.getElementById('list').innerHTML=S.map(([k,t,s,L])=>`<section id="${k}"><h2>${t}<small>${s}</small></h2><div class="g">${L.map((w,i)=>`<a class="c" href="${k}/${w[0]}/"><img loading="lazy" src="media/${k}-0${i+1}/cover.jpg" alt="${w[1]}"><div><b>${w[1]}</b><span>${w[2]}</span></div></a>`).join('')}</div></section>`).join('');
+</script>
+</body>
+</html>

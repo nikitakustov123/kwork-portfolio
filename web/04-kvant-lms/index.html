@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Квант — платформа онлайн-обучения</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<style>
+:root{--bg:#FFF8EC;--ink:#111111;--v:#7B5CFF;--y:#FFD23F;--pk:#FF7AB6;--gr:#2BD9A0;--bl:#4EA8FF;--or:#FF8A3D;--mut:#6B6458;--b:2.5px solid #111;--sh:5px 5px 0 #111}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Rubik',sans-serif;background:var(--bg);color:var(--ink)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+.top{display:flex;align-items:center;gap:30px;padding:20px 40px;border-bottom:var(--b);background:#fff;position:sticky;top:0;z-index:10}
+.logo{font-family:'Unbounded';font-weight:900;font-size:26px;display:flex;align-items:center;gap:10px}
+.logo i{width:38px;height:38px;background:var(--v);border:var(--b);border-radius:50%;position:relative;box-shadow:3px 3px 0 #111}
+.logo i:after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--y);border:2px solid #111}
+.tabs{display:flex;gap:8px}
+.tabs button{padding:10px 18px;border-radius:30px;font-weight:600;border:2.5px solid transparent;transition:.15s}
+.tabs button:hover{border-color:#111}
+.tabs button.on{background:var(--ink);color:#fff}
+.xp{margin-left:auto;display:flex;gap:12px;align-items:center;font-weight:700}
+.pill{border:var(--b);border-radius:30px;padding:8px 14px;background:#fff;display:flex;gap:6px;align-items:center;box-shadow:3px 3px 0 #111}
+.ava{width:44px;height:44px;border-radius:50%;border:var(--b);background:var(--pk);display:grid;place-items:center;font-weight:800}
+.wrap{max-width:1360px;margin:0 auto;padding:36px 40px 60px}
+.view{display:none;animation:in .45s cubic-bezier(.2,.8,.2,1)}.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+.box{background:#fff;border:var(--b);border-radius:24px;box-shadow:var(--sh);padding:26px}
+h1{font-family:'Unbounded';font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1.05}
+h2{font-family:'Unbounded';font-size:22px;font-weight:700;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center}
+h2 small{font-family:'Rubik';font-size:14px;font-weight:500;color:var(--mut)}
+.g1{display:grid;grid-template-columns:1.4fr 1fr;gap:26px;margin-bottom:26px}
+.hello{background:var(--v);color:#fff;position:relative;overflow:hidden;min-height:280px;display:flex;flex-direction:column;justify-content:space-between}
+.hello p{font-size:18px;opacity:.9;margin-top:12px;max-width:460px;line-height:1.5}
+.hello .btn{align-self:flex-start}
+.btn{background:var(--y);color:#111;border:var(--b);border-radius:16px;padding:16px 24px;font-weight:800;box-shadow:4px 4px 0 #111;transition:.12s;display:inline-flex;gap:10px;align-items:center}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #111}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #111}
+.shape{position:absolute;border:var(--b)}
+.s1{width:160px;height:160px;border-radius:50%;background:var(--y);right:-30px;top:-40px;animation:bob 5s ease-in-out infinite}
+.s2{width:110px;height:110px;background:var(--pk);right:140px;bottom:-30px;transform:rotate(18deg);border-radius:20px;animation:bob 6s -2s ease-in-out infinite}
+.s3{width:0;height:0;border:0;border-left:50px solid transparent;border-right:50px solid transparent;border-bottom:86px solid var(--gr);right:40px;bottom:60px;filter:drop-shadow(3px 3px 0 #111);animation:spin 12s linear infinite}
+@keyframes bob{50%{transform:translateY(-14px) rotate(8deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.streak{display:flex;flex-direction:column;justify-content:space-between}
+.fire{display:flex;align-items:center;gap:16px}
+.fire b{font-family:'Unbounded';font-size:64px;line-height:1}
+.fire span{font-weight:600;color:var(--mut)}
+.heat{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;margin-top:18px}
+.heat i{aspect-ratio:1;border-radius:5px;border:1.5px solid #111;background:#fff;animation:pop .3s both}
+@keyframes pop{from{transform:scale(0)}}
+.heat i.l1{background:#E3DAFF}.heat i.l2{background:#B8A6FF}.heat i.l3{background:var(--v)}
+.g2{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-bottom:26px}
+.course{padding:0;overflow:hidden;cursor:pointer;transition:.15s;display:flex;flex-direction:column}
+.course:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 #111}
+.cov{height:150px;border-bottom:var(--b);position:relative;overflow:hidden;display:grid;place-items:center}
+.cov .ic{font-family:'Unbounded';font-size:54px;font-weight:900;color:#111;position:relative;z-index:1;text-shadow:3px 3px 0 #fff}
+.cov .lab{position:absolute;left:14px;top:14px;background:#fff;border:2px solid #111;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:700;z-index:2}
+.cb{padding:20px 22px 22px;flex:1;display:flex;flex-direction:column}
+.cb h3{font-family:'Unbounded';font-size:17px;line-height:1.25;margin-bottom:8px}
+.cb p{color:var(--mut);font-size:14px;margin-bottom:16px}
+.bar{height:14px;border:2px solid #111;border-radius:10px;overflow:hidden;background:#fff;margin-top:auto}
+.bar i{display:block;height:100%;width:0;transition:width 1.3s cubic-bezier(.2,.8,.2,1);border-right:2px solid #111}
+.meta{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-top:8px}
+.g3{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.lb li{list-style:none;display:grid;grid-template-columns:30px 44px 1fr auto;align-items:center;gap:12px;padding:12px 0;border-bottom:2px dashed #ddd;font-weight:600}
+.lb li.me{background:var(--y);border:var(--b);border-radius:14px;padding:12px;margin:6px -12px}
+.lb .ava{width:40px;height:40px;font-size:14px}
+.lb b{font-family:'Unbounded';font-size:14px}
+.dl{display:grid;gap:12px}
+.dl div{display:flex;gap:14px;align-items:center;border:var(--b);border-radius:16px;padding:14px 16px;font-weight:600}
+.dl .d{font-family:'Unbounded';font-size:12px;border:2px solid #111;border-radius:10px;padding:6px 8px;text-align:center;min-width:56px;line-height:1.3}
+.dl small{display:block;color:var(--mut);font-weight:500}
+/* lesson */
+.les{display:grid;grid-template-columns:1fr 380px;gap:26px}
+.player{padding:0;overflow:hidden}
+.screen{aspect-ratio:16/9;background:#1A1530;position:relative;overflow:hidden;border-bottom:var(--b);cursor:pointer}
+.screen canvas{position:absolute;inset:0;width:100%;height:100%}
+.slide{position:absolute;left:8%;top:14%;right:8%;color:#fff}
+.slide small{background:var(--y);color:#111;border:2px solid #111;border-radius:20px;padding:4px 12px;font-weight:700;font-size:13px}
+.slide h3{font-family:'Unbounded';font-size:44px;margin:20px 0 14px;line-height:1.1}
+.code{font-family:'JetBrains Mono';font-size:17px;background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.2);border-radius:14px;padding:18px 22px;line-height:1.7;max-width:600px}
+.code .k{color:var(--pk)}.code .s{color:var(--gr)}.code .f{color:var(--y)}.code .c{color:#8C86A8}
+.cur{display:inline-block;width:10px;height:20px;background:#fff;vertical-align:-3px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.pp{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px;border-radius:50%;background:var(--y);border:var(--b);box-shadow:4px 4px 0 #111;display:grid;place-items:center;font-size:34px;transition:.3s}
+.screen.play .pp{opacity:0;transform:scale(.6)}
+.ctl{display:flex;align-items:center;gap:16px;padding:16px 22px}
+.ctl .tl{flex:1;height:12px;border:2px solid #111;border-radius:8px;position:relative;background:#fff}
+.ctl .tl i{position:absolute;left:0;top:0;bottom:0;background:var(--v);border-radius:6px}
+.ctl .tl em{position:absolute;top:-6px;width:20px;height:20px;border-radius:50%;background:var(--y);border:2px solid #111;margin-left:-10px}
+.ctl .t{font-family:'JetBrains Mono';font-weight:700;font-size:14px}
+.ctl button{width:40px;height:40px;border:2px solid #111;border-radius:12px;font-size:16px;background:#fff}
+.lt{padding:22px 26px}
+.lt h1{font-size:30px;margin-bottom:8px}
+.lt p{color:var(--mut);line-height:1.6}
+.ch{list-style:none}
+.ch li{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;font-weight:600;font-size:15px;margin-bottom:6px;border:2px solid transparent;cursor:pointer}
+.ch li:hover{border-color:#111}
+.ch li.cur2{background:var(--y);border:var(--b)}
+.ch li .n{width:32px;height:32px;border-radius:50%;border:2px solid #111;display:grid;place-items:center;font-size:13px;flex-shrink:0;background:#fff}
+.ch li.done .n{background:var(--gr)}
+.ch li small{display:block;color:var(--mut);font-weight:500;font-size:12px}
+.ring{display:flex;align-items:center;gap:18px;margin-bottom:18px;padding-bottom:18px;border-bottom:2px dashed #ddd}
+.quiz{margin-top:26px}
+.q{font-family:'Unbounded';font-size:18px;margin-bottom:16px;line-height:1.4}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ans button{border:var(--b);border-radius:16px;padding:16px;text-align:left;font-weight:600;background:#fff;transition:.12s;font-family:'JetBrains Mono';font-size:15px}
+.ans button:hover{background:#F3EEFF}
+.ans button.ok{background:var(--gr);animation:jump .5s}
+.ans button.no{background:var(--pk);animation:shake .4s}
+@keyframes jump{40%{transform:translateY(-8px)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.fb{margin-top:16px;font-weight:700;min-height:24px}
+/* catalog */
+.flt{display:flex;gap:10px;margin:22px 0 26px;flex-wrap:wrap}
+.flt button{border:var(--b);border-radius:30px;padding:10px 18px;font-weight:700;background:#fff;transition:.12s}
+.flt button.on{background:var(--ink);color:#fff}
+.price{font-family:'Unbounded';font-size:18px}
+.price s{font-family:'Rubik';font-size:13px;color:var(--mut);margin-left:6px}
+.cert{position:fixed;inset:0;background:rgba(17,17,17,.6);display:grid;place-items:center;z-index:50;opacity:0;pointer-events:none;transition:.3s}
+.cert.on{opacity:1;pointer-events:auto}
+.paper{width:760px;background:#fff;border:var(--b);border-radius:24px;box-shadow:10px 10px 0 #111;padding:46px;text-align:center;transform:scale(.8) rotate(-3deg);transition:.5s cubic-bezier(.3,1.5,.5,1);position:relative;overflow:hidden}
+.cert.on .paper{transform:none}
+.paper h3{font-family:'Unbounded';font-size:40px;margin:16px 0}
+.seal{width:110px;height:110px;border-radius:50%;background:var(--y);border:var(--b);margin:20px auto 0;display:grid;place-items:center;font-family:'Unbounded';font-weight:900;font-size:13px;animation:spin 14s linear infinite}
+.foot{text-align:center;color:var(--mut);font-size:13px;margin-top:40px}
+@media(max-width:1100px){.g1,.g3,.les{grid-template-columns:1fr}.g2{grid-template-columns:1fr 1fr}.tabs{display:none}}
+@media(max-width:640px){.g2{grid-template-columns:1fr}.wrap{padding:20px}.top{padding:14px 20px}h1{font-size:32px}.ans{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo"><i></i>Квант</div>
+  <nav class="tabs" id="tabs"><button class="on" data-v="home">Моё обучение</button><button data-v="lesson">Урок</button><button data-v="cat">Каталог</button></nav>
+  <div class="xp"><span class="pill">🔥 <span id="st">23</span></span><span class="pill">⚡ <span id="xpv">4 280</span> XP</span><div class="ava">МА</div></div>
+</header>
+<div class="wrap">
+<section class="view on" id="home">
+  <div class="g1">
+    <div class="box hello"><div class="shape s1"></div><div class="shape s2"></div><div class="shape s3"></div><div style="position:relative"><h1>Привет, Маша!<br>Осталось 2 урока<br>до сертификата</h1><p>Вы на 86% курса «Python для анализа данных». Ещё один рывок — и диплом ваш.</p></div><button class="btn" data-go="lesson" style="position:relative">▶ Продолжить урок</button></div>
+    <div class="box streak"><h2>Серия занятий <small>последние 100 дней</small></h2><div class="fire"><b>23</b><span>дня подряд 🔥<br>лучший результат — 31</span></div><div class="heat" id="heat"></div></div>
+  </div>
+  <h2>Продолжить обучение <small>3 активных курса</small></h2>
+  <div class="g2" id="my"></div>
+  <div class="g3">
+    <div class="box"><h2>Рейтинг потока <small>неделя</small></h2><ul class="lb" id="lb"></ul></div>
+    <div class="box"><h2>Дедлайны <small>декабрь</small></h2><div class="dl"><div><span class="d" style="background:var(--pk)">6<br>дек</span><span>Проект: дашборд продаж<small>Python для анализа данных · ревью наставника</small></span></div><div><span class="d" style="background:var(--y)">9<br>дек</span><span>Тест по SQL-джойнам<small>SQL с нуля · 20 вопросов</small></span></div><div><span class="d" style="background:var(--bl)">14<br>дек</span><span>Вебинар «Как пройти собеседование»<small>Карьерный центр · онлайн, 19:00</small></span></div><div><span class="d" style="background:var(--gr)">20<br>дек</span><span>Защита итогового проекта<small>Python для анализа данных</small></span></div></div></div>
+  </div>
+</section>
+
+<section class="view" id="lesson">
+  <div class="les">
+    <div>
+      <div class="box player">
+        <div class="screen" id="screen"><canvas id="cv"></canvas><div class="slide"><small>Урок 14 · Pandas</small><h3>Группировка<br>и агрегация</h3><div class="code" id="code"></div></div><div class="pp">▶</div></div>
+        <div class="ctl"><button id="pb">▶</button><span class="t" id="tm">04:12</span><div class="tl" id="tl"><i style="width:34%"></i><em style="left:34%"></em></div><span class="t">12:30</span><button>⚙</button><button>⛶</button></div>
+        <div class="lt"><h1>Группировка данных: groupby и agg</h1><p>Разбираем, как в пару строк посчитать выручку по регионам, найти лучшие товары месяца и собрать сводную таблицу для отчёта руководителю.</p>
+          <div class="quiz"><div class="q">Что вернёт df.groupby("city")["sum"].mean()?</div><div class="ans" id="ans"><button data-a="0">DataFrame с суммами</button><button data-a="1">Series со средним по городам</button><button data-a="0">Список уникальных городов</button><button data-a="0">Ошибку KeyError</button></div><div class="fb" id="fb"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="box"><div class="ring"><svg width="84" height="84" viewBox="0 0 42 42"><circle cx="21" cy="21" r="16" fill="none" stroke="#eee" stroke-width="6"/><circle id="rg" cx="21" cy="21" r="16" fill="none" stroke="#7B5CFF" stroke-width="6" stroke-dasharray="0 101" stroke-dashoffset="25" stroke-linecap="round" style="transition:stroke-dasharray 1.2s"/><text x="21" y="24" text-anchor="middle" font-size="7" font-weight="800" font-family="Unbounded" id="rgt">86%</text></svg><div><b style="font-family:Unbounded">Python для анализа данных</b><br><span style="color:var(--mut);font-size:14px">14 из 16 уроков пройдено</span></div></div>
+      <ul class="ch" id="ch"></ul><button class="btn" id="certBtn" style="width:100%;justify-content:center;margin-top:14px">🎓 Получить сертификат</button></div>
+  </div>
+</section>
+
+<section class="view" id="cat">
+  <h1>Каталог курсов</h1>
+  <div class="flt" id="flt"><button class="on" data-f="all">Все · 9</button><button data-f="dev">Программирование</button><button data-f="data">Аналитика</button><button data-f="des">Дизайн</button><button data-f="mkt">Маркетинг</button></div>
+  <div class="g2" id="catg"></div>
+</section>
+<div class="foot">Квант — концепт LMS-платформы · дизайн и разработка Никита Кустов</div>
+</div>
+<div class="cert" id="cert"><div class="paper"><div style="font-weight:700;letter-spacing:.2em;font-size:13px">СЕРТИФИКАТ № KV-2026-04812</div><h3>Мария Андреева</h3><p style="color:var(--mut);font-size:17px;line-height:1.6">успешно завершила курс<br><b style="color:#111;font-size:22px;font-family:Unbounded">Python для анализа данных</b><br>16 уроков · 3 проекта · 120 часов практики</p><div class="seal">КВАНТ ✦ 2026 ✦</div><button class="btn" style="margin-top:24px" id="cClose">Скачать PDF</button></div></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const C=[{n:'Python для анализа данных',t:'data',l:'Аналитика',c:'#7B5CFF',ic:'Py',p:86,les:'14/16',pr:'34 900'},{n:'SQL с нуля до продвинутого',t:'data',l:'Аналитика',c:'#4EA8FF',ic:'SQL',p:52,les:'11/21',pr:'19 900'},{n:'UX/UI-дизайн в Figma',t:'des',l:'Дизайн',c:'#FF7AB6',ic:'UX',p:18,les:'4/22',pr:'42 000'},{n:'JavaScript: первые проекты',t:'dev',l:'Программирование',c:'#FFD23F',ic:'JS',p:0,pr:'29 900'},{n:'Таргет и аналитика рекламы',t:'mkt',l:'Маркетинг',c:'#FF8A3D',ic:'Ads',p:0,pr:'24 500'},{n:'Go для бэкенда',t:'dev',l:'Программирование',c:'#2BD9A0',ic:'Go',p:0,pr:'48 000'},{n:'Motion-дизайн',t:'des',l:'Дизайн',c:'#B8A6FF',ic:'Mo',p:0,pr:'31 000'},{n:'Продуктовая аналитика',t:'data',l:'Аналитика',c:'#FF5C5C',ic:'A/B',p:0,pr:'38 500'},{n:'SMM-стратегия',t:'mkt',l:'Маркетинг',c:'#5CE0E6',ic:'SMM',p:0,pr:'18 900'}];
+const pat=(c,i)=>`background:${c};background-image:${['radial-gradient(#111 1.6px,transparent 1.8px)','repeating-linear-gradient(45deg,transparent 0 12px,rgba(17,17,17,.9) 12px 14px)','linear-gradient(90deg,rgba(17,17,17,.12) 50%,transparent 50%)'][i%3]};background-size:${['18px 18px','auto','36px 36px'][i%3]}`;
+const card=(c,i,my)=>`<div class="box course" data-go="lesson" style="animation:in .4s ${i*.06}s both"><div class="cov" style="${pat(c.c,i)}"><span class="lab">${c.l}</span><span class="ic">${c.ic}</span></div><div class="cb"><h3>${c.n}</h3><p>${my?`Уроков пройдено: ${c.les}`:'4 месяца · проекты в портфолио · наставник'}</p>${my?`<div class="bar"><i data-w="${c.p}" style="background:${c.c}"></i></div><div class="meta"><span>${c.p}%</span><span>${c.p>80?'почти готово!':'в процессе'}</span></div>`:`<div class="meta" style="margin-top:auto;align-items:center"><span class="price">${c.pr} ₽<s>${Math.round(+c.pr.replace(' ','')*1.4/100)*100} ₽</s></span><button class="btn" style="padding:10px 14px">Записаться</button></div>`}</div></div>`;
+$('#my').innerHTML=C.slice(0,3).map((c,i)=>card(c,i,1)).join('');
+setTimeout(()=>$$('.bar i').forEach(b=>b.style.width=b.dataset.w+'%'),300);
+$('#heat').innerHTML=Array.from({length:100},(_,i)=>{const v=i>76?3:((i*37)%11<3?0:((i*13)%4));return`<i class="${v?'l'+Math.min(3,v):''}" style="animation-delay:${i*.008}s"></i>`}).join('');
+const LB=[['Тимур','ТГ','#4EA8FF',5120],['Аня','АС','#2BD9A0',4710],['Маша (вы)','МА','#FF7AB6',4280,1],['Олег','ОК','#FFD23F',3960],['Вика','ВЛ','#FF8A3D',3540]];
+$('#lb').innerHTML=LB.map((l,i)=>`<li class="${l[4]?'me':''}"><b>${['🥇','🥈','🥉','4','5'][i]}</b><div class="ava" style="background:${l[2]}">${l[1]}</div><span>${l[0]}</span><b>${l[3].toLocaleString('ru-RU')} XP</b></li>`).join('');
+const CH=['Знакомство с Pandas','Загрузка CSV и Excel','Чистка данных','Фильтрация и срезы','Группировка и агрегация','Сводные таблицы','Визуализация в Matplotlib','Итоговый проект'];
+$('#ch').innerHTML=CH.map((c,i)=>`<li class="${i<4?'done':''} ${i==4?'cur2':''}"><span class="n">${i<4?'✓':i+10}</span><span>${c}<small>${[8,12,15,10,12,14,18,40][i]} мин · ${i==7?'проект':'видео + тест'}</small></span></li>`).join('');
+function go(v){$$('.view').forEach(x=>x.classList.toggle('on',x.id==v));$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));scrollTo(0,0);if(v=='lesson'){setTimeout(()=>$('#rg').setAttribute('stroke-dasharray','86 101'),200);typeCode()}if(v=='cat')cat('all');if(v=='home')setTimeout(()=>$$('.bar i').forEach(b=>b.style.width=b.dataset.w+'%'),200)}
+window.go=go;
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&!e.target.closest('.btn:not([data-go])')){go(g.dataset.go)}});
+$('#tabs').onclick=e=>{const b=e.target.closest('button');b&&go(b.dataset.v)};
+function cat(f){$('#catg').innerHTML=C.filter(c=>f=='all'||c.t==f).map((c,i)=>card(c,i)).join('')}
+$('#flt').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#flt button').forEach(x=>x.classList.toggle('on',x==b));cat(b.dataset.f)};
+// code typing
+const CODE=[['<span class="c"># выручка по городам</span>'],['df.<span class="f">groupby</span>(<span class="s">"city"</span>)[<span class="s">"sum"</span>]'],['  .<span class="f">agg</span>([<span class="s">"sum"</span>, <span class="s">"mean"</span>])'],['  .<span class="f">sort_values</span>(<span class="s">"sum"</span>, ascending=<span class="k">False</span>)']];
+let typing=0;function typeCode(){if(typing)return;typing=1;const el=$('#code');let li=0,html='';const step=()=>{if(li>=CODE.length){el.innerHTML=html+'<span class="cur"></span>';typing=0;return}const tmp=document.createElement('div');tmp.innerHTML=CODE[li][0];const txt=tmp.textContent;let k=0;const t=setInterval(()=>{k++;el.innerHTML=html+escapeT(txt.slice(0,k))+'<span class="cur"></span>';if(k>=txt.length){clearInterval(t);html+=CODE[li][0]+'<br>';li++;setTimeout(step,200)}},35)};step()}
+const escapeT=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+// canvas bg
+const cv=$('#cv'),cx=cv.getContext('2d');let play=false,pt=34;
+function bg(t){const w=cv.width=cv.clientWidth,h=cv.height=cv.clientHeight;cx.fillStyle='#1A1530';cx.fillRect(0,0,w,h);for(let i=0;i<14;i++){const x=w*(.55+.4*Math.sin(t/2400+i)),y=h*(.5+.42*Math.cos(t/3100+i*1.7));cx.fillStyle=['#7B5CFF','#FF7AB6','#2BD9A0','#FFD23F'][i%4]+'55';cx.beginPath();cx.arc(x,y,30+i*6,0,7);cx.fill()}
+ if(play){pt=Math.min(100,pt+.03);$('#tl i').style.width=pt+'%';$('#tl em').style.left=pt+'%';const s=Math.round(750*pt/100);$('#tm').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}requestAnimationFrame(bg)}
+requestAnimationFrame(bg);
+const tog=()=>{play=!play;$('#screen').classList.toggle('play',play);$('#pb').textContent=play?'❚❚':'▶';if(play)typeCode()};
+$('#screen').onclick=tog;$('#pb').onclick=tog;
+$('#ans').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a=='1'){b.classList.add('ok');$('#fb').innerHTML='🎉 Верно! +50 XP — groupby + mean возвращает Series с индексом по городам.';let x=4280;const t=setInterval(()=>{x+=5;$('#xpv').textContent=x.toLocaleString('ru-RU');if(x>=4330)clearInterval(t)},30)}else{b.classList.add('no');$('#fb').textContent='Почти! Подсказка: выбран один столбец, а не вся таблица.';setTimeout(()=>b.classList.remove('no'),600)}};
+$('#certBtn').onclick=()=>$('#cert').classList.add('on');$('#cClose').onclick=()=>$('#cert').classList.remove('on');$('#cert').onclick=e=>{if(e.target.id=='cert')$('#cert').classList.remove('on')};
+</script>
+</body>
+</html>

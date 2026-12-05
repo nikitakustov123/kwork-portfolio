@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тишина — медитации и сон</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<style>
+:root{--bg:#141A3A;--bg2:#1C2450;--card:rgba(255,255,255,.07);--txt:#F4F1FF;--mut:#A3A6CC;--pe:#FFB59E;--li:#C9B8FF;--mi:#8EE3D0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:'Comfortaa',sans-serif;background:var(--bg);color:var(--txt);overflow:hidden;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.app{position:relative;height:100%;max-width:480px;margin:0 auto;overflow:hidden;background:linear-gradient(180deg,#1E2552 0%,#141A3A 55%,#0F1430 100%)}
+.stars{position:absolute;inset:0;pointer-events:none}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+.sb{height:48px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-weight:700;font-size:15px;position:relative;z-index:3;font-family:'Nunito'}
+.scr{position:absolute;top:48px;left:0;right:0;bottom:0;overflow-y:auto;padding:6px 22px 120px;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .5s;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
+.scr.off{opacity:0;transform:scale(.96);pointer-events:none}
+.hi small{color:var(--mut);font-size:14px;font-weight:600}
+.hi h1{font-size:28px;font-weight:700;margin:6px 0 20px;line-height:1.25}
+.hi h1 span{color:var(--pe)}
+.mood{background:var(--card);border-radius:26px;padding:18px;margin-bottom:18px;border:1px solid rgba(255,255,255,.06)}
+.mood p{font-size:14px;font-weight:700;margin-bottom:14px}
+.mood div{display:flex;justify-content:space-between}
+.mood button{width:56px;height:56px;border-radius:18px;font-size:28px;background:rgba(255,255,255,.05);transition:.3s}
+.mood button.on{background:var(--pe);transform:translateY(-4px) scale(1.06);box-shadow:0 10px 24px -8px var(--pe)}
+.feat{border-radius:30px;padding:24px;min-height:210px;position:relative;overflow:hidden;margin-bottom:22px;background:linear-gradient(140deg,#FFB59E,#C9B8FF 70%)}
+.feat .orb{position:absolute;right:-40px;top:-30px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff8,#fff0 60%),radial-gradient(circle,#FFD6C8,#FF9F87);animation:br 6s ease-in-out infinite}
+@keyframes br{50%{transform:scale(1.12)}}
+.feat small{font-size:12px;font-weight:700;color:#3A2B5C;background:rgba(255,255,255,.5);border-radius:20px;padding:6px 10px}
+.feat h2{font-size:24px;color:#1F1A3D;margin:18px 0 6px;max-width:200px;line-height:1.2;position:relative}
+.feat p{color:#3A2B5C;font-size:13px;font-weight:600;position:relative}
+.feat .pl{position:absolute;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;background:#1F1A3D;color:#fff;font-size:22px;display:grid;place-items:center}
+.sec{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sec h3{font-size:18px}.sec a{color:var(--mut);font-size:13px;font-weight:700}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.cats div{border-radius:24px;padding:16px;height:120px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.cats div em{font-style:normal;font-size:30px}
+.cats div b{font-size:15px}.cats div small{font-size:11px;opacity:.7;display:block;margin-top:2px;font-weight:600}
+.row{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:22px;padding:12px;margin-bottom:10px}
+.row i{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-style:normal;font-size:24px}
+.row b{font-size:15px}.row small{display:block;color:var(--mut);font-size:12px;margin-top:3px;font-weight:600}
+.row .pr{margin-left:auto;width:40px;height:40px;position:relative}
+/* player */
+.ptop{display:flex;justify-content:space-between;align-items:center}
+.ptop button{width:46px;height:46px;border-radius:50%;background:var(--card);font-size:18px}
+.ptitle{text-align:center;margin:18px 0 0}
+.ptitle h2{font-size:24px}.ptitle small{color:var(--mut);font-weight:600}
+.orbw{position:relative;width:330px;height:330px;margin:20px auto 10px;display:grid;place-items:center}
+.orbw .r{position:absolute;border-radius:50%;border:1.5px solid rgba(201,184,255,.25);inset:0}
+.orbw .r2{inset:30px;border-color:rgba(255,181,158,.25)}
+.orbw .core{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9,transparent 50%),radial-gradient(circle,#FFB59E,#C9B8FF);box-shadow:0 0 80px 20px rgba(201,184,255,.35);transition:transform 4s cubic-bezier(.45,0,.55,1);display:grid;place-items:center;color:#1F1A3D;font-weight:700;font-size:18px}
+.orbw .core.in{transform:scale(1.75)}
+.orbw .dot{position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 14px #fff;top:-7px;left:50%;margin-left:-7px;transform-origin:7px 172px;animation:orb 8s linear infinite;animation-play-state:paused}
+.orbw.run .dot{animation-play-state:running}
+@keyframes orb{to{transform:rotate(360deg)}}
+.prog{margin:14px 0}
+.prog .bar{height:6px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden}.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pe),var(--li));border-radius:4px}
+.prog div{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:8px;font-weight:700}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:28px}
+.ctrl button{font-size:22px;color:var(--mut)}
+.ctrl .pp{width:84px;height:84px;border-radius:50%;background:var(--txt);color:var(--bg);font-size:28px;box-shadow:0 0 0 10px rgba(255,255,255,.06)}
+/* sounds */
+.snd{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.snd button{border-radius:22px;background:var(--card);padding:16px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;font-weight:700;transition:.3s;border:1.5px solid transparent}
+.snd button em{font-style:normal;font-size:30px}
+.snd button.on{background:rgba(142,227,208,.15);border-color:var(--mi)}
+.snd button .v{width:70%;height:4px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}.snd button .v i{display:block;height:100%;width:0;background:var(--mi);transition:.5s}
+.snd button.on .v i{width:65%}
+.wave{display:flex;gap:4px;align-items:center;justify-content:center;height:60px;margin:8px 0 18px}
+.wave i{width:5px;border-radius:4px;background:var(--mi);height:10px;animation:wv 1.2s ease-in-out infinite;opacity:.8}
+@keyframes wv{50%{height:50px}}
+.timer{display:flex;gap:8px}
+.timer button{flex:1;padding:12px;border-radius:16px;background:var(--card);font-weight:700;font-size:13px}
+.timer button.on{background:var(--mi);color:#0F1430}
+/* stats */
+.streak{background:linear-gradient(140deg,rgba(255,181,158,.25),rgba(201,184,255,.18));border-radius:28px;padding:22px;display:flex;align-items:center;gap:18px;margin:14px 0}
+.streak b{font-size:56px;line-height:1}
+.streak p{font-weight:700;line-height:1.4}.streak small{color:var(--mut);display:block;font-weight:600}
+.mins{background:var(--card);border-radius:26px;padding:20px}
+.mins .cb{display:flex;gap:10px;align-items:end;height:140px;margin-top:16px}
+.mins .cb div{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:end;font-size:11px;color:var(--mut);font-weight:700}
+.mins .cb i{width:100%;border-radius:12px;background:linear-gradient(180deg,var(--li),rgba(201,184,255,.2));height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.tabbar{position:absolute;left:22px;right:22px;bottom:20px;height:66px;border-radius:33px;background:rgba(255,255,255,.08);backdrop-filter:blur(20px);display:flex;justify-content:space-around;align-items:center;border:1px solid rgba(255,255,255,.08);z-index:5}
+.tabbar button{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:20px;opacity:.5;transition:.3s}
+.tabbar button.on{opacity:1;background:var(--txt);color:var(--bg)}
+.tap{position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.25);border:2px solid #fff;pointer-events:none;z-index:99;transform:translate(-50%,-50%) scale(0);transition:transform .25s}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<div class="stars" id="stars"></div>
+<div class="sb"><span>22:41</span><span>●●● ⌁ ▮</span></div>
+<div class="scr" id="s-home">
+  <div class="hi"><small>Добрый вечер, Маргарита</small><h1>Как вы себя<br>чувствуете <span>сейчас?</span></h1></div>
+  <div class="mood"><p>Отметьте настроение — подберём практику</p><div id="mood"><button>😔</button><button>😟</button><button class="on">😌</button><button>🙂</button><button>😄</button></div></div>
+  <div class="feat" data-go="player"><div class="orb"></div><small>✦ Рекомендация дня</small><h2>Спокойный вечер</h2><p>Дыхание 4-7-8 · 10 минут</p><span class="pl">▶</span></div>
+  <div class="sec"><h3>Подборки</h3><a>Все</a></div>
+  <div class="cats"><div style="background:#2E3A7A"><em>🌙</em><div><b>Глубокий сон</b><small>24 практики</small></div></div><div style="background:#4A2F6B"><em>🌬</em><div><b>Дыхание</b><small>12 техник</small></div></div><div style="background:#1F5A5A"><em>🌿</em><div><b>Тревога</b><small>18 практик</small></div></div><div style="background:#6B3A3A"><em>🎯</em><div><b>Фокус</b><small>9 практик</small></div></div></div>
+  <div class="sec"><h3>Продолжить</h3><a>История</a></div>
+  <div class="row"><i style="background:#2E3A7A">🌊</i><div><b>Шум океана</b><small>Звуки для сна · 45 мин</small></div><div class="pr"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="4"/><circle cx="20" cy="20" r="16" fill="none" stroke="#8EE3D0" stroke-width="4" stroke-dasharray="100" stroke-dashoffset="40" transform="rotate(-90 20 20)"/></svg></div></div>
+  <div class="row"><i style="background:#4A2F6B">🧘</i><div><b>Сканирование тела</b><small>Урок 3 из 7 · 12 мин</small></div><div class="pr"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="4"/><circle cx="20" cy="20" r="16" fill="none" stroke="#FFB59E" stroke-width="4" stroke-dasharray="100" stroke-dashoffset="65" transform="rotate(-90 20 20)"/></svg></div></div>
+</div>
+<div class="scr off" id="s-player">
+  <div class="ptop"><button data-go="home">⌄</button><span style="font-weight:700;font-size:14px;color:var(--mut)">Дыхание 4-7-8</span><button>♡</button></div>
+  <div class="ptitle"><h2>Спокойный вечер</h2><small>с голосом Анны · 10 мин</small></div>
+  <div class="orbw" id="orbw"><div class="r"></div><div class="r r2"></div><div class="dot"></div><div class="core" id="core">Начать</div></div>
+  <div class="prog"><div class="bar"><i id="pb"></i></div><div><span id="pt">0:00</span><span>10:00</span></div></div>
+  <div class="ctrl"><button>↺ 15</button><button class="pp" id="pp">▶</button><button>15 ↻</button></div>
+</div>
+<div class="scr off" id="s-sounds">
+  <div class="hi"><small>Звуки для сна</small><h1>Соберите свой <span>микс</span></h1></div>
+  <div class="wave" id="wave"></div>
+  <div class="snd" id="snd"></div>
+  <p style="font-weight:700;margin:6px 0 10px">Таймер выключения</p>
+  <div class="timer" id="tm"><button>15 мин</button><button class="on">30 мин</button><button>1 час</button><button>∞</button></div>
+</div>
+<div class="scr off" id="s-stats">
+  <div class="hi"><small>Ваш путь</small><h1>Прогресс</h1></div>
+  <div class="streak"><b>🔥</b><div><p>21 день подряд</p><small>Лучшая серия — 34 дня</small></div><b style="margin-left:auto;font-size:40px">21</b></div>
+  <div class="mins"><b>Минуты осознанности</b><div style="color:var(--mut);font-size:13px;margin-top:4px;font-weight:600">186 мин за неделю · +24%</div><div class="cb" id="cb"></div></div>
+</div>
+<nav class="tabbar" id="tabs"><button class="on" data-go="home">⌂</button><button data-go="player">◎</button><button data-go="sounds">☾</button><button data-go="stats">▥</button></nav>
+<div class="tap" id="tap"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#stars').innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${(i*37)%100}%;top:${(i*53)%60}%;animation-delay:${(i%7)*.4}s;opacity:${.3+(i%5)*.12}"></i>`).join('');
+$('#mood').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#mood button').forEach(x=>x.classList.toggle('on',x==b))};
+let cur='home';function go(s){if(s==cur)return;$('#s-'+cur).classList.add('off');$('#s-'+s).classList.remove('off');cur=s;$$('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.go==s));if(s=='stats')chart()}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+// breathing
+let run=false,ph=0,sec=0,bt,tt;const phases=[['Вдох',4000,1],['Задержка',3000,1],['Выдох',5000,0]];
+function cycle(){if(!run)return;const p=phases[ph%3];$('#core').textContent=p[0];$('#core').classList.toggle('in',!!p[2]);$('#core').style.transitionDuration=p[1]/1000+'s';ph++;bt=setTimeout(cycle,p[1])}
+$('#pp').onclick=()=>{run=!run;$('#pp').textContent=run?'❚❚':'▶';$('#orbw').classList.toggle('run',run);clearTimeout(bt);clearInterval(tt);if(run){cycle();tt=setInterval(()=>{sec++;$('#pt').textContent=(sec/60|0)+':'+String(sec%60).padStart(2,'0');$('#pb').style.width=sec/600*100+'%'},1000)}else{$('#core').textContent='Пауза';$('#core').classList.remove('in')}};
+$('#core').onclick=()=>$('#pp').click();
+// sounds
+const SN=[['🌧','Дождь',1],['🌊','Океан',0],['🔥','Камин',1],['🌲','Лес',0],['🦗','Сверчки',0],['🌬','Ветер',0],['☕','Кафе',0],['🎐','Колокольчики',0],['🐋','Киты',0]];
+$('#snd').innerHTML=SN.map(s=>`<button class="${s[2]?'on':''}"><em>${s[0]}</em>${s[1]}<span class="v"><i></i></span></button>`).join('');
+$('#snd').onclick=e=>{const b=e.target.closest('button');b&&b.classList.toggle('on')};
+$('#wave').innerHTML=Array.from({length:28},(_,i)=>`<i style="animation-delay:${(i*.09)%1.2}s"></i>`).join('');
+$('#tm').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#tm button').forEach(x=>x.classList.toggle('on',x==b))};
+function chart(){const v=[18,32,24,40,22,30,20],d=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];$('#cb').innerHTML=v.map((x,i)=>`<div><i data-h="${x/40*100}"></i>${d[i]}</div>`).join('');setTimeout(()=>$$('#cb i').forEach(i=>i.style.height=i.dataset.h+'%'),60)}
+const q=new URLSearchParams(location.search);if(q.get('s')){go(q.get('s'));if(q.get('s')=='player'){$('#core').textContent='Вдох';$('#core').classList.add('in');$('#pb').style.width='38%';$('#pt').textContent='3:48'}}
+function tapAt(el){const r=el.getBoundingClientRect(),a=$('#app').getBoundingClientRect(),t=$('#tap');t.style.left=r.left-a.left+r.width/2+'px';t.style.top=r.top-a.top+r.height/2+'px';t.style.transform='translate(-50%,-50%) scale(1)';setTimeout(()=>t.style.transform='translate(-50%,-50%) scale(0)',260);el.click()}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function demo(){await wait(2000);tapAt($$('#mood button')[3]);await wait(1200);tapAt($('.feat'));await wait(1500);tapAt($('#pp'));await wait(12500);tapAt($('#pp'));await wait(700);tapAt($('#tabs [data-go=sounds]'));await wait(1300);tapAt($$('#snd button')[1]);await wait(700);tapAt($$('#snd button')[3]);await wait(700);tapAt($$('#tm button')[2]);await wait(1600);tapAt($('#tabs [data-go=stats]'));await wait(3200)}
+if(q.get('demo'))demo();
+</script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дента Лайт — стоматология без страха</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<style>
+:root{--bg:#F5FAFB;--wh:#fff;--aq:#12B5B0;--aq2:#DDF4F3;--navy:#0E2A3B;--mut:#6A8291;--line:#E2EEF1;--sun:#FFD166;--cor:#FF8C7A}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Golos Text',sans-serif;background:var(--bg);color:var(--navy);overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.w{max-width:1300px;margin:0 auto;padding:0 36px}
+.topbar{background:var(--navy);color:#B9D4DE;font-size:13px}
+.topbar .w{display:flex;gap:30px;height:40px;align-items:center}
+.topbar b{color:#fff}
+.topbar span:last-child{margin-left:auto}
+header{background:var(--wh);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+header .w{display:flex;align-items:center;height:80px;gap:40px}
+.lg{display:flex;align-items:center;gap:12px;font-family:'Raleway';font-weight:800;font-size:22px}
+.lg svg{width:40px;height:40px}
+.lg small{display:block;font-family:'Golos Text';font-weight:500;font-size:11px;color:var(--mut);letter-spacing:.06em}
+header nav{display:flex;gap:28px;font-weight:500;font-size:15px}
+header nav a:hover{color:var(--aq)}
+.hr{margin-left:auto;display:flex;gap:16px;align-items:center}
+.ph{font-weight:700;font-size:17px;text-align:right}.ph small{display:block;font-weight:500;font-size:12px;color:var(--aq)}
+.btn{background:var(--aq);color:#fff;font-weight:700;padding:16px 26px;border-radius:14px;transition:.25s;display:inline-flex;align-items:center;gap:10px}
+.btn:hover{background:#0E9D99;box-shadow:0 14px 30px -12px rgba(18,181,176,.7)}
+.btn.w2{background:var(--wh);color:var(--navy);border:1.5px solid var(--line)}
+.burger{display:none;width:48px;height:48px;border-radius:14px;background:var(--aq2);margin-left:auto;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.burger i{width:20px;height:2px;background:var(--navy);border-radius:2px}
+.hero{padding:60px 0 40px}
+.hg{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.badge{display:inline-flex;gap:10px;align-items:center;background:var(--wh);border:1px solid var(--line);padding:8px 14px 8px 8px;border-radius:30px;font-size:14px;font-weight:500}
+.badge b{background:var(--sun);border-radius:20px;padding:4px 10px;font-size:12px}
+h1{font-family:'Raleway';font-weight:800;font-size:clamp(42px,5.4vw,74px);line-height:1.04;letter-spacing:-.025em;margin:22px 0}
+h1 span{color:var(--aq)}
+.hero p{font-size:18px;line-height:1.65;color:var(--mut);max-width:520px}
+.hl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:30px 0;max-width:520px}
+.hl div{display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px}
+.hl i{width:30px;height:30px;border-radius:50%;background:var(--aq2);color:var(--aq);display:grid;place-items:center;font-style:normal;font-size:14px;flex-shrink:0}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.vis{position:relative;height:560px}
+.circle{position:absolute;inset:20px 20px 20px 40px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#E6FAF9,#BCEBE8 70%)}
+.vis svg.tooth{position:absolute;left:50%;top:50%;width:340px;transform:translate(-50%,-50%);animation:fl 5s ease-in-out infinite;filter:drop-shadow(0 30px 40px rgba(14,42,59,.18))}
+@keyframes fl{50%{transform:translate(-50%,-54%) rotate(3deg)}}
+.spark{position:absolute;color:var(--aq);font-size:30px;animation:tw 2s ease-in-out infinite}
+@keyframes tw{50%{transform:scale(.5) rotate(45deg);opacity:.4}}
+.fc{position:absolute;background:var(--wh);border-radius:20px;padding:16px 18px;box-shadow:0 24px 50px -24px rgba(14,42,59,.35);display:flex;gap:12px;align-items:center;font-weight:600;font-size:14px}
+.fc small{display:block;color:var(--mut);font-weight:500;font-size:12px}
+.fc .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px}
+.fc.a{left:0;top:80px;animation:fl2 4s ease-in-out infinite}.fc.b{right:0;bottom:90px;animation:fl2 5s -1s ease-in-out infinite}
+@keyframes fl2{50%{transform:translateY(-10px)}}
+.stars{color:var(--sun);letter-spacing:2px}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);background:var(--wh);border-radius:24px;border:1px solid var(--line);margin-top:30px}
+.trust div{padding:26px 28px;border-right:1px solid var(--line)}.trust div:last-child{border:0}
+.trust b{font-family:'Raleway';font-size:38px;font-weight:800;color:var(--aq)}
+.trust span{display:block;color:var(--mut);font-size:14px;margin-top:4px}
+section{padding:90px 0}
+.sh{text-align:center;max-width:640px;margin:0 auto 46px}
+.sh small{color:var(--aq);font-weight:700;letter-spacing:.12em;font-size:13px}
+h2{font-family:'Raleway';font-weight:800;font-size:clamp(34px,4vw,52px);letter-spacing:-.02em;margin:10px 0 14px;line-height:1.1}
+.sh p{color:var(--mut);line-height:1.6;font-size:17px}
+.srv{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sv{background:var(--wh);border:1px solid var(--line);border-radius:24px;padding:28px;transition:.3s;position:relative;overflow:hidden}
+.sv:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(14,42,59,.3);border-color:transparent}
+.sv .ic{width:60px;height:60px;border-radius:18px;background:var(--aq2);display:grid;place-items:center;margin-bottom:20px;transition:.3s}
+.sv:hover .ic{background:var(--aq);transform:rotate(-8deg)}
+.sv:hover .ic svg{stroke:#fff}
+.sv h3{font-family:'Raleway';font-size:21px;font-weight:700;margin-bottom:8px}
+.sv p{color:var(--mut);line-height:1.55;font-size:15px}
+.sv .pr{margin-top:18px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.sv .pr a{color:var(--aq);font-size:14px}
+/* before/after */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.cmp{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/3;user-select:none;cursor:ew-resize;background:#F9E3D8}
+.cmp svg{position:absolute;inset:0;width:100%;height:100%}
+.cmp .af{clip-path:inset(0 0 0 50%)}
+.cmp .hd{position:absolute;top:0;bottom:0;left:50%;width:4px;background:#fff;margin-left:-2px}
+.cmp .hd:after{content:"⟷";position:absolute;top:50%;left:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--aq);font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.cmp .t{position:absolute;top:16px;background:rgba(14,42,59,.7);color:#fff;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:600}
+.ba ul{list-style:none;display:grid;gap:14px;margin:24px 0}
+.ba li{display:flex;gap:14px;background:var(--wh);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.ba li b{font-family:'Raleway';font-size:26px;color:var(--aq);min-width:60px}
+.ba li span{color:var(--mut);font-size:14px}.ba li strong{display:block;color:var(--navy)}
+/* prices */
+.acc{max-width:900px;margin:0 auto;display:grid;gap:12px}
+.ai{background:var(--wh);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.ai>button{width:100%;display:flex;justify-content:space-between;align-items:center;padding:24px 28px;font-family:'Raleway';font-weight:700;font-size:20px;text-align:left}
+.ai>button i{width:36px;height:36px;border-radius:50%;background:var(--aq2);display:grid;place-items:center;font-style:normal;transition:.3s;color:var(--aq);font-size:20px}
+.ai.on>button i{transform:rotate(45deg);background:var(--aq);color:#fff}
+.ai .bd{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.2,.8,.2,1)}
+.ai.on .bd{max-height:400px}
+.pl{padding:0 28px 20px}
+.pl div{display:flex;justify-content:space-between;padding:14px 0;border-top:1px dashed var(--line);font-size:15px}
+.pl b{white-space:nowrap}
+/* doctors */
+.docs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.dc{background:var(--wh);border-radius:24px;border:1px solid var(--line);overflow:hidden}
+.dc .pic{aspect-ratio:1/1.05;position:relative;background:linear-gradient(180deg,var(--c),#fff)}
+.dc .pic svg{position:absolute;inset:0;width:100%;height:100%}
+.dc .ex{position:absolute;left:14px;top:14px;background:#fff;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:700}
+.dc .bd{padding:20px}
+.dc h4{font-family:'Raleway';font-weight:700;font-size:18px}
+.dc p{color:var(--mut);font-size:14px;margin:6px 0 14px}
+.dc button{width:100%;border:1.5px solid var(--aq);color:var(--aq);border-radius:12px;padding:12px;font-weight:700;transition:.2s}
+.dc button:hover{background:var(--aq);color:#fff}
+.form{background:var(--navy);color:#fff;border-radius:36px;padding:60px;display:grid;grid-template-columns:1fr 1.1fr;gap:50px;position:relative;overflow:hidden}
+.form:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:var(--aq);opacity:.25;filter:blur(80px);left:-120px;bottom:-200px}
+.form h2{color:#fff}
+.form p{color:#A9C3CE;line-height:1.6;margin-bottom:20px}
+.form form{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative}
+.form input,.form select{background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.15);border-radius:14px;padding:18px;color:#fff;font:inherit;outline:0}
+.form select option{color:#000}
+.form input:focus,.form select:focus{border-color:var(--aq)}
+.form .full{grid-column:1/-1}
+.form label{display:flex;gap:10px;align-items:center;font-size:13px;color:#A9C3CE}
+footer{padding:40px 0;color:var(--mut);font-size:14px}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.mnav{position:fixed;inset:0;background:var(--wh);z-index:60;padding:90px 30px;display:flex;flex-direction:column;gap:22px;font-family:'Raleway';font-size:30px;font-weight:700;transform:translateX(100%);transition:.5s cubic-bezier(.7,0,.2,1)}
+.mnav.on{transform:none}
+.mnav button{position:absolute;top:20px;right:20px;width:48px;height:48px;border-radius:14px;background:var(--aq2);font-size:20px}
+.rv{opacity:0;transform:translateY(34px);transition:.9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+@media(max-width:1050px){.topbar,header nav,.hr{display:none}.burger{display:flex}.hg,.ba,.form{grid-template-columns:1fr}.vis{height:420px}.srv,.docs{grid-template-columns:1fr 1fr}.trust{grid-template-columns:1fr 1fr}.trust div:nth-child(2){border-right:0}.form{padding:34px}}
+@media(max-width:560px){.w{padding:0 18px}.srv,.docs{grid-template-columns:1fr}.hl{grid-template-columns:1fr}.vis{height:360px}.vis svg.tooth{width:230px}.fc{transform:scale(.85)}.form form{grid-template-columns:1fr}.trust b{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="w"><span>📍 Москва, ул. Садовая-Спасская, 12</span><span>🕘 Ежедневно <b>8:00–22:00</b></span><span>Без выходных · парковка для пациентов</span></div></div>
+<header><div class="w"><div class="lg"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#12B5B0"/><path d="M13 12c3-2 5 0 7 0s4-2 7 0c3 3 1 8 0 11-1 4-1 7-3 7s-2-6-4-6-2 6-4 6-2-3-3-7c-1-3-3-8 0-11z" fill="#fff"/></svg><div>Дента Лайт<small>СЕМЕЙНАЯ СТОМАТОЛОГИЯ</small></div></div><nav><a href="#srv">Услуги</a><a href="#ba">Результаты</a><a href="#pr">Цены</a><a href="#dc">Врачи</a></nav><div class="hr"><div class="ph">+7 (495) 120-45-67<small>Перезвоним за 5 минут</small></div><a class="btn" href="#zap">Записаться</a></div><button class="burger" id="bg"><i></i><i></i><i></i></button></div></header>
+<section class="hero"><div class="w">
+  <div class="hg"><div>
+    <span class="badge"><b>−20%</b>на первичную консультацию с КТ</span>
+    <h1>Лечим зубы <span>без боли</span> и&nbsp;страха</h1>
+    <p>Современная семейная стоматология: лечение под микроскопом, имплантация за один день и детский врач, к которому ребёнок захочет вернуться.</p>
+    <div class="hl"><div><i>✓</i>Компьютерная анестезия</div><div><i>✓</i>Гарантия до 10 лет</div><div><i>✓</i>Рассрочка 0% на 12 мес</div><div><i>✓</i>Лечение во сне</div></div>
+    <div class="acts"><a class="btn" href="#zap">Записаться на приём →</a><a class="btn w2" href="#pr">Узнать цены</a></div>
+  </div>
+  <div class="vis"><div class="circle"></div>
+    <svg class="tooth" viewBox="0 0 200 230"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#E4F1F4"/></linearGradient></defs><path d="M40 20c25-18 45 2 60 2s35-20 60-2c30 25 14 75 5 105-10 40-10 95-32 95-20 0-16-65-33-65s-13 65-33 65c-22 0-22-55-32-95C26 95 10 45 40 20z" fill="url(#tg)" stroke="#CFE6EA" stroke-width="3"/><path d="M58 40c10-6 20-4 28 2" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="78" cy="90" r="6" fill="#0E2A3B"/><circle cx="122" cy="90" r="6" fill="#0E2A3B"/><path d="M84 112q16 14 32 0" stroke="#0E2A3B" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="64" cy="108" r="9" fill="#FF8C7A" opacity=".4"/><circle cx="136" cy="108" r="9" fill="#FF8C7A" opacity=".4"/></svg>
+    <span class="spark" style="left:20%;top:12%">✦</span><span class="spark" style="right:18%;top:30%;animation-delay:-.7s;font-size:20px">✦</span><span class="spark" style="right:30%;bottom:14%;animation-delay:-1.3s">✦</span>
+    <div class="fc a"><div class="ic" style="background:#FFF4D6">⭐</div><div><span class="stars">★★★★★</span><small>4.9 · 1 860 отзывов</small></div></div>
+    <div class="fc b"><div class="ic" style="background:var(--aq2)">🦷</div><div>Имплант за 1 день<small>под ключ от 39 900 ₽</small></div></div>
+  </div></div>
+  <div class="trust rv"><div><b data-n="15">0</b><b> лет</b><span>заботимся об улыбках</span></div><div><b data-n="42">0</b><span>врача с опытом от 8 лет</span></div><div><b data-n="38">0</b><b> 000+</b><span>пациентов доверяют нам</span></div><div><b>0 ₽</b><span>консультация детского врача</span></div></div>
+</div></section>
+<section id="srv"><div class="w"><div class="sh rv"><small>УСЛУГИ</small><h2>Всё для здоровья зубов в одной клинике</h2><p>От профессиональной гигиены до сложной имплантации — с единым планом лечения и фиксированной сметой.</p></div><div class="srv" id="srvg"></div></div></section>
+<section id="ba" style="background:var(--wh)"><div class="w ba"><div class="cmp rv" id="cmp"><svg viewBox="0 0 400 300" id="bef"></svg><svg viewBox="0 0 400 300" class="af" id="aft"></svg><span class="t" style="left:16px">До</span><span class="t" style="right:16px">После</span><div class="hd" id="hd"></div></div>
+<div class="rv"><small style="color:var(--aq);font-weight:700;letter-spacing:.12em;font-size:13px">РЕЗУЛЬТАТЫ</small><h2>Улыбка, которой хочется делиться</h2><p style="color:var(--mut);line-height:1.6">Потяните разделитель, чтобы сравнить. Виниры E.max, 8 единиц, 2 визита.</p><ul><li><b>2</b><div><strong>визита</strong><span>от консультации до готовой улыбки</span></div></li><li><b>10</b><div><strong>лет гарантии</strong><span>на керамические виниры</span></div></li><li><b>3D</b><div><strong>примерка улыбки</strong><span>увидите результат ещё до лечения</span></div></li></ul><a class="btn" href="#zap">Хочу такую улыбку</a></div></div></section>
+<section id="pr"><div class="w"><div class="sh rv"><small>ЦЕНЫ</small><h2>Прозрачные цены без сюрпризов</h2><p>Стоимость фиксируем в договоре до начала лечения.</p></div><div class="acc rv" id="acc"></div></div></section>
+<section id="dc" style="padding-top:20px"><div class="w"><div class="sh rv"><small>ВРАЧИ</small><h2>Команда, которой доверяют</h2></div><div class="docs" id="docs"></div></div></section>
+<section id="zap" style="padding-top:20px"><div class="w"><div class="form rv"><div style="position:relative"><h2>Запишитесь на бесплатную консультацию</h2><p>Администратор перезвонит в течение 5 минут и подберёт удобное время.</p><div style="display:flex;gap:30px;margin-top:30px"><div><b style="font-family:Raleway;font-size:34px;color:var(--aq)">5 мин</b><br><span style="color:#A9C3CE;font-size:14px">перезвон</span></div><div><b style="font-family:Raleway;font-size:34px;color:var(--aq)">0 ₽</b><br><span style="color:#A9C3CE;font-size:14px">консультация</span></div></div></div>
+<form onsubmit="event.preventDefault();this.innerHTML='<div class=&quot;full&quot; style=&quot;grid-column:1/-1;font-family:Raleway;font-size:28px;font-weight:800&quot;>Спасибо! ✨<br><span style=&quot;font-size:16px;font-weight:500;color:#A9C3CE&quot;>Скоро перезвоним.</span></div>'"><input placeholder="Ваше имя" required><input placeholder="+7 (___) ___-__-__" required><select class="full"><option>Выберите услугу</option><option>Лечение кариеса</option><option>Имплантация</option><option>Виниры</option><option>Детская стоматология</option></select><input class="full" placeholder="Удобное время"><label class="full"><input type="checkbox" checked style="width:18px;height:18px;padding:0"> Согласен(а) на обработку персональных данных</label><button class="btn full" style="justify-content:center">Записаться →</button></form></div></div></section>
+<footer><div class="w"><span>© 2026 «Дента Лайт» — концепт-проект. Имеются противопоказания, необходима консультация специалиста.</span><span>Вёрстка — Никита Кустов</span></div></footer>
+<nav class="mnav" id="mn"><button id="mc">✕</button><a href="#srv">Услуги</a><a href="#ba">Результаты</a><a href="#pr">Цены</a><a href="#dc">Врачи</a><a class="btn" href="#zap" style="font-size:18px;justify-content:center">Записаться</a></nav>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ic=p=>`<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#12B5B0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const SV=[['Лечение кариеса','Под микроскопом, с компьютерной анестезией — без боли и лишнего сверления.','от 4 500 ₽','<path d="M7 4c2-1 3 0 5 0s3-1 5 0c2 2 1 6 0 8-1 3-1 8-3 8s-1-5-2-5-1 5-2 5-2-5-3-8c-1-2-2-6 0-8z"/>'],['Имплантация','Имплант с коронкой за 1 день. Швейцарские системы, гарантия 10 лет.','от 39 900 ₽','<path d="M12 3v4M8 7h8l-1 4H9zM10 11l-1 10h6l-1-10M9 15h6M9 18h6"/>'],['Виниры','Керамические и композитные виниры с 3D-примеркой будущей улыбки.','от 24 000 ₽','<path d="M4 9c4-4 12-4 16 0M5 12c4 4 10 4 14 0"/><path d="M8 11v2M12 11v3M16 11v2"/>'],['Гигиена','Air Flow, ультразвук, полировка и фторирование за один визит.','от 5 900 ₽','<path d="M4 20l8-8M12 12l3-8 5 5-8 3"/>'],['Детская стоматология','Игровая зона, мультики на потолке и врачи, которые умеют дружить с детьми.','от 2 500 ₽','<circle cx="12" cy="12" r="8"/><path d="M9 14q3 3 6 0M9 10h.01M15 10h.01"/>'],['Брекеты и элайнеры','Незаметное выравнивание зубов для подростков и взрослых.','от 89 000 ₽','<path d="M3 12h18M6 9v6M10 9v6M14 9v6M18 9v6"/>']];
+$('#srvg').innerHTML=SV.map(s=>`<div class="sv rv"><div class="ic">${ic(s[3])}</div><h3>${s[0]}</h3><p>${s[1]}</p><div class="pr"><span>${s[2]}</span><a href="#zap">Записаться →</a></div></div>`).join('');
+// before / after smile illustration
+function smile(after){let s=`<rect width="400" height="300" fill="${after?'#FBE8DF':'#F4DED3'}"/><path d="M40 150 Q200 40 360 150 Q200 290 40 150Z" fill="#C8475A"/><path d="M60 150 Q200 70 340 150 Q200 250 60 150Z" fill="#6E1E2C"/>`;
+ for(let i=0;i<8;i++){const x=80+i*30,w=28,h=after?52-Math.abs(i-3.5)*4:44-Math.abs(i-3.5)*3+((i*7)%3)*4,y=110+Math.abs(i-3.5)*4;const col=after?'#FFFFFF':['#E9D9A6','#E2CF97','#EBDDB0'][i%3];s+=`<rect x="${x}" y="${y+(after?0:(i%2)*4)}" width="${w}" height="${h}" rx="9" fill="${col}" stroke="${after?'#E6F2F4':'#C9B479'}" stroke-width="1.5" transform="rotate(${after?0:(i%3-1)*5} ${x+w/2} ${y+h/2})"/>`}
+ for(let i=0;i<8;i++){const x=88+i*28,y=170+Math.abs(i-3.5)*-2;s+=`<rect x="${x}" y="${y}" width="24" height="${after?32:28}" rx="8" fill="${after?'#F7FBFC':'#DCCB95'}" stroke="${after?'#E6F2F4':'#C2AD72'}" stroke-width="1.2"/>`}
+ s+=`<path d="M40 150 Q200 40 360 150" fill="none" stroke="#B23B4E" stroke-width="22" stroke-linecap="round"/><path d="M40 150 Q200 290 360 150" fill="none" stroke="#B23B4E" stroke-width="26" stroke-linecap="round"/>`;
+ if(after)s+=`<text x="300" y="80" font-size="28" fill="#12B5B0">✦</text><text x="90" y="250" font-size="20" fill="#12B5B0">✦</text>`;return s}
+$('#bef').innerHTML=smile(0);$('#aft').innerHTML=smile(1);
+const cmp=$('#cmp');let drag=false;const setP=x=>{const r=cmp.getBoundingClientRect();const p=Math.max(5,Math.min(95,(x-r.left)/r.width*100));$('#aft').style.clipPath=`inset(0 0 0 ${p}%)`;$('#hd').style.left=p+'%'};
+cmp.onpointerdown=e=>{drag=true;setP(e.clientX)};addEventListener('pointerup',()=>drag=false);addEventListener('pointermove',e=>drag&&setP(e.clientX));
+window.setCmp=p=>{const r=cmp.getBoundingClientRect();setP(r.left+r.width*p/100)};
+// prices
+const PR=[['Терапия',[['Консультация и план лечения','0 ₽'],['Лечение кариеса, пломба','от 4 500 ₽'],['Лечение каналов под микроскопом','от 12 000 ₽']]],['Имплантация',[['Имплант Straumann (под ключ)','от 69 000 ₽'],['Имплант Osstem (под ключ)','от 39 900 ₽'],['Синус-лифтинг','от 28 000 ₽']]],['Эстетика',[['Отбеливание ZOOM 4','24 900 ₽'],['Винир E.max','от 32 000 ₽'],['Композитный винир','от 12 000 ₽']]],['Гигиена',[['Комплексная гигиена','5 900 ₽'],['Детская гигиена','3 200 ₽']]]];
+$('#acc').innerHTML=PR.map((p,i)=>`<div class="ai ${i==0?'on':''}"><button>${p[0]}<i>+</i></button><div class="bd"><div class="pl">${p[1].map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div></div></div>`).join('');
+$('#acc').onclick=e=>{const b=e.target.closest('.ai>button');if(!b)return;const it=b.parentNode;const was=it.classList.contains('on');$$('.ai').forEach(x=>x.classList.remove('on'));if(!was)it.classList.add('on')};
+const DC=[['Анна Соколова','Главный врач, терапевт','14 лет','#DDF4F3'],['Михаил Орлов','Хирург-имплантолог','18 лет','#E3ECFF'],['Дарья Ким','Детский стоматолог','9 лет','#FFF1D6'],['Сергей Лебедев','Ортодонт','12 лет','#FFE6E1']];
+$('#docs').innerHTML=DC.map((d,i)=>`<div class="dc rv"><div class="pic" style="--c:${d[3]}"><span class="ex">стаж ${d[2]}</span><svg viewBox="0 0 300 315"><circle cx="150" cy="120" r="56" fill="#F1D2BE"/><path d="M${i%2?92:96} ${i%2?110:100}q58-${i%2?70:80} 116 0${i%2?'v-6q-58-40-116 0':'q-10-60-58-62t-58 62'}" fill="${['#3B2A20','#1E1E1E','#6B4A2B','#4A4A4A'][i]}"/><path d="M60 315q0-110 90-110t90 110z" fill="#fff"/><path d="M120 210l30 40 30-40" fill="none" stroke="#12B5B0" stroke-width="6"/><path d="M60 315q0-110 90-110t90 110" fill="none" stroke="#CFE6EA" stroke-width="4"/><circle cx="130" cy="122" r="4" fill="#0E2A3B"/><circle cx="170" cy="122" r="4" fill="#0E2A3B"/><path d="M136 144q14 10 28 0" stroke="#0E2A3B" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="196" cy="268" r="10" fill="none" stroke="#12B5B0" stroke-width="4"/><path d="M196 258v-30" stroke="#12B5B0" stroke-width="4"/></svg></div><div class="bd"><h4>${d[0]}</h4><p>${d[1]}</p><button onclick="location.hash='zap'">Записаться к врачу</button></div></div>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n,s=performance.now();const f=t=>{const k=Math.min(1,(t-s)/1400);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));k<1&&requestAnimationFrame(f)};requestAnimationFrame(f)});io.unobserve(e.target)}}),{threshold:.1});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*.08+'s';io.observe(el)});
+$('#bg').onclick=()=>$('#mn').classList.add('on');$('#mc').onclick=()=>$('#mn').classList.remove('on');$$('#mn a').forEach(a=>a.onclick=()=>$('#mn').classList.remove('on'));
+</script>
+</body>
+</html>
